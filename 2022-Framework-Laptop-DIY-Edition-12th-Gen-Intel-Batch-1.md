@@ -2,17 +2,17 @@
 
 ## Personal Requirements
 
-I was in a market for a slightly more portable (and most importantly) a brighter and better display than my Mechrevo Code 01 for a lightweight Linux travel laptop.
+I was in a market for a lightweight Linux travel laptop that was slightly more portable (and most importantly) for a brighter and better display than my trusty Mechrevo Code 01.
 
-I had seen some reviews of the Framework when it originally launched and pre-ordered a 12th-gen in May 2022 after a quick spelunk in the [Official Framework Forums](https://community.frame.work/). I liked that there is a very active technical community of enthusiasts, and was satisfied that most of the worst teething issues were taken care of or being actively addressed.
+I had seen some reviews of the Framework when it originally launched and while it looked interesting, I wasn't too convinced by either Tiger Lake (11th Gen Intel) or the modular ports (4 is a bit limiting, tbt), but I decided to put in pre-order a 12th-gen when it was announced in May 2022.  Doing a spelunk in the [Official Framework Forums](https://community.frame.work/), I liked that there is a very active technical community of enthusiasts, and was satisfied that most of the worst teething issues of the original release were either being taken care of or being actively addressed.
 
-I was keen to get a Ryzen 6000 upgrade, and if a better option was released before shipping I would cancel, but at the time that my pre-order was shipping, at the end of July 2022, there wasn't a much better option for me. See: **Alternatives** for the other laptops I was looking at.
+This year, I was much more keen to get a Ryzen 6000 upgrade due to its better power efficiency, and if a decent option was released before the Framework shipped I would have canceled, but as July rolled around and shipping started, there still isn't a single compelling (for my needs) Ryzen 6000 laptop available.
 
-A big positive consideration on the Framework was that with its [Marketplace](https://frame.work/marketplace), not only is it possible to repair/replace almost every single component of the laptop (great!), but future upgrades, like a drop in motherboard replacement (Ryzen 7000?) or display (100% DCI-P3 high-refresh MiniLED?) are a possibility, and Framework is committed to being as open as possible, including [open sourcing their embedded controller](https://github.com/FrameworkComputer/EmbeddedController), documenting their [motherboard mechanicals](https://github.com/FrameworkComputer/Mainboard), [battery pinouts](https://github.com/FrameworkComputer/Mainboard/blob/main/Electrical/Pinouts.md#battery-interface), and of course a full set of [repair guides](https://guides.frame.work/c/Framework_Laptop). Buying a Framework laptop is investing into a concept of repairable and upgradable laptops rather than just buying a device.
+Although the Framework still has some warts, a **big** positive consideration is that with its [Marketplace](https://frame.work/marketplace), not only is it possible to repair/replace almost every single component of the laptop, but future upgrades, like a drop in motherboard replacement (Ryzen 7000?) or display (100% DCI-P3 high-refresh MiniLED?) are all possibilities. Framework has been committed to being as open as possible, including [open sourcing their embedded controller](https://github.com/FrameworkComputer/EmbeddedController), documenting their [motherboard mechanicals and electricals](https://github.com/FrameworkComputer/Mainboard), providing things like [battery pinouts](https://github.com/FrameworkComputer/Mainboard/blob/main/Electrical/Pinouts.md#battery-interface), and of course a full set of [iFixit-style repair guides](https://guides.frame.work/c/Framework_Laptop). Buying a Framework laptop is more investing into a concept of repairable and upgradable laptops rather than simply buying a device.
 
-Still, I did have some upgrade goals/shopping criteria to satisfy:
+Still, I did have some upgrade goals. My shopping criteria:
 
-* Works close to perfectly in (Arch btw) Linux (non-negotiable)
+* Linux friendly and works close to perfectly in (Arch btw) Linux (non-negotiable)
 
 * My primary reason for upgrading: at least a 400 nit brightness display with 100% sRGB color gamut. Ideally 500 nit+, HiDPI (200ppi+), high refresh rate (120Hz), high color gamut (100% DCI-P3)
 
@@ -32,21 +32,21 @@ Rather than listing everything, a few highlights of my particular Framework:
 
 * [Intel Core i7-1260P](https://ark.intel.com/content/www/us/en/ark/products/226254/intel-core-i71260p-processor-18m-cache-up-to-4-70-ghz.htmlhttps://ark.intel.com/content/www/us/en/ark/products/226254/intel-core-i71260p-processor-18m-cache-up-to-4-70-ghz.html) (4P+8E cores) @ 30W PL1, 64W PL2
 
-* 2 x DDR4-3200 SODIMM
+* 2 x DDR4-3200 SODIMMs
 
 * 1 x M.2 NVMe 4.0 Gen4
 
-* 13.5" 3:2 2256x1504 (200ppi) 60Hz 400+ nit 100% sRGB IPS ([BOE095F](https://www.panelook.com/NE135FBM-N41-BOE-13-5-IPS-LCM-22561504-415nits-WLED-eDP-40pins-BOE08BC-detail_104498.html))
+* 13.5" 3:2 2256x1504 (200ppi) 60Hz 400+ nit 100% sRGB IPS ([BOE095F](https://www.panelook.com/NE135FBM-N41-BOE-13-5-IPS-LCM-22561504-415nits-WLED-eDP-40pins-BOE08BC-detail_104498.html)) display
 
 * 55Wh battery ([FRANBBAT01](https://www.laptop-battery-shop.com/other-franbbat01-4icp65967-154v-3678mah-original-batteries-p-9121.html))
 
-* 4 x TB4 [Framework Expansion Cards](https://github.com/FrameworkComputer/ExpansionCards) for ports
+* 4 x USB4 (uncertified TB) [Framework Expansion Cards](https://github.com/FrameworkComputer/ExpansionCards) for ports
 
 For more details:
 
 * [Official Framework Laptop Comparison Chart](https://frame.work/laptop-comparison)
 
-* [My hw-probe results](https://linux-hardware.org/?probe=3f71cac385)
+* [My hw-probe results](https://linux-hardware.org/?probe=3f71cac385) (probably the most interesting bit for nerds atm)
 
 * [Framework Laptop - ArchWiki](https://wiki.archlinux.org/title/Framework_Laptop) (currently focused on 11th gen but will likely be updated in the future)
 
@@ -54,9 +54,7 @@ For more details:
 
 The "DIY Edition" is basically a fully assembled unit, but you BYO memory, storage, and operating system and pay a bit less markup/pick the parts you want.
 
-
-
-Ordered from Framework:
+### Ordered From Framework
 
 | Price  | Description          |
 | ------ | -------------------- |
@@ -66,6 +64,10 @@ Ordered from Framework:
 | $19    | 1 x DP Module        |
 | $19    | 1 x HDMI Module      |
 | $19    | 1 x MicroSD Module   |
+
+While some have complained about the Framework being overpriced, I'm not seeing it. You'll pay a similar price (~$1200) for similar (BYO-specced) ultrathin Linux workstations like the [Tuxedo Pulse 15 Gen2](https://www.tuxedocomputers.com/en/Linux-Hardware/Notebooks/15-16-inch/TUXEDO-Pulse-15-Gen2.tuxedo), [Slimbook Executive 14](https://slimbook.es/en/executive-en), or [Star Labs Starbook Mk V]((https://us.starlabs.systems/products/starbook). Even with discounts, a BYO HP EliteBook 845 G9 is almost twice as expensive at \$2200. An IBM Thinkpad Z13 (35\% off list) is also about that price, but with 32GB of RAM presoldered maximum, and if you wanted a Macbook with 64GB of RAM and 4TB of SSD (all first party of course, since *everything* is soldered) you will pay \$4500 for the privilege.
+
+### BYO
 
 Third party (Amazon referral links):
 
@@ -77,6 +79,8 @@ Third party (Amazon referral links):
 * The RAM is the only CL20 JEDEC sticks available but I noticed the price on this has gone up and you can get some [G.Skill RipJaws CL22s for >$100 cheaper now](https://amzn.to/3dcQsB3) (I've used these exact memory sticks before and they run perfectly at DDR4-3200 1.2V JEDEC) so you can save a lot of money there for probably an unnoticeable performance difference
 
 * The INLAND (Microcenter brand) was the cheapest 4TB NVMe 4.0 SSD I could find - it uses a Phison E18 and Micron TLC and reviewed well. If you don't need 4.0 speeds are looking to get the best battery life, the [SK hynix P31](https://amzn.to/3Q5z3ZD) is the [power efficiency king](https://www.anandtech.com/show/16012/the-sk-hynix-gold-p31-ssd-review/7). If you're going for <4TB and want a 4.0 drive, the [SK hynix P41 probably you're best bet](https://www.tomshardware.com/reviews/sk-hynix-platinum-p41-ssd-review).
+  
+  \$2200. 
 
 Other Accessories
 
