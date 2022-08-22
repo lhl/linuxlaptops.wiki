@@ -1,4 +1,6 @@
-# Mechrevo Code 01 (TongFang PF5NU1G) Information
+This is an export of my original review mostly written in July 2020:
+* https://lhl.notion.site/Mechrevo-Code-01-TongFang-PF5NU1G-Information-8009025fdefc40118ab0ea973e7e0988
+* https://www.reddit.com/r/AMDLaptops/comments/hunyv6/my_mechrevo_code01_tongfang_pf5nu1g_review/
 
 # Summary
 
