@@ -180,7 +180,7 @@ This Liliputing is the most comprehensive written review I've found if you're lo
 
 ## Display Brightness
 
-Tested with a cheap digital light meter:
+I'll probably revisit with some more display testing with a Calibrite ColorChecker Display Pro later, but for now, a basic brightness test with a cheap digital light meter:
 
 |      | Framework (nits) | Code 01 (nits) |
 | ---- | ---------------- | -------------- |
@@ -194,6 +194,25 @@ Tested with a cheap digital light meter:
 * Based on this testing, the Framework is almost twice as bright as my old laptop (90%).
 * The Framework display (at center) is a fair bit brighter than the advertised 400 nits. It compares well w/ my Asus ROG M16 that claims 500 nits (but measures 454 nits).
 * The Framework turns off the display completely at `light -S 0`
+
+## Speakers
+
+I also plan to do some more involved audio testing (I think I have my miniDSP UMIK-1 here, not in storage), but for now, a basic dB meter test just to see how loud it gets. This is an unscientific max volume measurement when playing [Crab Rave](https://www.youtube.com/watch?v=LDU_Txk06tM) from about 1:00 - 2:30 about ear level, about 20cm to the front of the laptop on my laptop stand, raised about 15cm, about 35cm from the back wall.
+
+|              | Framework | Code 01 |
+| ------------ | --------- | ------- |
+| 100% (+0dB)  | 77.8      | 75.5    |
+| 150% (+11dB) | 86.4      | 84.9    |
+
+The Framework sounds a little better than my Code 01 (which was not very loud or good, so not a very high bar; both are also down-firing speakers) but slightly worse than a 2021 Asus ROG M16, and significantly worse than my desktop PC speakers (some tiny Presonus Eris E 3.5 monitors).
+
+I'd say basically, it's good enough for some YouTube talking heads and Zoom calls, but anything else, and you should probably use a headset/headphones.
+
+For audio, there's good/very specific information and testing in this thread:
+
+* [Speakers sound quality - Framework Laptop - Framework Community](https://community.frame.work/t/speakers-sound-quality/1078)
+
+
 
 ## Geekbench
 
