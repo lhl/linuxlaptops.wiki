@@ -1,12 +1,18 @@
 # General
 
+## Summary (TL;DR)
+
+The Framework is a solidly built ultrathin laptop that looks and feels great to use, and works perfectly w/ Linux OOTB. While still a new company, one year in, their promises of repairability and upgradability are actually looking pretty solid, and its an exciting development that should be exciting to any laptop/hardware enthusiasts.
+
+To me, the laptop's biggest weakness remains its battery life, both the underwhelming runtime under load (many other options have bigger batteries, use more efficient AMD processors, or both), and still too-high battery drain during suspend (this can be mitigated by suspend-then-hibernate, which Windows does by default).
+
 ## Personal Requirements
 
-I was in a market for a lightweight Linux travel laptop that was slightly more portable (and most importantly) for a brighter and better display than my trusty [Mechrevo Code 01](2020-MECHREVO-Code-01-PF5NU1G.md).
+I was in a market for a lightweight Linux travel laptop that was slightly more portable and most importantly, had a brighter and better display than my trusty [Mechrevo Code 01](https://github.com/lhl/linuxlaptops/wiki/2020-MECHREVO-Code-01-PF5NU1G).
 
 I had seen some reviews of the Framework when it originally launched and while it looked interesting, I wasn't too convinced by either Tiger Lake (11th Gen Intel) or the modular ports (4 is a bit limiting, tbt), but I decided to put in pre-order a 12th-gen when it was announced in May 2022.  Doing a spelunk in the [official Framework Forums](https://community.frame.work/), I liked that there is a very active technical community of enthusiasts, and was satisfied that most of the worst teething issues of the original release were either being taken care of or being actively addressed.
 
-This year, I was much more keen to get a Ryzen 6000 upgrade due to its better power efficiency, and if a decent option was released before the Framework shipped I would have canceled, but as July rolled around and shipping started, there still wasn't a single  Ryzen 6000 laptop available that met my requirements.
+This year, I was much more keen to get a Ryzen 6000 upgrade due to its better power efficiency, and if a decent option was released before the Framework shipped I would have canceled and gone with that instead, but as July rolled around and shipping started, there still wasn't a single  Ryzen 6000 laptop available that met my requirements.
 
 Although the Framework still has some warts, a **big** positive consideration is that with its [Marketplace](https://frame.work/marketplace), not only is it possible to repair/replace almost every single component of the laptop, but future upgrades, like a drop in motherboard replacement (Ryzen 7000?) or display (100% DCI-P3 high-refresh MiniLED?) are all real possibilities. Framework has been committed to being as open as possible, including [open sourcing their embedded controller](https://github.com/FrameworkComputer/EmbeddedController), documenting their [motherboard mechanicals and electricals](https://github.com/FrameworkComputer/Mainboard), providing things like [battery pinouts](https://github.com/FrameworkComputer/Mainboard/blob/main/Electrical/Pinouts.md#battery-interface), and of course a full set of [iFixit-style repair guides](https://guides.frame.work/c/Framework_Laptop). Buying a Framework laptop is more investing into a concept of repairable and upgradable laptops rather than just buying a device.
 
@@ -46,7 +52,7 @@ For more details:
 
 * [Official Framework Laptop Comparison Chart](https://frame.work/laptop-comparison)
 
-* [My hw-probe results](https://linux-hardware.org/?probe=3f71cac385) (probably the most interesting bit spec geeks)
+* [My hw-probe results](https://linux-hardware.org/?probe=3f71cac385) (probably the most interesting bit for spec geeks)
 
 * [Framework Laptop - ArchWiki](https://wiki.archlinux.org/title/Framework_Laptop) (currently focused on 11th gen but will likely be updated in the future)
 
@@ -80,6 +86,8 @@ Third party (Amazon referral links):
 
 * The INLAND (Microcenter brand) was the cheapest decent 4TB NVMe 4.0 SSD I could find - it uses a Phison E18 and Micron TLC and reviewed well. If you don't need 4.0 speeds are looking to get the best battery life, the [SK hynix P31](https://amzn.to/3Q5z3ZD) is probably still the [power efficiency king](https://www.anandtech.com/show/16012/the-sk-hynix-gold-p31-ssd-review/7). If you're going for <4TB and want a 4.0 drive, the [SK hynix P41 would be my choice](https://www.tomshardware.com/reviews/sk-hynix-platinum-p41-ssd-review).
 
+* A combo torx screwdriver/spudger tool is included in the box and is all you need to do assembly. There's an online guide that you should review, but besides a single fiddly captive screw, disassembly was pretty much self-explanatory and putting memory/storage in took about 5 minutes total (disassembly and reassembly).
+
 ### Accessories
 
 Except for the laptop sleeve, I had all these previously, but here's a list of my current travel setup:
@@ -96,23 +104,23 @@ Except for the laptop sleeve, I had all these previously, but here's a list of m
 
 * The case was found via a [recommendation in a case thread in the forums](https://community.frame.work/t/compatible-protective-case/2429) ([second thread](https://community.frame.work/t/suggestions-on-carry-bag-or-sleeve/3763)), it's a pretty stiff hard case, a great fit for the Framework, and quite cheap.
 
-* The stand is a bit heavy (I'd probably go for a [Roost V3](https://www.therooststand.com/) if you're counting grams) but it lets you get an impressive amount of height and for the Framework, you can angle practically vertically as well, which is useful to get the screen closer.
+* The stand is a bit heavy (I'd probably go for a [Roost V3](https://www.therooststand.com/) if you're counting grams) but it lets you get an impressive amount of height and for the Framework, you can angle it practically vertically as well, which is useful to get the screen closer.
 
-* I've used the WOTOBEUS charger for several months (there's a slightly chonkier [200W version](https://amzn.to/3dq6A20) if you want more flexibility with simultaneous high-power draw devices) and while it gets pretty hot when maxed out, I haven't had any problems and even the 130W version means that I can use USB-C PD on port 1, fast charging on port 3, and a random USB-A device as well on port 4 (although I have 2 USB-A with my trusty [Mogics Donut](https://www.mogics.com/3824-2) already).
+* I've used the WOTOBEUS charger for several months (there's a slightly chonkier [200W version](https://amzn.to/3dq6A20) if you want more flexibility with simultaneous high-power draw devices) and while it gets very hot when maxed out, I haven't had any problems and even the 130W version means that I can use full USB-C PD on port 1, fast charging on port 3, and a random USB-A device as well on port 4 (although I have 2 USB-A with my trusty [Mogics Donut](https://www.mogics.com/3824-2) already).
 
 * I have various USB-C power monitor dongles, but I recently picked up a 100W cable that has one built in, which is neat. It only does 480Mbps data, so it's basically just a charging cable, but for what it does, it's great. 
 
 ## Alternatives Options
 
-Here's a short list of the other laptops I was looking at, and some of the pros and cons
+Here's a short list of the other laptops I was looking at, and some of the pros and cons:
 
 * [Asus ROG Zephyrus G14](https://rog.asus.com/laptops/rog-zephyrus/rog-zephyrus-g14-series/)
   
-  * A bit unexpectedly, this ended up being my strongest contender vs the Framework.
+  * A bit unexpectedly, in July 2022 this ended up being my strongest contender vs the Framework. It's biggest pro being that it was actually in stock/widely available.
   
   * It was the only Ryzen 6000 laptop that (mostly) matched my criteria, and while it has a dGPU, it's a muxed AMD GPU that doesn't affect battery life much when disabled. It actually [benched 28% better battery life on Notebookcheck's WiFi 1.3 tests](https://www.notebookcheck.net/Asus-ROG-Zephyrus-G14-GA402R-Gaming-Laptop-Review-AMD-Times-Two.608125.0.html#toc-7) vs the Framework 12th gen. It has a Ryzen 6900HS and w/ its gaming-focused (dual fan, vapor chamber) cooling solution, it can sustain 80W+ of power on the CPU. It also has a fantastic 14" QHD+ (16:10 2560x1600 ) 120Hz 500 nit 100% DCI-P3 (Pantone validated) 216ppi display, better than what the Framework currently offers.
   
-  * The biggest con is that while still relatively compact, it weighs in at 1.7kg, so a fair bit heavier than I would like. The second con is that it only has a single SODIMM slot, and to get the GA402RK model which has 16GB soldered, you'd need to pay >\$2000 (which would let you get to 48GB max) - on the flip side, the [lowest specced GA402RJ is currently on sale at \$1400](https://www.bestbuy.com/site/asus-rog-zephyrus-14-wqxga-120hz-gaming-laptop-amd-ryzen-9-16gb-ddr5-memory-amd-radeon-rx-6700s-1tb-pcie-4-0-ssd/6494638.p?skuId=6494638) (which comes with 8GB soldered and let you max out a 40GB of memory), so the price wasn't so much as to really be a determining factor for me.
+  * The biggest con is that while still relatively compact, it weighs in at 1.7kg, so a fair bit heavier than I would like. The second con is that it only has a single SODIMM slot, and to get the GA402RK model which has 16GB soldered, you'd need to pay >\$2000 (which would let you get to 48GB max) - on the flip side, the [lowest specced GA402RJ is currently on sale at \$1400](https://www.bestbuy.com/site/asus-rog-zephyrus-14-wqxga-120hz-gaming-laptop-amd-ryzen-9-16gb-ddr5-memory-amd-radeon-rx-6700s-1tb-pcie-4-0-ssd/6494638.p?skuId=6494638) (which comes with 8GB soldered and let you max out a 40GB of memory). For me, the price wasn't so much as to really be a determining factor, just weight and jank.
   
   * While Asus doesn't give a crap about Linux support (another big con), there is a small dedicated community that's [diligently worked on tools and compatibility](https://asus-linux.org/), and w/ some minor workarounds, [it looks like you can get the G14 fully functional in Linux](https://www.reddit.com/r/linuxhardware/comments/u5p1rs/zephyrus_g14_2022_hardware_compatibility_report/).
 
@@ -120,21 +128,37 @@ Here's a short list of the other laptops I was looking at, and some of the pros 
   
   * [Announcement and Discussion](https://www.reddit.com/r/tuxedocomputers/comments/vrb1me/tuxedo_pulse_15_gen2_successor_with_wqhd_display/) - I love the way that XMG/Schenker/Tuxedo do their announcements and interact with the community. Well worth going through.
   
-  * This is a refresh of the TongFang PF5NU1G that actually manages to fix basically most of the major niggles with the original version (USB-C DP output, 2nd M.2 slot, better and brighter display)
+  * This is a refresh of the TongFang PF5NU1G that actually manages to fix basically most of the major [niggles with the original version](2020-MECHREVO-Code-01-PF5NU1G#personal-review) (USB-C DP output, 2nd M.2 slot, better and brighter display)
   
-  * The main negative for me is that it's using a Ryzen 5700U @ 35W, which only about matches the previous 4800H in performance (although at 30% less power usage). As a 5700 (Zen2), not 5800 (Zen3) chip, it will also suffer from Retbleed mitigagions, which is another big ding.
+  * The main negative for me in 2022 is that it's using a Ryzen 5700U @ 35W, which only about matches the previous 4800H in performance (although at 30% less power usage). As a 5700 (Zen2), not 5800 (Zen3) chip, it also suffers greatly from the latest retbleed mitigagions, which is another big ding.
   
-  * While I think it's still a great Linux laptop option, and might top my recommendations for those that need a lightweight Linux workstation right now, it felt like a bit too much like a sidegrade for me, so I figure I'd rather try something new.
+  * While I think it's still a great Linux laptop option, and is near the top my recommendations list for those that need a lightweight Linux workstation right now, it felt like a bit too much like a sidegrade for me, so I figure I'd rather try something new.
 
-* [Slimbook Executive 14](https://slimbook.es/en/executive-en), [Schenker Vision 14](https://www.schenker-tech.de/en/schenker-vision-14-e22/)
+* [Slimbook Executive 14 and 16](https://slimbook.es/en/executive-en), [Schenker Vision 14](https://www.schenker-tech.de/en/schenker-vision-14-e22/), [Tuxedo InfinityBook Pro 14 Gen7](https://www.tuxedocomputers.com/en/TUXEDO-InfinityBook-Pro-14-Gen7.tuxedo)
   
   * The [Schenker Vision 14's announcement](https://www.reddit.com/r/XMG_gg/comments/wfyi54/launch_schenker_vision_14_with_i712700h_rtx_3050/) is even better than the Pulse 15's. Every manufacturer should provide the detailed performance and battery graphs for their laptops like this.
   
-  * These appear to use variants of the [TongFang ID4H1](https://www.uniwill.com.tw/?page_id=1550) chassis w/ 99Wh batteries and Intel i7-12700H chips w/ a dual fan dual heat pipe cooling solution that can sustain 45W PL2.
+  * These appear to use variants of the [TongFang ID4H1](https://www.uniwill.com.tw/?page_id=1550) chassis w/ 99Wh batteries and Intel i7-12700H chips w/ a dual fan dual heat pipe cooling solution that can sustain a 45W PL1 (and maybe [significantly more based on testing of the 2021 Schenker Vision 14](https://www.notebookcheck.net/Schenker-Vision-14-laptop-in-review-Now-also-available-with-the-GeForce-RTX-3050-Ti.595253.0.html#toc-5)).
   
-  * If the Framewok hadn't shipped on time, I probably would have gone with one of these laptops, as they both ship globally in August/September, and would rolled the dice with being able to control power consumption on battery via RAPL.
+  * If the Framewok hadn't shipped on time, I probably would have gone with one of these laptops, as they ship globally in August/September, and would probably be fine for heat/power consumption on battery w/ RAPL tweaking.
   
-  * While I would have loved to have the bigger battery, for me, the big reason I went with the Framework instead was that it felt like it had the best path for future upgrades. I'm looking forward to be able to do a simple motherboard or display swap in a year or two when there's something better instead of having to buy a brand new chassis.
+  * While I would have loved to have the bigger battery, for me, the main reason I went with the Framework instead was that it felt like the latter had the best path for future upgrades. I'm looking forward to be able to do a simple motherboard or display swap in a year or two when there's something better instead of having to buy a brand new chassis.
+  
+  * However, as of August 2022, if you don't particularly care about upgrades or repairability, primarily due to the huge battery (and secondarily, since the 2880 x 1800 display allows those that want to run integer scaling to use 200%), and that there is a dGPU option if you want it, I'd probably recommend this laptop over the Framework to most people looking for a ultrathin Linux workstation.
+    
+    * The Framework does have a few advantages:
+      
+      * While it has less # of ports/IO, they are all USB4
+      
+      * Display hinge opens to 180 vs 150 degrees
+      
+      * The aluminum shell feels better than the lightweight AZ91D magnesium alloy that Tong Fang uses
+      
+      * Hardware mic/webcamera off switches vs BIOS switches
+      
+      * Open source EC allows for [more tweaking options](https://community.frame.work/t/exploring-the-embedded-controller/12846)
+      
+      * The Alder Lake P chips are better binned (for efficiency) than Alder Lake H
 
 * Star Labs Starbook Mk V
   
@@ -142,31 +166,31 @@ Here's a short list of the other laptops I was looking at, and some of the pros 
 
 * HP Dev One
   
-  * For US customers, this is an interesting, decently specced option. It's a bit cheaper and basically a variant of an EliteBook 845 G8, but one big caveat is that it uses a FHD SureView display which has limited viewing angles and color weirdness. I'm glad HP is dipping their toes into the Linux laptop waters, and it's slightly cheaper than my top picks, but personally, it's just not super appealing to me.
+  * For US customers, this is an interesting, decently specced option. It's a bit cheaper and basically a variant of an EliteBook 845 G8, but [one big caveat](https://www.reddit.com/r/System76/comments/w6nkto/my_thoughts_on_the_hp_dev_one/) is that it uses a [FHD SureView display which has limited viewing angles and color weirdness](https://www.notebookcheck.net/HP-EliteBook-830-G8-business-laptop-in-review-The-1-000-nit-SureView-panel-remains-problematic.556908.0.html#toc-4). I'm glad HP is dipping their toes into the Linux laptop waters, and it's slightly cheaper than my top picks, but personally, it's just not super appealing to me. (The 845 G9 is a Ryzen 6000, but still only has FHD+ display options, and the G8 still has [some serious unfixed Linux compatibility firmware bugs](https://gitlab.freedesktop.org/drm/amd/-/issues/2004), which seems to be a theme w/ EliteBooks, so I wouldn't buy any HP laptop that wasn't like the HP Dev One with official Linux support).
 
 * [Asus Vivobook S 14X OLED M5402](https://www.asus.com/Laptops/For-Home/Vivobook/Vivobook-S-14X-OLED-M5402-AMD-Ryzen-6000-Series/)
   
-  * This was the laptop I was most looking forward to upgrading to. At 1.6kg, it is at the chonky end of the spectrum, and like the Asus G14, it only has 1 SODIMM slot, so you'll only be able to get to the same 40/48GB max memory like the G14.
+  * This was the laptop I was most looking forward to upgrading to earlier in the year. At 1.6kg, it is at the chonky end of the spectrum, and like the Asus G14, it only has 1 SODIMM slot, so you'll only be able to get to the same 40/48GB max memory like the G14.
   
   * The biggest problem though is that while it was announced months ago, as of August 2022, it's still not available for purchase anywhere.
   
-  * A econdary problem is that the OLED display is the big selling point, but NBC did a [review of the Intel version](https://www.notebookcheck.net/Asus-VivoBook-S-14X-S5402Z-review-World-s-first-14-5-inch-2-8K-120-Hz-OLED-laptop.631583.0.html) and found the claimed 550-600 nits is only for HDR content, and for regular usage, the max brightness is <400 nits, and more importantly, that the PWM was measured at 240 Hz, which is low enough to [cause problems](https://www.dial.de/en-GB/projects/ieee-1789-a-new-standard-for-evaluating-flickering-leds/).
+  * A secondary problem is that the OLED display is the big selling point, but Notebookcheck did a [review of the Intel version](https://www.notebookcheck.net/Asus-VivoBook-S-14X-S5402Z-review-World-s-first-14-5-inch-2-8K-120-Hz-OLED-laptop.631583.0.html) and found the claimed 550-600 nits is only enabled for HDR content, and for regular usage, the max brightness is <400 nits. Even worse, the PWM (active at any brightness <100%) was measured at 240 Hz, which is low enough to [cause problems](https://www.dial.de/en-GB/projects/ieee-1789-a-new-standard-for-evaluating-flickering-leds/) for most people.
 
 * [GPD WIN Max 2 (Ryzen 6800U)]((https://gpd.hk/gpdwinmax2))
   
-  * While no Linux laptop manufacturers can seem to get Ryzen 6000s for their thin and lights, it seems like Chinese handheld manufacturers have [not had this problem]([The biggest unboxing of AMD Ryzen CPUs ever: 3,500 Ryzen 7 6800U chips - VideoCardz.com](https://videocardz.com/newz/the-biggest-unboxing-of-amd-ryzen-cpus-ever-3500-ryzen-7-6800u-chips)). ¯\\_(ツ)_/¯
+  * While no Linux laptop manufacturers can seem to get Ryzen 6000s for their thin and lights, it seems like Chinese handheld manufacturers have [not had this problem]([The biggest unboxing of AMD Ryzen CPUs ever: 3,500 Ryzen 7 6800U chips - VideoCardz.com](https://videocardz.com/newz/the-biggest-unboxing-of-amd-ryzen-cpus-ever-3500-ryzen-7-6800u-chips)). ¯\\\_(ツ)\_/¯
   
-  * Too small for my needs, but if something netbook sized can fulfill your productivity needs (single terminal/editor, notetaking, etc), this badboy has some crazy specs - up to 32GB of soldered LPDDR5-6400, dual M.2 (1 x 2280 + 1 x 2230), 4G LTE module, at 67Wh battery in a tiny 1kg package, at a $1300 price point ([early shipping Sep 2022](https://www.indiegogo.com/projects/gpd-win-max-2-handheld-gaming-pc-4g-lte-amd-6800u#/)) - oh, and it's a gaming handheld as well which [can run modern AAA games decently](https://www.youtube.com/watch?v=rHBLFVZAc7I).
+  * While it's too small for my needs, I can't say that it isn't tempting, and if something netbook sized can fulfill your productivity needs (single terminal/editor, notetaking, etc), this badboy has some crazy specs - up to 32GB of soldered LPDDR5-6400, dual M.2 (1 x 2280 + 1 x 2230), 4G LTE module, at 67Wh battery in a tiny 1kg package, at a $1300 price point ([early shipping Sep 2022](https://www.indiegogo.com/projects/gpd-win-max-2-handheld-gaming-pc-4g-lte-amd-6800u#/)) - oh, and it's a gaming handheld as well which [can run modern AAA games decently](https://www.youtube.com/watch?v=rHBLFVZAc7I).
 
 ## Other Framework Reviews
 
-Notebookcheck has relatively thorough and standardized reviews that make it easy to compare with other devices and usually covers most of the bases. They don't do Linux testing, or get into the nitty gritty on many laptop specific issues, though (for the Framework this would include RTC/CMOS battery drain, suspend battery drain as the biggest ones IMO).
+Notebookcheck has relatively thorough and standardized reviews that make it easy to compare with other devices and usually covers most of the bases. They don't do Linux testing, or get into the nitty gritty on many laptop specific issues, though (for the Framework this would include RTC/CMOS battery drain, shutdown and suspend battery drain as the biggest ones IMO).
 
 * [Framework Laptop 13.5 Intel 12th gen review: Like the Microsoft Surface, but actually repairable - NotebookCheck.net Reviews](https://www.notebookcheck.net/Framework-Laptop-13-5-Intel-12th-gen-review-Like-the-Microsoft-Surface-but-actually-repairable.633893.0.html#toc-5)
   
   * See also their 2021 11th gen review: [Framework Laptop 13.5 Review: If Microsoft Made A Repairable Surface Laptop, This Would Be It - NotebookCheck.net Reviews](https://www.notebookcheck.net/Framework-Laptop-13-5-Review-If-Microsoft-Made-A-Repairable-Surface-Laptop-This-Would-Be-It.551850.0.html)
 
-This Liliputing is the most comprehensive written review I've found if you're looking for another perspective.
+This Liliputing is the most comprehensive written review I've found if you're looking for another perspective:
 
 * [Framework Laptop Review: Modular, repairable, upgradeable laptop with a 12th-gen Intel Core processor - Liliputing](https://liliputing.com/framework-laptop-review-modular-repairable-upgradeable-laptop-with-a-12th-gen-intel-core-processor/)
 
@@ -174,13 +198,12 @@ This Liliputing is the most comprehensive written review I've found if you're lo
 
 ## Build and Feel
 
-* Overall, I was pleasantly surprised by the build quality. The aluminum finish is great, the edges and radiused corners feel good when picking it up, and the overall feel of the chassis is very solid. It feels as solid as 
-- Some batches of first-gen Framework laptops had weak hinges, but those are actually manufacturing defects and should be replaced under warranty (see [one recent thread in the forums](https://community.frame.work/t/loose-hinge-problem-update-framework-support-experience-and-other-ramblings/19036)). The hinges on my Framework are very tight, with little wobble, and smooth action. They feel about as tight as you can have them and still being able to open it with one hand, which [matches the design goal](https://community.frame.work/t/explainer-lid-rigidity-hinge-force-the-cnc-top-cover-and-the-new-4-0kg-hinge-kit/19157).
-- The first thing you have to do with the DIY laptop is install the memory and storage, which is all of 5 captive screws on the bottom to release the top plate. The whole process took only a couple of minutes and was quite painless. Great.
+* Overall, I was pleasantly surprised by the build quality. The aluminum finish is great, the edges and radiused corners feel good when picking it up, and the overall feel of the chassis is very solid. It's not quite as solid feeling as a Macbook, but it's not far off either.
+- Some batches of first-gen Framework laptops had weak hinges, but those are actually manufacturing defects and should be replaced under warranty (see [one recent thread in the forums](https://community.frame.work/t/loose-hinge-problem-update-framework-support-experience-and-other-ramblings/19036)). The hinges on my Framework are very tight, with little wobble, and smooth action. They feel about as tight as you can have them and still being able to open it with one hand, which [matches the design goal](https://community.frame.work/t/explainer-lid-rigidity-hinge-force-the-cnc-top-cover-and-the-new-4-0kg-hinge-kit/19157). Personally, I don't feel like I need the heavier 4kg hinges at all.
 
 ## Display Brightness
 
-I'll probably revisit with some more display testing with a Calibrite ColorChecker Display Pro later, but for now, a basic brightness test with a cheap digital light meter:
+I'll probably revisit with some more display testing with my Calibrite ColorChecker Display Pro later, but for now, a basic brightness test with a cheap digital light meter:
 
 |      | Framework (nits) | Code 01 (nits) |
 | ---- | ---------------- | -------------- |
@@ -190,29 +213,29 @@ I'll probably revisit with some more display testing with a Calibrite ColorCheck
 | 25%  | 109              | 47             |
 | 1%   | 9                | 7              |
 
-* My Code 01 has a [Sharp LQ156M1JW01](https://www.panelook.com/LQ156M1JW01_Sharp_15.6_LCM_overview_45233.html) which is supposed to be a 300 nit display. I'm not sure if it's dimmed over time, or if it was just a poor copy. NBC tested this same panel in this chassis [at 314 nits](https://www.notebookcheck.net/Tuxedo-Pulse-15-Laptop-Review-AMD-powered-15-inch-Linux-Ultrabook.528770.0.html#toc-3). Max brightness does not change when plugged in.
-* Based on this testing, the Framework is almost twice as bright as my old laptop (90%).
+* My old Code 01 has a [Sharp LQ156M1JW01](https://www.panelook.com/LQ156M1JW01_Sharp_15.6_LCM_overview_45233.html) which is supposed to be a 300 nit display. I'm not sure if it's dimmed over time, or if it was just a poor copy. NBC tested this same panel in this chassis [at 314 nits](https://www.notebookcheck.net/Tuxedo-Pulse-15-Laptop-Review-AMD-powered-15-inch-Linux-Ultrabook.528770.0.html#toc-3), but mine comes in considerably lower. Max brightness does not change when plugged in vs on battery.
+* Based on these measurements, the Framework display is **almost twice as bright** (+90%) as my old laptop's.
 * The Framework display (at center) is a fair bit brighter than the advertised 400 nits. It compares well w/ my Asus ROG M16 that claims 500 nits (but measures 454 nits).
 * The Framework turns off the display completely at `light -S 0`
 
 ## Speakers
 
-I also plan to do some more involved audio testing (I think I have my miniDSP UMIK-1 here, not in storage), but for now, a basic dB meter test just to see how loud it gets. This is an unscientific max volume measurement when playing [Crab Rave](https://www.youtube.com/watch?v=LDU_Txk06tM) from about 1:00 - 2:30 about ear level, about 20cm to the front of the laptop on my laptop stand, raised about 15cm, about 35cm from the back wall.
+I may do some more involved audio testing (I have a calibrated mic somewhere), but for now, a basic dB meter test just to see how loud it gets. This is an unscientific max volume measurement when playing [Crab Rave](https://www.youtube.com/watch?v=LDU_Txk06tM) from about 1:00 - 2:30 about ear level, about 20cm to the front of the laptop on my laptop stand, raised about 15cm, about 35cm from the back wall.
 
 |              | Framework | Code 01 |
 | ------------ | --------- | ------- |
 | 100% (+0dB)  | 77.8      | 75.5    |
 | 150% (+11dB) | 86.4      | 84.9    |
 
-The Framework sounds a little better than my Code 01 (which was not very loud or good, so not a very high bar; both are also down-firing speakers) but slightly worse than a 2021 Asus ROG M16, and significantly worse than my desktop PC speakers (some tiny Presonus Eris E 3.5 monitors).
+To my ears, the Framework sounds a fair bit better than my Code 01 (which was not very loud or good, so not a very high bar; both are also down-firing speakers) but  worse than a 2021 Asus ROG M16, and unsurprisingly, significantly worse than my desktop PC speakers (small Presonus Eris E3.5 monitors).
 
-I'd say basically, it's good enough for some YouTube talking heads and Zoom calls, but anything else, and you should probably use a headset/headphones.
+I'd say basically, it's good enough for some YouTube talking heads and Zoom calls, but anything else, and you would probably want to use a headset/headphones.
 
 For audio, there's good/very specific information and testing in this thread:
 
 * [Speakers sound quality - Framework Laptop - Framework Community](https://community.frame.work/t/speakers-sound-quality/1078)
 
-
+UPDATE: Actually, Notebookcheck has [better testing of the speakers](https://www.notebookcheck.net/Framework-Laptop-13-5-Intel-12th-gen-review-Like-the-Microsoft-Surface-but-actually-repairable.633893.0.html#toc-4) than I can do. Using their standardized Pink Noise sweep, it's a hair above average (38% in its class were better). The comparison baseline is to a 2021 Apple MBP 16, which performs basically the best of all laptops tested. The Tuxedo Pulse 15, which is the same chassis as my Code 01 is in the bottom 10% of tested speakers.
 
 ## Geekbench
 
@@ -263,7 +286,7 @@ Using:
 
 * `tlp` w/ default tlp.conf (PCIE_ASPM_ON_BAT did not seem to make a difference and isn't set)
 
-* Measuring with [powerstat](https://github.com/ColinIanKing/powerstat)
+* Measuring with [powerstat](https://github.com/ColinIanKing/powerstat) (this app is great and I highly recommend it)
 
 |               | 0% Backlight | 43.5% (200nits) | 100% Backlight |
 | ------------- | ------------ | --------------- | -------------- |
@@ -497,13 +520,21 @@ From my initial 5.18 install,  deep sleep is enabled by default
 [s2idle] deep
 ```
 
-WIP record sys power_supply and calc
+Since I couldn't find anything that quite did what I wanted, I ended up writing a simple utility to log suspend power drain. I've GPLv3'd it, and it can be found here: 
 
-## Sound
+* [GitHub - lhl/batterylog: Linux laptop battery logging tool](https://github.com/lhl/batterylog)
 
-WIP db meter
+Here are some initial results:
 
- 
+```
+Slept for 7.38 hours
+Used 4.88 Wh, an average rate of 0.66 W
+For your 53.42 Wh battery this is 1.24%/hr or 29.73%/day 
+```
+
+In the case of certain modules causing increased battery drain, it may be possible to disable them when not in use:
+
+- [[Guide] Automatically disable USB devices for battery savings - Linux - Framework Community](https://community.frame.work/t/guide-automatically-disable-usb-devices-for-battery-savings/20392)
 
 # Arch Linux Setup and Compatibility
 
@@ -519,19 +550,27 @@ There is also a forum thread which serves as an official reference and discussio
 
 ## Full Drive Encryption w/ btrfs
 
+- [Any issues with LUKS or full disk encryption in general? - Linux - Framework Community](https://community.frame.work/t/any-issues-with-luks-or-full-disk-encryption-in-general/10725)
+
+WIP
+
 ### suspend-then-hibernate w/ Encryption
+
+WIP
 
 ## Fingerprint Sensor
 
-[Fingerprint scanner compatibility with linux (ubuntu, fedora, etc) - Linux - Framework Community](https://community.frame.work/t/fingerprint-scanner-compatibility-with-linux-ubuntu-fedora-etc/1501)
+The Framework's fingerprint sensor was selected with Linux compatibility in mind and it largely works. There are some issues if you've previously enrolled fingerprints, but this can be worked around (script clearing prints). 
+
+* [Fingerprint scanner compatibility with linux (ubuntu, fedora, etc) - Linux - Framework Community](https://community.frame.work/t/fingerprint-scanner-compatibility-with-linux-ubuntu-fedora-etc/1501)
 
 ## Keyboard Function Keys
 
-By default, the media keys don't work as they should on the 12th-gen board.
+Maybe the one thin gon Arch Linux that doesn't work OOTB, by default, the media keys don't work as they should on the 12th-gen board:
 
-[12th gen not sending XF86MonBrightnessUp / Down - #19 by ConfuSomu - Linux - Framework Community](https://community.frame.work/t/12th-gen-not-sending-xf86monbrightnessup-down/20605)
+* [12th gen not sending XF86MonBrightnessUp / Down - #19 by ConfuSomu - Linux - Framework Community](https://community.frame.work/t/12th-gen-not-sending-xf86monbrightnessup-down/20605)
 
-To fix:
+The fix is relatively straightforward, however:
 
 ```shell
 sudo echo 'blacklist hid-sensor-hub' > /etc/modprobe.d/framework-als-blacklist.conf
@@ -541,18 +580,14 @@ sudo mkinitcpio -p linux
 
 * https://community.frame.work/t/12th-gen-not-sending-xf86monbrightnessup-down/20605/11
 
-# Interesting Forum Threads
+## ectool
 
-* [Known issues guide - #16 - Framework Laptop - Framework Community](https://community.frame.work/t/known-issues-guide/21089)
-
-* [Any issues with LUKS or full disk encryption in general? - Linux - Framework Community](https://community.frame.work/t/any-issues-with-luks-or-full-disk-encryption-in-general/10725)
-
-* [[Exploring the Embedded Controller](https://community.frame.work/t/exploring-the-embedded-controller/12846)]
-
-[[Guide] Automatically disable USB devices for battery savings - Linux - Framework Community](https://community.frame.work/t/guide-automatically-disable-usb-devices-for-battery-savings/20392)
+[[Exploring the Embedded Controller](https://community.frame.work/t/exploring-the-embedded-controller/12846)]
 
 [GitHub - TamtamHero/fw-fanctrl](https://github.com/TamtamHero/fw-fanctrl)
 
 [Changing the fan temperture points with ectool - Linux - Framework Community](https://community.frame.work/t/changing-the-fan-temperture-points-with-ectool/17355)
 
-https://community.frame.work/t/changing-the-fan-temperture-points-with-ectool/17355/4
+[Changing the fan temperture points with ectool - #4 by NM64 - Linux - Framework Community](https://community.frame.work/t/changing-the-fan-temperture-points-with-ectool/17355/4)
+
+[[Linux] Fan speed controller with custom speed curve - Linux - Framework Community](https://community.frame.work/t/linux-fan-speed-controller-with-custom-speed-curve/17208)
