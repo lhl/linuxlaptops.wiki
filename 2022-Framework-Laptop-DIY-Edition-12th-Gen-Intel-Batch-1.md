@@ -582,12 +582,30 @@ sudo mkinitcpio -p linux
 
 ## ectool
 
-[[Exploring the Embedded Controller](https://community.frame.work/t/exploring-the-embedded-controller/12846)]
+[Framework's Embedded Controller (EC)](https://github.com/FrameworkComputer/EmbeddedController) is open source and one of the big benefits of that is that it's an open playground that has made a large number of hardware-level behviors much more accessible than for most other laptops.
 
-[GitHub - TamtamHero/fw-fanctrl](https://github.com/TamtamHero/fw-fanctrl)
+Dustin Howett, a third party developer, has done a great job [exploring and documenting the EC commands](https://www.howett.net/posts/2021-12-framework-ec/), which includes creating several tools:
 
-[Changing the fan temperture points with ectool - Linux - Framework Community](https://community.frame.work/t/changing-the-fan-temperture-points-with-ectool/17355)
+* [Framework Embedded Controller Suite :: HowettNET](https://www.howett.net/projects/framework-ec-suite/)
 
-[Changing the fan temperture points with ectool - #4 by NM64 - Linux - Framework Community](https://community.frame.work/t/changing-the-fan-temperture-points-with-ectool/17355/4)
+* [ANNOUNCE: ECTool.efi for the Framework Laptop :: HowettNET](https://www.howett.net/posts/2022-03-announcing-ectool-efi/)
 
-[[Linux] Fan speed controller with custom speed curve - Linux - Framework Community](https://community.frame.work/t/linux-fan-speed-controller-with-custom-speed-curve/17208)
+* [GitHub - DHowett/FrameworkWindowsUtils](https://github.com/DHowett/FrameworkWindowsUtils)
+
+Some useful threads and writeups:
+
+* [Hacking your Framework Laptop&#39;s EC for fun and profit :: HowettNET](https://www.howett.net/posts/2022-04-adding-an-ec-feature-1/)
+
+* [[Exploring the Embedded Controller](https://community.frame.work/t/exploring-the-embedded-controller/12846)]
+
+### Fan Control
+
+One of the more useful applications of the ectool is to modify the fan curves and to manually adjust the fan:
+
+* [GitHub - TamtamHero/fw-fanctrl](https://github.com/TamtamHero/fw-fanctrl)
+
+* [Changing the fan temperture points with ectool - Linux - Framework Community](https://community.frame.work/t/changing-the-fan-temperture-points-with-ectool/17355)
+
+* [Changing the fan temperture points with ectool - #4 by NM64 - Linux - Framework Community](https://community.frame.work/t/changing-the-fan-temperture-points-with-ectool/17355/4)
+
+* [[Linux] Fan speed controller with custom speed curve - Linux - Framework Community](https://community.frame.work/t/linux-fan-speed-controller-with-custom-speed-curve/17208)
