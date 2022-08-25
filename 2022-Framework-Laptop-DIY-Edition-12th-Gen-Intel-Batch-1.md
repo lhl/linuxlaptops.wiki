@@ -296,6 +296,18 @@ Using:
 
 * Display uses ~2.1W at 100% (440 nits)
 
+### References
+
+* [Linux battery life tuning - Linux - Framework Community](https://community.frame.work/t/linux-battery-life-tuning/6665)
+
+* [12th gen battery questions on linux - Linux - Framework Community](https://community.frame.work/t/12th-gen-battery-questions-on-linux/20729)
+
+* [Power optimizations under Windows: lower temps, longer battery life - Framework Laptop - Framework Community](https://community.frame.work/t/power-optimizations-under-windows-lower-temps-longer-battery-life/19505)
+
+* [Battery Life? - Framework Laptop - Framework Community](https://community.frame.work/t/battery-life/861)
+
+* [[Battery Life] Impact of RAM / memory configuration + extra data - Framework Laptop - Framework Community](https://community.frame.work/t/battery-life-impact-of-ram-memory-configuration-extra-data/6426)
+
 ### powerstat Summaries
 
 @ 200 nits
@@ -511,20 +523,43 @@ Range (°C)    Count
 30.700 - 30.999    14 #####################################
 ```
 
-## Sleep Performance
+## Sleep and Suspend
 
-From my initial 5.18 install,  deep sleep is enabled by default
+One know issue with the Framework is that it has higher than average (but sadly, not unheard of) power consumption when sleeping, so it's worth digging in more.
+
+From my initial 5.18 install,  "deep"" sleep is enabled by default with no kernel options required:
 
 ```shell
 # cat /sys/power/mem_sleep
 [s2idle] deep
 ```
 
+Here's what ACPI reports on boot:
+
+```shell
+# dmesg | grep S0
+[    0.351924] ACPI: PM: (supports S0 S3 S4 S5)
+```
+
+Note that despite reporting "deep" ([S3 Suspend-to-RAM](https://www.kernel.org/doc/Documentation/power/states.txt)), Intel chips from Tiger Lake and above do not actually support S3 anymore, only [S0ix Modern Standby](https://docs.microsoft.com/en-us/windows-hardware/design/device-experiences/modern-standby-vs-s3).
+
+Here's what a suspend gets reported as:
+
+```shell
+# dmesg | grep suspend
+[  109.633308] PM: suspend entry (s2idle)
+```
+
+The benefit I suppose is that wakeup is near instant - <1 second from a few stopwatch timing attempts, and it feels more like waking up a screen than a system (because, well, you're not I suppose).
+
+### Power Testing
+
 Since I couldn't find anything that quite did what I wanted, I ended up writing a simple utility to log suspend power drain. I've GPLv3'd it, and it can be found here: 
 
 * [GitHub - lhl/batterylog: Linux laptop battery logging tool](https://github.com/lhl/batterylog)
+* I posted about it to the Framework forums, so you can track updates and conversation here: [Linux Utility to Help Track Framework Battery Usage - Linux - Framework Community](https://community.frame.work/t/linux-utility-to-help-track-framework-battery-usage/21729)
 
-Here are some initial results:
+Here are two runs on my Framework from about half battery:
 
 ```
 Slept for 7.38 hours
@@ -532,15 +567,79 @@ Used 4.88 Wh, an average rate of 0.66 W
 For your 53.42 Wh battery this is 1.24%/hr or 29.73%/day 
 ```
 
+```
+Slept for 8.72 hours
+Used 6.10 Wh, an average rate of 0.70 W
+For your 53.67 Wh battery this is 1.30%/hr or 31.29%/day
+```
+
+As a point of reference, here's how my old Code 01 performed in comparison (`/sys/power/mem_sleep` reports `s2idle [deep]` and `dmesg | grep sleep` reports it's using S3), which is better, but still not great:
+
+```
+Slept for 9.39 hours
+Used 2.74 Wh, an average rate of 0.29 W
+For your 91.25 Wh battery this is 0.32%/hr or 7.67%/day
+```
+
 In the case of certain modules causing increased battery drain, it may be possible to disable them when not in use:
 
 - [[Guide] Automatically disable USB devices for battery savings - Linux - Framework Community](https://community.frame.work/t/guide-automatically-disable-usb-devices-for-battery-savings/20392)
+
+Windows automatically hibernates (S4) suspended laptops when battery drain reaches 5% and if you're going to use suspend on Linux, you should probably adopt a similar strategy with [suspend-then-hibernate](https://wiki.archlinux.org/title/Power_management/Suspend_and_hibernate).
+
+### Suspend References
+
+Framework specific references:
+
+* [High Battery Drain During Suspend - Community Support - Framework Community](https://community.frame.work/t/high-battery-drain-during-suspend/3736)
+
+* [Battery drain in deep suspend (linux) - Linux - Framework Community](https://community.frame.work/t/battery-drain-in-deep-suspend-linux/17945)
+
+* [Linux deep sleep - Linux - Framework Community](https://community.frame.work/t/linux-deep-sleep/2491)
+
+* [High Battery Drain During Suspend (Windows edition) - Framework Laptop - Framework Community](https://community.frame.work/t/high-battery-drain-during-suspend-windows-edition/4421)
+
+* [12th Gen battery optimization guide? - Framework Laptop - Framework Community](https://community.frame.work/t/12th-gen-battery-optimization-guide/20777)
+
+General reference:
+
+* [Linux* S0ix Troubleshooting | 01.org](https://01.org/blogs/qwang59/2020/linux-s0ix-troubleshooting)
+
+* [How to achieve S0ix states in Linux* | 01.org](https://01.org/blogs/qwang59/2018/how-achieve-s0ix-states-linux)
+
+* [System Power States - Win32 apps | Microsoft Docs](https://docs.microsoft.com/en-us/windows/win32/power/system-power-states)
+
+* [System Sleeping States - Windows drivers | Microsoft Docs](https://docs.microsoft.com/en-us/windows-hardware/drivers/kernel/system-sleeping-states)
+
+Suspend is traditionally quite buggy depending heavily on BIOS/vendor implementations. S0ix has been even worse, especially on Linux
+
+* [2022-05-05 Intel Has A Solution For Hot Linux Laptops Draining The Battery While Trying To Sleep](https://www.phoronix.com/news/Intel-S0ix-Linux-Failure-Hot)
+
+* [2022-01-04 Fix for rare (~1%) s0ix failures o AMD systems](https://bugs.launchpad.net/ubuntu/+source/linux-oem-5.14/+bug/1956373)
+
+* [2021-02-21 S0ix: Unable to achieve S0ix on Dell XPS 13 9310](https://bugzilla.kernel.org/show_bug.cgi?id=211879)
+
+## Other Power Issues
+
+There are two other power issues that you should be aware of that may or may not affect you:
+
+* The original 11th gen Framework mainboard has a known issue with the RTC battery that may require motherboard reset if it fully drains. This [has supposedly been fixed with the 12th gen board](https://community.frame.work/t/viability-of-an-ml-1220-rechargable-battery-for-rtc-cmos/17664/43).
+  
+  > For the future, with 12th Gen Intel Core, there are a few changes that prevent this from occurring. We’ve reduced RTC battery power consumption to make the RTC rail stay powered for about twice as long with the system unplugged. We’ve also designed in a path that allows the main battery to keep the RTC battery charged. Finally, we’ve designed a reset circuit that prevents the manual reset process from being needed, doing an automatic process instead.
+  
+  * [Laptop won't power on unless i plug in AC power - Community Support - Framework Community](https://community.frame.work/t/laptop-wont-power-on-unless-i-plug-in-ac-power/13085)
+  
+  * [Viability of an ML 1220 rechargable battery for RTC | CMOS - Question - Framework Community](https://community.frame.work/t/viability-of-an-ml-1220-rechargable-battery-for-rtc-cmos/17664)
+
+* The 11th gen Framework had a power drain issue when shut down that is supposedly fixed with a recent BIOS update. This shouldn't be an issue at all with the Framework, but including this thread for reference:
+  
+  * [Battery slowly drains when completely shut down - Framework Laptop - Framework Community](https://community.frame.work/t/battery-slowly-drains-when-completely-shut-down/13923) 
 
 # Arch Linux Setup and Compatibility
 
 For a full guide, see my [Arch Linux Install Guide](Arch-Linux-Install-Guide), but here are some of the Framework specific tweaks.
 
-Note, there is also forum thread of known/oustanding issues (more hardware oriented, than Linux specific) that may be of interest:
+Note, there is also forum thread of known/oustanding issues (more hardware oriented, than Linux specific) that may be of interest (most of these issues are covered in more detail above already):
 
 * [Known issues guide - Framework Laptop - Framework Community](https://community.frame.work/t/known-issues-guide/21089)
 
@@ -548,9 +647,33 @@ There is also a forum thread which serves as an official reference and discussio
 
 * [Arch Linux on the Framework Laptop - Linux - Framework Community](https://community.frame.work/t/arch-linux-on-the-framework-laptop/3843)
 
+## Software Updates
+
+Whenever I refresh hardware I like to a few updates on my software setup
+
+* My terminal setup remains largely the same
+  
+  * [fish](https://fishshell.com/) shell
+  
+  * [Starship](https://starship.rs/) prompt
+  
+  * [Atuin](https://atuin.sh/) shell history
+
+* Recently I've been swapping to Wayland for efficiency, less tearing, better HiDPI and multi-monitor support. I've been settled on [Openbox](http://openbox.org/wiki/Main_Page) on X for a long time but with Wayland I'm giving [Sway](https://swaywm.org/) and [Qtile](http://www.qtile.org/) another try.
+  
+  * I'm using [foot](https://codeberg.org/dnkl/foot) as my Wayland terminal emulator
+
+* I'm using [PipeWire](https://pipewire.org/) to replace PulseAudio (good riddance), JACK, and ALSA. Hopefully it can handle Bluetooth audio better as well...
+
+* WIP
+
 ## Full Drive Encryption w/ btrfs
 
+I decided to give full volume encryption + btrfs a try with my new Framework setup. 
+
 - [Any issues with LUKS or full disk encryption in general? - Linux - Framework Community](https://community.frame.work/t/any-issues-with-luks-or-full-disk-encryption-in-general/10725)
+
+Performance
 
 WIP
 
