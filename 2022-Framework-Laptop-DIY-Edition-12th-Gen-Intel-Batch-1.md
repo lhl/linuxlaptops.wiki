@@ -2,7 +2,7 @@
 
 ## Summary (TL;DR)
 
-The Framework is a solidly built ultrathin laptop that looks and feels great to use, and works perfectly w/ Linux OOTB. While still a new company, one year in, their promises of repairability and upgradability are actually looking pretty solid, and its an exciting development that should be exciting to any laptop/hardware enthusiasts.
+The Framework is a solidly built ultrathin laptop that looks and feels great to use, and works perfectly w/ Arch Linux OOTB. While still a new company, one year in, their promises of repairability and upgradability are actually looking pretty solid, and its an exciting development that should be exciting to any laptop/hardware enthusiasts.
 
 To me, the laptop's biggest weakness remains its battery life, both the underwhelming runtime under load (many other options have bigger batteries, use more efficient AMD processors, or both), and still too-high battery drain during suspend (this can be mitigated by suspend-then-hibernate, which Windows does by default).
 
@@ -122,7 +122,7 @@ Here's a short list of the other laptops I was looking at, and some of the pros 
   
   * The biggest con is that while still relatively compact, it weighs in at 1.7kg, so a fair bit heavier than I would like. The second con is that it only has a single SODIMM slot, and to get the GA402RK model which has 16GB soldered, you'd need to pay >\$2000 (which would let you get to 48GB max) - on the flip side, the [lowest specced GA402RJ is currently on sale at \$1400](https://www.bestbuy.com/site/asus-rog-zephyrus-14-wqxga-120hz-gaming-laptop-amd-ryzen-9-16gb-ddr5-memory-amd-radeon-rx-6700s-1tb-pcie-4-0-ssd/6494638.p?skuId=6494638) (which comes with 8GB soldered and let you max out a 40GB of memory). For me, the price wasn't so much as to really be a determining factor, just weight and jank.
   
-  * While Asus doesn't give a crap about Linux support (another big con), there is a small dedicated community that's [diligently worked on tools and compatibility](https://asus-linux.org/), and w/ some minor workarounds, [it looks like you can get the G14 fully functional in Linux](https://www.reddit.com/r/linuxhardware/comments/u5p1rs/zephyrus_g14_2022_hardware_compatibility_report/).
+  * While Asus doesn't give a crap about Linux support (another big con), there is a small dedicated community that's [diligently worked on tools and compatibility](https://asus-linux.org/), and w/ some minor elbow grease, [it looks like you can get the G14 fully functional in Linux](https://www.reddit.com/r/linuxhardware/comments/u5p1rs/zephyrus_g14_2022_hardware_compatibility_report/).
 
 * [Tuxedo Pulse 15 Gen2](https://www.tuxedocomputers.com/en/Linux-Hardware/Notebooks/15-16-inch/TUXEDO-Pulse-15-Gen2.tuxedo)
   
@@ -194,12 +194,23 @@ This Liliputing is the most comprehensive written review I've found if you're lo
 
 * [Framework Laptop Review: Modular, repairable, upgradeable laptop with a 12th-gen Intel Core processor - Liliputing](https://liliputing.com/framework-laptop-review-modular-repairable-upgradeable-laptop-with-a-12th-gen-intel-core-processor/)
 
-# Performance and Benchmarks
+# Review
 
 ## Build and Feel
 
 * Overall, I was pleasantly surprised by the build quality. The aluminum finish is great, the edges and radiused corners feel good when picking it up, and the overall feel of the chassis is very solid. It's not quite as solid feeling as a Macbook, but it's not far off either.
 - Some batches of first-gen Framework laptops had weak hinges, but those are actually manufacturing defects and should be replaced under warranty (see [one recent thread in the forums](https://community.frame.work/t/loose-hinge-problem-update-framework-support-experience-and-other-ramblings/19036)). The hinges on my Framework are very tight, with little wobble, and smooth action. They feel about as tight as you can have them and still being able to open it with one hand, which [matches the design goal](https://community.frame.work/t/explainer-lid-rigidity-hinge-force-the-cnc-top-cover-and-the-new-4-0kg-hinge-kit/19157). Personally, I don't feel like I need the heavier 4kg hinges at all.
+
+## Expansion Modules
+The Framework has 4 x USB4 (non-certified TB4) ports that are physically inset as part of an open (CC BY 4.0) [Expansion Cards](https://github.com/FrameworkComputer/ExpansionCards) system. Besides offering first party [modules for standard ports](https://frame.work/marketplace/expansion-cards), they are also encouraging the [development of third party module ecosystem](https://community.frame.work/c/developer-program/expansion-card/90).
+
+This is a neat party trick, although to me, borders on being a bit of an anti-feature, since sadly, the module count and physical dimensions means that you're actually more limited on ports than the best ultraportable alternatives. The Tuxedo InfinityBook Pro 14 Gen7 for example has 2 x USB-A, 1 x USB-C, 1 x TB4, 1 x HDMI 2.0, 1 x SD card reader, and 1 x DC-IN, almost double the number of ports.
+
+It also turns out that some of the Framework's worst power issues seem to involve the expansion modules (specifically the [HDMI](https://community.frame.work/t/battery-life/861/24) and [MicroSD](https://community.frame.work/t/high-battery-drain-during-suspend/3736/41) ones), although maybe that can be mitigated with future firmware updates.
+
+### MicroSD Card Reader Module
+One of the main uses for my laptop while traveling is copying footage, so a MicroSD card slot was a module I was looking forward to trying out. Sadly with the limited number of ports and the extra power consumption issues, it's not something I just could leave in, and it's actually a bit tough swapping modules, so from a convenience perspective, an external reader is actually preferable. The real kicker though, and something that I hadn't seen anywhere, was that copying files from a UHS-I card was actually dog slow - it maxed out at about 30MB/s, while my external reader got almost 100MB/s with the same card. 
+
 
 ## Display Brightness
 
@@ -573,7 +584,7 @@ Used 6.10 Wh, an average rate of 0.70 W
 For your 53.67 Wh battery this is 1.30%/hr or 31.29%/day
 ```
 
-As a point of reference, here's how my old Code 01 performed in comparison (`/sys/power/mem_sleep` reports `s2idle [deep]` and `dmesg | grep sleep` reports it's using S3), which is better, but still not great:
+As a point of reference, here's how my old Code 01 performed in comparison (`/sys/power/mem_sleep` reports `s2idle [deep]` and `dmesg | grep sleep` reports it's using S3), which is better (although still not great):
 
 ```
 Slept for 9.39 hours
@@ -619,7 +630,7 @@ Suspend is traditionally quite buggy depending heavily on BIOS/vendor implementa
 
 * [2021-02-21 S0ix: Unable to achieve S0ix on Dell XPS 13 9310](https://bugzilla.kernel.org/show_bug.cgi?id=211879)
 
-## Other Power Issues
+## Other Power Stuff
 
 There are two other power issues that you should be aware of that may or may not affect you:
 
@@ -634,6 +645,10 @@ There are two other power issues that you should be aware of that may or may not
 * The 11th gen Framework had a power drain issue when shut down that is supposedly fixed with a recent BIOS update. This shouldn't be an issue at all with the Framework, but including this thread for reference:
   
   * [Battery slowly drains when completely shut down - Framework Laptop - Framework Community](https://community.frame.work/t/battery-slowly-drains-when-completely-shut-down/13923) 
+
+It's not all bad with power though. One interesting thing about the Framework is that apparently charge from 5-20V [event trickle charging off a 5V source](https://community.frame.work/t/what-voltage-is-required-to-charge-the-framework-laptop/5034/6).
+
+It also supports a max charge limit (eg 80%) that can be set in the BIOS, or also dynamically via `ectool`. (neat!)
 
 # Arch Linux Setup and Compatibility
 
