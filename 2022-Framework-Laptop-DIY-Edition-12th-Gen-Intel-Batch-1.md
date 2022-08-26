@@ -210,7 +210,21 @@ This is a neat party trick, although to me, borders on being a bit of an anti-fe
 It also turns out that some of the Framework's worst power issues seem to involve the expansion modules (specifically the [HDMI](https://community.frame.work/t/battery-life/861/24) and [MicroSD](https://community.frame.work/t/high-battery-drain-during-suspend/3736/41) ones), although maybe that can be mitigated with future firmware updates.
 
 ### MicroSD Card Reader Module
-One of the main uses for my laptop while traveling is copying footage, so a MicroSD card slot was a module I was looking forward to trying out. Sadly with the limited number of ports and the extra power consumption issues, it's not something I just could leave in, and it's actually a bit tough swapping modules, so from a convenience perspective, an external reader is actually preferable. The real kicker though, and something that I hadn't seen anywhere, was that copying files from a UHS-I card was actually dog slow - it maxed out at about 30MB/s, while my external reader got almost 100MB/s with the same card.
+One of the main uses for my laptop while traveling is copying footage, so a MicroSD card slot was a module I was looking forward to trying out. Sadly with the limited number of ports and the extra power consumption issues, it's not something I just could leave in, and it's actually a bit tough swapping modules, so from a convenience perspective, an external reader actually seems preferable for me.
+
+I had some terrible initial tests with the SD Card Reader speeds, so I re-tested on a UHS-I U3 A2 V30 MicroSD card just to double check. With `hdparm -tT` to test raw read speeds, the MicroSD card module reader maxed out at about 70MB/s.
+
+```
+ Timing buffered disk reads: 212 MB in  3.01 seconds =  70.39 MB/sec
+```
+
+My relatively cheap [Anker SD4.0 reader](https://www.ankerjapan.com/products/a8328) clocked in at almost twice that:
+
+```
+ Timing buffered disk reads: 404 MB in  3.01 seconds = 134.33 MB/sec
+```
+
+This also bore out in real world testing with `rsync` where syncing a folder of image files maxed out at about 90MB/s for the module vs 145MB/s on the external reader. When copying larger media files, the external reader managed to clock even faster, up to 160MB/s.
 
 ### Third Party Modules
 A few people are working on some interesting stuff:
