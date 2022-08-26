@@ -308,6 +308,13 @@ Using:
 
 * Display uses ~2.1W at 100% (440 nits)
 
+NOTE: If I don't have a WM running, at 0% backlight, the idle power is around 2.6W, but I don't think that's a very realistic/common scenario. Also, it's worth noting that depending on the apps/accessories you have running you might never get to these idle power levels.
+
+When I have an adapter plugged into the USB-C ports, I never get to C10 (only C8) idle, which along with the device drain itself, appears to more than double idle power consumption. Similarly, when running Firefox with some tabs and no obviously badly behaving pages (crazy JS, etc), idle power also tends to move into the 6W+ range.
+
+General light usages seems to average 8-12W. Based on that range, I'd expect battery life to be around 5-6 hours, although I haven't done any actual rundown tests myself so far.
+
+
 ### References
 
 * [Linux battery life tuning - Linux - Framework Community](https://community.frame.work/t/linux-battery-life-tuning/6665)
