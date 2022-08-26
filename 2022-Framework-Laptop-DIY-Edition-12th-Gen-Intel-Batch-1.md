@@ -194,7 +194,7 @@ Notebookcheck has relatively thorough and standardized reviews that make it easy
   
   * See also their 2021 11th gen review: [Framework Laptop 13.5 Review: If Microsoft Made A Repairable Surface Laptop, This Would Be It - NotebookCheck.net Reviews](https://www.notebookcheck.net/Framework-Laptop-13-5-Review-If-Microsoft-Made-A-Repairable-Surface-Laptop-This-Would-Be-It.551850.0.html)
 
-This Liliputing is the most comprehensive written review I've found if you're looking for another perspective:
+This Liliputing review is the most comprehensive written review I've found if you're looking for another perspective:
 
 * [Framework Laptop Review: Modular, repairable, upgradeable laptop with a 12th-gen Intel Core processor - Liliputing](https://liliputing.com/framework-laptop-review-modular-repairable-upgradeable-laptop-with-a-12th-gen-intel-core-processor/)
 
