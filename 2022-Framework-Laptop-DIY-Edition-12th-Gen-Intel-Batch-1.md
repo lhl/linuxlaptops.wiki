@@ -718,6 +718,17 @@ sudo mkinitcpio -p linux
 
 * https://community.frame.work/t/12th-gen-not-sending-xf86monbrightnessup-down/20605/11
 
+## Optimizing Power Consumption
+Idle power consumption is surprisingly good out of the box, but of course there's additional tuning that can be done. I recommend using `powertop`, `powerstat` and/or the GNOME Power Manager to help see what's happening. `s-tui` can be good as well in combination for tracking CPU usage.
+
+WIP: tlp, thermald, throttled, auto-cpufreq, manual RAPL
+
+### GPU acceleration with Firefox
+* If using Wayland, set `MOZ_ENABLE_WAYLAND` in your environment variables/launcher to [start in Wayland mode](https://wiki.archlinux.org/title/firefox#Wayland)
+* Install `intel-media-driver` for [VA-API support](https://wiki.archlinux.org/title/firefox#Hardware_video_acceleration) and [verify](https://wiki.archlinux.org/title/Hardware_video_acceleration#Verification) with `vainfo`
+* Make sure you have hw acceleration [enabled in your config](https://wiki.archlinux.org/title/firefox#Hardware_video_acceleration)
+
+
 ## ectool
 
 [Framework's Embedded Controller (EC)](https://github.com/FrameworkComputer/EmbeddedController) is open source and one of the big benefits of that is that it's an open playground that has made a large number of hardware-level behviors much more accessible than for most other laptops.
