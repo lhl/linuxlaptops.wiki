@@ -160,6 +160,10 @@ Here's a short list of the other laptops I was looking at, and some of the pros 
       
       * The Alder Lake P chips are better binned (for efficiency) than Alder Lake H
 
+      * While I mentioned about not caring about upgrades or repairability, being able to upgrade to a next-gen CPU/motherboard at a significant discount over buying an entire new system is still something worth mentioning, and unique to the Framework
+
+      * Also worth mentioning is that the [Framework Forums](https://community.frame.work/) are not only frequented by Framework technical staff, but is one of the most active/technically oriented communities you're likely to find for any laptop brand, and is actually a huge selling point as well. This document basically started out as a collection of links of the more useful threads/posts.
+
 * Star Labs Starbook Mk V
   
   * Star Labs get kudos for having a unique ODM design. It's pretty slick and they have a 5800U (Zen3) version, but only have a FHD 16:9 display option (which may be preferred by some, but not me).
@@ -225,6 +229,74 @@ My relatively cheap [Anker SD4.0 reader](https://www.ankerjapan.com/products/a83
 ```
 
 This also bore out in real world testing with `rsync` where syncing a folder of image files maxed out at about 90MB/s for the module vs 145MB/s on the external reader. When copying larger media files, the external reader managed to clock even faster, up to 160MB/s.
+
+Note, here's my confirmation of the MicroSD card reader causing a significant increase in power usage. On a fresh reboot in sway, here's what power consumption looks like with my standard 2 x USB-C, 2 x USB-A setup:
+```
+Summary:
+System:   2.87 Watts on average with standard deviation 0.10  
+
+C-State    Resident      Count Latency 
+C10         99.809%      52612     230
+C8           0.006%        368     200
+C6           0.006%        388     170
+C1E          0.016%       3125       2
+POLL         0.000%         15       0
+C0           0.162%
+
+Histogram (of 30 power measurements)
+
+Range (Watts) Count
+2.765 - 2.801    11 ########################################
+2.802 - 2.839     2 #######
+2.840 - 2.876     6 #####################
+2.877 - 2.914     2 #######
+2.915 - 2.952     3 ##########
+2.953 - 2.989     4 ##############
+2.990 - 3.027     0 
+3.028 - 3.064     0 
+3.065 - 3.102     1 ###
+3.103 - 3.139     1 ###
+```
+
+And here's what it looks like with one of the USB-A cards swapped for the MicroSD Card Reader:
+
+```
+System:   5.03 Watts on average with standard deviation 0.05  
+
+C-State    Resident      Count Latency 
+C10         99.833%      54103     230
+C8           0.007%        405     200
+C6           0.006%        392     170
+C1E          0.023%       3459       2
+POLL         0.000%          7       0
+C0           0.131%
+
+Histogram (of 30 power measurements)
+
+Range (Watts) Count
+4.958 - 4.977     5 #################################
+4.978 - 4.997     5 #################################
+4.998 - 5.017     5 #################################
+5.018 - 5.037     6 ########################################
+5.038 - 5.058     2 #############
+5.059 - 5.078     3 ####################
+5.079 - 5.098     1 ######
+5.099 - 5.118     2 #############
+5.119 - 5.138     0 
+5.139 - 5.159     1 ######
+```
+
+Interestingly, it actually gets warm enough for the fan to spin up. I did a sanity check with `powertop` and it appears that `powerstat` may not be reporting C-states correctly for Alder Lake. Here's what `powertop` says, which seems more believable given the bump in temps/power usage:
+
+```
+C2 (pc2)   16.7%
+C3 (pc3)    7.8%
+C6 (pc6)    1.4%
+C7 (pc7)    0.0%
+C8 (pc8)   67.3%
+C9 (pc9)    0.0%
+C10 (pc10)  0.0%
+```
 
 ### Third Party Modules
 A few people are working on some interesting stuff:
