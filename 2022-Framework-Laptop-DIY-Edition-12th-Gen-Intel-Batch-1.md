@@ -692,11 +692,11 @@ There is also a forum thread which serves as an official reference and discussio
 
 * [Arch Linux on the Framework Laptop - Linux - Framework Community](https://community.frame.work/t/arch-linux-on-the-framework-laptop/3843)
 
-## Software Updates
+## New Software
 
-Whenever I refresh hardware I like to a few updates on my software setup
+Whenever I refresh hardware I like to try some new things...
 
-* My terminal setup remains largely the same
+* My terminal setup remains largely the same:
   
   * [fish](https://fishshell.com/) shell
   
@@ -704,17 +704,16 @@ Whenever I refresh hardware I like to a few updates on my software setup
   
   * [Atuin](https://atuin.sh/) shell history
 
-* Recently I've been swapping to Wayland for efficiency, less tearing, better HiDPI and multi-monitor support. I've been settled on [Openbox](http://openbox.org/wiki/Main_Page) on X for a long time but with Wayland I'm giving [Sway](https://swaywm.org/) and [Qtile](http://www.qtile.org/) another try.
+* Recently I've been swapping to Wayland for efficiency, less tearing, better HiDPI and mixed DPI multi-monitor support. I've been settled on [Openbox](http://openbox.org/wiki/Main_Page) on X for a long time but with Wayland I ended up just going with GNOME on my previous laptop to just get something reasonably producitve, but now I'm giving [Sway](https://swaywm.org/) and [Qtile](http://www.qtile.org/) another real try.
   
   * I'm using [foot](https://codeberg.org/dnkl/foot) as my Wayland terminal emulator
 
 * I'm using [PipeWire](https://pipewire.org/) to replace PulseAudio (good riddance), JACK, and ALSA. Hopefully it can handle Bluetooth audio better as well...
 
-* WIP
 
 ## Full Drive Encryption w/ btrfs
 
-I decided to give full volume encryption + btrfs a try with my new Framework setup. 
+I also decided to give full volume encryption + btrfs a try with my new Framework setup. 
 
 - [Any issues with LUKS or full disk encryption in general? - Linux - Framework Community](https://community.frame.work/t/any-issues-with-luks-or-full-disk-encryption-in-general/10725)
 
