@@ -202,6 +202,7 @@ This Liliputing is the most comprehensive written review I've found if you're lo
 - Some batches of first-gen Framework laptops had weak hinges, but those are actually manufacturing defects and should be replaced under warranty (see [one recent thread in the forums](https://community.frame.work/t/loose-hinge-problem-update-framework-support-experience-and-other-ramblings/19036)). The hinges on my Framework are very tight, with little wobble, and smooth action. They feel about as tight as you can have them and still being able to open it with one hand, which [matches the design goal](https://community.frame.work/t/explainer-lid-rigidity-hinge-force-the-cnc-top-cover-and-the-new-4-0kg-hinge-kit/19157). Personally, I don't feel like I need the heavier 4kg hinges at all.
 
 ## Expansion Modules
+
 The Framework has 4 x USB4 (non-certified TB4) ports that are physically inset as part of an open (CC BY 4.0) [Expansion Cards](https://github.com/FrameworkComputer/ExpansionCards) system. Besides offering first party [modules for standard ports](https://frame.work/marketplace/expansion-cards), they are also encouraging the [development of third party module ecosystem](https://community.frame.work/c/developer-program/expansion-card/90).
 
 This is a neat party trick, although to me, borders on being a bit of an anti-feature, since sadly, the module count and physical dimensions means that you're actually more limited on ports than the best ultraportable alternatives. The Tuxedo InfinityBook Pro 14 Gen7 for example has 2 x USB-A, 1 x USB-C, 1 x TB4, 1 x HDMI 2.0, 1 x SD card reader, and 1 x DC-IN, almost double the number of ports.
@@ -648,7 +649,7 @@ There are two other power issues that you should be aware of that may or may not
 
 It's not all bad with power though. One interesting thing about the Framework is that apparently charge from 5-20V [event trickle charging off a 5V source](https://community.frame.work/t/what-voltage-is-required-to-charge-the-framework-laptop/5034/6).
 
-It also supports a max charge limit (eg 80%) that can be set in the BIOS, or also dynamically via `ectool`. (neat!)
+It also supports a max charge limit (eg 80%) that can be set in the BIOS, or [also dynamically](https://community.frame.work/t/battery-charge-control-thresholds-in-sysfs/21385/5) via `ectool`. (neat!)
 
 # Arch Linux Setup and Compatibility
 
@@ -719,15 +720,36 @@ sudo mkinitcpio -p linux
 * https://community.frame.work/t/12th-gen-not-sending-xf86monbrightnessup-down/20605/11
 
 ## Optimizing Power Consumption
+
 Idle power consumption is surprisingly good out of the box, but of course there's additional tuning that can be done. I recommend using `powertop`, `powerstat` and/or the GNOME Power Manager to help see what's happening. `s-tui` can be good as well in combination for tracking CPU usage.
 
-WIP: tlp, thermald, throttled, auto-cpufreq, manual RAPL
+* [TLP](https://linrunner.de/tlp/) - the grandaddy laptop power optimization tool, you should definitely install this if you're not using a [conflicting tool](https://linrunner.de/tlp/faq/installation.html#does-tlp-conflict-with-other-power-management-tools)
+
+* [thermald](https://github.com/intel/thermal_daemon) - Intel's tool that's useful for capping the processor based on temperature limits.
+
+* [throttled](https://github.com/erpalma/throttled) - this seems to be a popular tool but I don't use it since it can conflict with TLP and undervolting doesn't work anymore from 11th gen on due to [Plundervolt](https://plundervolt.com/)
+
+* [auto-cpufreq](https://github.com/AdnanHodzic/auto-cpufreq) - another popular tool, I don't use it because it also conflicts with TLP (but focuses on CPU)
+
+* Linux also provides RAPL access via sysfs and some utilities that let you manually adjust power limits directly (also EPP)
+  
+  * [Thermal management on Linux with RAPL limits - Linux - Framework Community](https://community.frame.work/t/thermal-management-on-linux-with-rapl-limits/17416)
+  
+  * [Battery Life? - #13 by Kieran_Levin - Framework Laptop - Framework Community](https://community.frame.work/t/battery-life/861/13)
+  
+  * [Linux battery life tuning - #204 by Michael_Wu - Linux - Framework Community](https://community.frame.work/t/linux-battery-life-tuning/6665/204)
+
+* The Framework laptop also allows you to store certain limits in the EC itself
+  
+  * [Battery Life? - #138 by DHowett - Framework Laptop - Framework Community](https://community.frame.work/t/battery-life/861/138)
+  
+  * [Battery Life? - #142 by Kieran_Levin - Framework Laptop - Framework Community](https://community.frame.work/t/battery-life/861/142)
 
 ### GPU acceleration with Firefox
+
 * If using Wayland, set `MOZ_ENABLE_WAYLAND` in your environment variables/launcher to [start in Wayland mode](https://wiki.archlinux.org/title/firefox#Wayland)
 * Install `intel-media-driver` for [VA-API support](https://wiki.archlinux.org/title/firefox#Hardware_video_acceleration) and [verify](https://wiki.archlinux.org/title/Hardware_video_acceleration#Verification) with `vainfo`
 * Make sure you have hw acceleration [enabled in your config](https://wiki.archlinux.org/title/firefox#Hardware_video_acceleration)
-
 
 ## ectool
 
