@@ -54,6 +54,8 @@ For more details:
 
 * [My hw-probe results](https://linux-hardware.org/?probe=3f71cac385) (probably the most interesting bit for spec geeks)
 
+* [Framework Laptop - Gentoo Wiki](https://wiki.gentoo.org/wiki/Framework_Laptop) - includes 12th gen and expansion card charts, has some vendor/product ids, kernel drivers, kernel versions listed
+
 * [Framework Laptop - ArchWiki](https://wiki.archlinux.org/title/Framework_Laptop) (currently focused on 11th gen but will likely be updated in the future)
 
 ## My Configuration
