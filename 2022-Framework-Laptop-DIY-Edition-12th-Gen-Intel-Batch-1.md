@@ -319,7 +319,7 @@ I'll probably revisit with some more display testing with my Calibrite ColorChec
 | 25%  | 109              | 47             |
 | 1%   | 9                | 7              |
 
-* My old Code 01 has a [Sharp LQ156M1JW01](https://www.panelook.com/LQ156M1JW01_Sharp_15.6_LCM_overview_45233.html) which is supposed to be a 300 nit display. I'm not sure if it's dimmed over time, or if it was just a poor copy. NBC tested this same panel in this chassis [at 314 nits](https://www.notebookcheck.net/Tuxedo-Pulse-15-Laptop-Review-AMD-powered-15-inch-Linux-Ultrabook.528770.0.html#toc-3), but mine comes in considerably lower. Max brightness does not change when plugged in vs on battery.
+* My old Code 01 has a [Sharp LQ156M1JW01](https://www.panelook.com/LQ156M1JW01_Sharp_15.6_LCM_overview_45233.html) which is supposed to be a 300 nit display. I'm not sure if it's dimmed over time, or if it was just a poor copy. Notebookcheck tested this same panel in this chassis [at 314 nits](https://www.notebookcheck.net/Tuxedo-Pulse-15-Laptop-Review-AMD-powered-15-inch-Linux-Ultrabook.528770.0.html#toc-3), but mine comes in considerably lower. Max brightness does not change when plugged in vs on battery.
 * Based on these measurements, the Framework display is **almost twice as bright** (+90%) as my old laptop's.
 * The Framework display (at center) is a fair bit brighter than the advertised 400 nits. It compares well w/ my Asus ROG M16 that claims 500 nits (but measures 454 nits).
 * The Framework turns off the display completely at `light -S 0`
