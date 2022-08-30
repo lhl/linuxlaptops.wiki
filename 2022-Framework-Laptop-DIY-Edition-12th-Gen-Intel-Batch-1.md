@@ -384,6 +384,28 @@ For reference, here's the [average CPU Mark for these CPUs](https://www.cpubench
 | -------- | ------------------- | ----------------- | ----------------- |
 | CPU Mark | 17206               | 18972             | 45856             |
 
+## CPU Measurements
+Besides getting some benchmark to set ballpark expectations of max CPU, I'm mostly not interested in top speeds, but a few notes of interest:
+
+* The Framework has a "max_power_uw" of 28000000 (28W) set for PL1 that appears set a top-end limit for power consumption regardless of what you change the "power_limit_uw" to.
+* For my all-core stress test measurements in `stress -c 16`/`s-tui`, in 26C ambient, when plugged in, this gets you 2.8-2.9GHz sustained on the P-cores at an 89C package temperature. Putting this on my stand lowers the package temperature to 81C, but P-core frequency still doesn't go beyond 2.9GHz. With `tlp` and `thermald` loaded (but basically unmodified), the max all core drops to 2.2GHz and about 67C. Total draw reported by the battery under this workload is ~27W.
+* One interesting thing is setting `perf_bias` manually with `cpupower` doesn't seem to do anything to clock speeds. It does appear to update the [energy bias hint](https://docs.kernel.org/admin-guide/pm/intel_epb.html)...
+* Disappointingly, when streaming YouTube videos in Firefox (5GHz 802.11ac w/ a very strong -50dBm signal, 50% display brigtness, full hw video acceleration confirmed in the browser and w/ `intel_gpu_top`) the Framework ends up using about 10W. Decoding the same `yt-dlp`'d vp9 video as a webm file with `mpv` or using `mpv` to play a 1080p h.264 also ends up being almost the same (8-9W). Again, this is with VA-API hw video acceleration confirmed. `intel_gpu_top` reports about 2W of power usage when playing video (if I'm reading the top bar correctly).
+* I'll add some more CPU and power observations as I come across them if they're worth noting.
+
+Here is a collection of useful resources/tools for looking at/tweaking performance:
+
+* [A Minimum Complete Tutorial of CPU Power Management, C-states and P-states](https://metebalci.com/blog/a-minimum-complete-tutorial-of-cpu-power-management-c-states-and-p-states/)
+* [Arch Wiki: CPU frequency scaling](https://wiki.archlinux.org/title/CPU_frequency_scaling)
+* [CPU Frequency Scaling On Linux With cpupower](https://krimson8.github.io/linux/2019/03/13/Configuring-CPU-frequency.html)
+* [cpupower](https://github.com/torvalds/linux/tree/master/tools/power/cpupower/utils) - the [man page](https://linux.die.net/man/1/cpupower) is a good place to get started
+* [powercap](https://github.com/powercap/powercap) - this includes `powercap-info` and `powercap-set` and lets you interact with [RAPL](https://web.eece.maine.edu/~vweaver/projects/rapl/) ([see](https://01.org/blogs/2014/running-average-power-limit-%E2%80%93-rapl) [also](https://www.kernel.org/doc/html/latest/power/powercap/powercap.html))
+* [turbostat](https://manpages.ubuntu.com/manpages/trusty/man8/turbostat.8.html) - another Linux built-in that can give detailed information on frequency and idle statistics - `turbostat -S` keeps it to one line and is this tool is a good way to see what any particular workload is doing (connected via SSH, when idle, running `turbostat` reports a relatively steady ~99.8% C10%, so remote monitoring has a pretty neglible performance impact)
+* [corefreq](https://github.com/cyring/CoreFreq) - this is a nice visualization tool that combines frequency and power reporting, but requires loading a kernel module and starting a daemon to run
+* [iwconfig](https://hewlettpackard.github.io/wireless-tools/Tools.html) - Arch package: `wireless_tools`
+* [igt-gpu-tools](https://cgit.freedesktop.org/xorg/app/intel-gpu-tools/) - this includes `intel_gpu_top`; Arch package: `intel-gpu-tools`
+* [setPL](https://github.com/horshack-dpreview/setPL) - a simple shell script for setting PL1/PL2
+
 ## Battery on Idle
 
 Using:
@@ -642,7 +664,7 @@ Range (°C)    Count
 
 One know issue with the Framework is that it has higher than average (but sadly, not unheard of) power consumption when sleeping, so it's worth digging in more.
 
-From my initial 5.18 install,  "deep"" sleep is enabled by default with no kernel options required:
+From my initial 5.18 install,  "deep" sleep is enabled by default with no kernel options required:
 
 ```shell
 # cat /sys/power/mem_sleep
