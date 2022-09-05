@@ -183,10 +183,17 @@ Here's a short list of the other laptops I was looking at, and some of the pros 
   * A secondary problem is that the OLED display is the big selling point, but Notebookcheck did a [review of the Intel version](https://www.notebookcheck.net/Asus-VivoBook-S-14X-S5402Z-review-World-s-first-14-5-inch-2-8K-120-Hz-OLED-laptop.631583.0.html) and found the claimed 550-600 nits is only enabled for HDR content, and for regular usage, the max brightness is <400 nits. Even worse, the PWM (active at any brightness <100%) was measured at 240 Hz, which is low enough to [cause problems](https://www.dial.de/en-GB/projects/ieee-1789-a-new-standard-for-evaluating-flickering-leds/) for most people.
 
 * [GPD WIN Max 2 (Ryzen 6800U)]((https://gpd.hk/gpdwinmax2))
-  
   * While no Linux laptop manufacturers can seem to get Ryzen 6000s for their thin and lights, it seems like Chinese handheld manufacturers have [not had this problem]([The biggest unboxing of AMD Ryzen CPUs ever: 3,500 Ryzen 7 6800U chips - VideoCardz.com](https://videocardz.com/newz/the-biggest-unboxing-of-amd-ryzen-cpus-ever-3500-ryzen-7-6800u-chips)). ¯\\\_(ツ)\_/¯
-  
   * While it's too small for my needs, I can't say that it isn't tempting, and if something netbook sized can fulfill your productivity needs (single terminal/editor, notetaking, etc), this badboy has some crazy specs - up to 32GB of soldered LPDDR5-6400, dual M.2 (1 x 2280 + 1 x 2230), 4G LTE module, at 67Wh battery in a tiny 1kg package, at a $1300 price point ([early shipping Sep 2022](https://www.indiegogo.com/projects/gpd-win-max-2-handheld-gaming-pc-4g-lte-amd-6800u#/)) - oh, and it's a gaming handheld as well which [can run modern AAA games decently](https://www.youtube.com/watch?v=rHBLFVZAc7I).
+* It looks like as of the end of August 2022, there actually is actually a 2022 Mechrevo Code 01 refresh in China with a 6800H running at 54W TDP. The 64GB version is available for [about $1000 at their official JD store](https://item.jd.com/100030316577.html). There's also a [Chinese YouTube video review online](https://www.youtube.com/watch?v=z6oMEsDtFCM).
+	* A revised, and sleeker looking chassis
+	* 1.9kg vs 1.5kg, so a fair bit chonkier
+	* 70Wh instead of 91Wh battery, so a bit of a step back there as well...
+	* 2 x DDR5-4800 SODIMMs and 2 x 2280 NVMe
+	* 350 nit 16:10 2560x1600 120Hz 100% sRGB 10-bit display w/ DC dimming. Reported panel is a [BOE NE160QDM-NY2](https://www.panelook.com/NE160QDM-NY2_BOE_16_LCM_parameter_51261.html)
+	* Ports include 2 x USB4 and HDMI and RJ45 (reportedly 2.5Gbe) on the left, 2 x USB-A 3.1 and a headphone jack on the right
+	* Comes w/ a 100W GaN USB-C PD charger
+	* Over 1000 customer reviews on their 1st-party JD store (linked above) - people seem to love it except for a few negative reviews w/ various QC issues. More [discussion (in Chinese) at smzdm](https://www.smzdm.com/p/59809998/). 
 
 ## Other Framework Reviews
 
