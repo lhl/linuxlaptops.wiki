@@ -2,6 +2,12 @@ This is the new home for an export of my original review mostly written in July 
 * https://lhl.notion.site/Mechrevo-Code-01-TongFang-PF5NU1G-Information-8009025fdefc40118ab0ea973e7e0988
 * https://www.reddit.com/r/AMDLaptops/comments/hunyv6/my_mechrevo_code01_tongfang_pf5nu1g_review/
 
+# September 2022 Update
+Apparently, there is newly released 2022 update available in China w/ a Ryzen 6800H @ 54Wh: https://item.jd.com/100030316579.html
+* It has a 16" 350 nit 16:10 2560x1600 120Hz display and new Aluminum chassis (1.9kg vs 1.5kg) and a smaller 70Wh battery, but with 2 USB4 and 2 M.2 slots
+* Chinese Summary of features: https://zhuanlan.zhihu.com/p/560573846
+* Chinese YouTube Review: https://www.youtube.com/watch?v=z6oMEsDtFCM
+
 # August 2022 Long Term Update
 After 2 years of intermittent use (about a year of the pandemic it was completely unused), I'm retiring this laptop for a [Framework Laptop](https://github.com/lhl/linuxlaptops/wiki/2022-Framework-Laptop-DIY-Edition-12th-Gen-Intel-Batch-1). I will try to find some secondary use for it at some point.
 * Overall the Code 01 has held up quite well and I wouldn't have bothered upgrading if the display hasn't been bothering me (not bright enough) now that I'm in need of mobile computing again. The lid got a cosmetic impact dent early on (literally something dropped on it) but it kept chugging along. It's also been packed in carry-on luggage frequently w/o a laptop sleeve and similarly has been fine. While the laptop didn't feel the sturdiest and many people seemed concerned about poor build quality, over time, for someone who doesn't baby their laptops, it's proven to be very robust.
