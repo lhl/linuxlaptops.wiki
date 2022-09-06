@@ -687,7 +687,7 @@ Here's what ACPI reports on boot:
 [    0.351924] ACPI: PM: (supports S0 S3 S4 S5)
 ```
 
-Note that despite reporting "deep" ([S3 Suspend-to-RAM](https://www.kernel.org/doc/Documentation/power/states.txt)), Intel chips from Tiger Lake and above do not actually support S3 anymore, only [S0ix Modern Standby](https://docs.microsoft.com/en-us/windows-hardware/design/device-experiences/modern-standby-vs-s3).
+While Tiger Lake apparently [removed S3 support completely](https://www.reddit.com/r/System76/comments/k7xrtz/comment/gev9mkp/?utm_source=reddit&utm_medium=web2x&context=3), supporting only [S0ix Modern Standby](https://docs.microsoft.com/en-us/windows-hardware/design/device-experiences/modern-standby-vs-s3), apparently Alder Lake seems to have [brought it back](https://edc.intel.com/content/www/us/en/design/ipla/software-development-platforms/client/platforms/alder-lake-desktop/12th-generation-intel-core-processors-datasheet-volume-1-of-2/002/advanced-configuration-and-power-interface-acpi-states-supported/)?
 
 Here's what a suspend gets reported as:
 
@@ -696,7 +696,7 @@ Here's what a suspend gets reported as:
 [  109.633308] PM: suspend entry (s2idle)
 ```
 
-The benefit I suppose is that wakeup is near instant - <1 second from a few stopwatch timing attempts, and it feels more like waking up a screen than a system (because, well, you're not I suppose).
+In any case, wakeup from suspent-to-ram is near instant - <1 second from a few stopwatch timing attempts, and it feels more like waking up a screen than a system.
 
 ### Power Testing
 
