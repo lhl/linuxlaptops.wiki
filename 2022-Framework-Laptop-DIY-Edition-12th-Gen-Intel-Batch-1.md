@@ -884,7 +884,22 @@ My recommendations are to install `tlp` and `thermald` and call it a day unless 
   
   * [Battery Life? - #142 by Kieran_Levin - Framework Laptop - Framework Community](https://community.frame.work/t/battery-life/861/142)
 
-### GPU acceleration with Firefox
+## USB Ethernet
+One issue you may run into with TLP is that your USB LAN adapter may not work properly and show NO CARRIER and remain in a DOWN state even when plugged in.  The workaround is to create a file `/etc/tlp.d/54-blacklist-usbeth.conf` with the ethernet device id (you can get this via `lsusb`):
+```
+USB_BLACKLIST="0bda:8153"
+```
+* https://forum.manjaro.org/t/no-carrier-network-link-problem-with-usb-2-5-gbit-lan-adapter-realtek-rtl8156b-on-x86-64/97195
+* https://askubuntu.com/questions/1044127/usb-ethernet-adapter-realtek-r8153-keeps-disconnecting
+If this is a Realtek device you may also want to install  `r8125-dkms` to increase performance although it may cause more issues w/ overheating or other flakiness...
+* https://www.cnx-software.com/2022/02/20/fixing-performance-issues-with-realtek-rtl8156b-2-5gbe-usb-dongle-in-ubuntu/
+* https://www.jeffgeerling.com/blog/2021/check-your-driver-faster-linux-25g-networking-realtek-rtl8125b
+Performance can be tested with `iperf3`
+* https://virtualizationreview.com/articles/2021/05/05/linux-networking.aspx
+* https://www.linode.com/docs/guides/install-iperf-to-diagnose-network-speed-in-linux/
+* https://www.cyberciti.biz/faq/how-to-test-the-network-speedthroughput-between-two-linux-servers/
+
+## GPU acceleration with Firefox
 
 * If using Wayland, set `MOZ_ENABLE_WAYLAND` in your environment variables/launcher to [start in Wayland mode](https://wiki.archlinux.org/title/firefox#Wayland)
 * Install `intel-media-driver` for [VA-API support](https://wiki.archlinux.org/title/firefox#Hardware_video_acceleration) and [verify](https://wiki.archlinux.org/title/Hardware_video_acceleration#Verification) with `vainfo`
