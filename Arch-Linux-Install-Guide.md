@@ -453,6 +453,19 @@ If you have weird hardware, this may be an issue…
 - Be sure to add     `Option         "NoLogo"` to the `/etc/X11/xorg.conf` if you don't want the logo to flash w/ an Nvidia card
   - https://wiki.archlinux.org/index.php/NVIDIA#Minimal_configuration
 
+## Wayland
+Wayland window managers:
+```
+paru -S labwc
+paru -S sway
+paru -S qtile python-pywlroots
+paru -S gnome gnome-extra
+```
+* https://github.com/labwc/labwc - openbox inspired stacking window manager
+* https://wiki.archlinux.org/title/sway - i3 compatible tiling manager
+* https://wiki.archlinux.org/title/Qtile - Python based tiling manager
+* https://wiki.archlinux.org/title/GNOME - big integrated desktop environment (DE)
+
 ****
 
 ****
