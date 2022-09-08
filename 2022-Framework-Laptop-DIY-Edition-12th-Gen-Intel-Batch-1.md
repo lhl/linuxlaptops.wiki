@@ -222,6 +222,8 @@ This is a neat party trick, although to me, borders on being a bit of an anti-fe
 
 It also turns out that some of the Framework's worst power issues seem to involve the expansion modules (specifically the [HDMI](https://community.frame.work/t/battery-life/861/24) and [MicroSD](https://community.frame.work/t/high-battery-drain-during-suspend/3736/41) ones), although maybe that can be mitigated with future firmware updates.
 
+* 2022-09 There is a[ new beta firmware](https://community.frame.work/t/beta-displayport-expansion-card-firmware-update-to-reduce-system-power-consumption/22325) for the DP (and maybe soon) HDMI modules that aims to lower active and standby power usage by switching the module as a HID device based on whether anything is plugged in or not.
+
 ### MicroSD Card Reader Module
 One of the main uses for my laptop while traveling is copying footage, so a MicroSD card slot was a module I was looking forward to trying out. Sadly with the limited number of ports and the extra power consumption issues, it's not something I just could leave in, and it's actually a bit tough swapping modules, so from a convenience perspective, an external reader actually seems preferable for me.
 
