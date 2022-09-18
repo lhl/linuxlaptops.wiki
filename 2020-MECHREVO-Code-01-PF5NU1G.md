@@ -6,9 +6,9 @@ This is the new home for an export of my original review mostly written in July 
 Apparently, there is newly released 2022 update available in China w/ a Ryzen 6800H @ 54Wh: https://item.jd.com/100030316579.html
 * It has a 16" 350 nit 16:10 2560x1600 120Hz display and new Aluminum chassis (1.9kg vs 1.5kg) and a smaller 70Wh battery, but with 2 USB4 and 2 M.2 slots
 * Chinese Summary of features: https://zhuanlan.zhihu.com/p/560573846
-* Chinese YouTube Review: https://www.youtube.com/watch?v=z6oMEsDtFCM
-* Chinese YouTube User Review (focus on build quality including bulges, coil whine): https://www.youtube.com/watch?v=DDHntbOuocQ
-  * The same user has a disassembly video: https://www.youtube.com/watch?v=mnNDfap4_AU
+* Chinese Video Review: https://www.youtube.com/watch?v=z6oMEsDtFCM
+* Chinese Video User Review (focus on build quality including bulges, coil whine): https://www.youtube.com/watch?v=DDHntbOuocQ
+* Chinese disassembly video: https://www.youtube.com/watch?v=mnNDfap4_AU
 
 # August 2022 Long Term Update
 After 2 years of intermittent use (about a year of the pandemic it was completely unused), I'm retiring this laptop for a [Framework Laptop](https://github.com/lhl/linuxlaptops/wiki/2022-Framework-Laptop-DIY-Edition-12th-Gen-Intel-Batch-1). I will try to find some secondary use for it at some point.
