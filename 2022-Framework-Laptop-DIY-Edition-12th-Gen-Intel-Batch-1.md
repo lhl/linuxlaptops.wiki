@@ -863,9 +863,9 @@ sudo mkinitcpio -p linux
 
 ## Optimizing Power Consumption
 
-Idle power consumption is surprisingly good out of the box, but of course there's additional tuning that can be done. I recommend using `powertop`, `powerstat` and/or the GNOME Power Manager to help see what's happening. `s-tui` can be good as well in combination for tracking CPU usage.
+Idle power consumption is surprisingly good out of the box, but of course there's additional tuning that can be done. I recommend using `powertop`, `powerstat` and/or the GNOME Power Manager to help see what's happening. `s-tui` can be good as well in combination for tracking CPU usage. `turbostat` can also be useful for C-state/processor insight.
 
-My recommendations are to install `tlp` and `thermald` and call it a day unless you have more specific needs/know what you're doing.
+My recommendation is to install `tlp` and `thermald` and call it a day unless you have more specific needs/know what you're doing.
 
 * [TLP](https://linrunner.de/tlp/) - the grandaddy laptop power optimization tool, you should definitely install this if you're not using a [conflicting tool](https://linrunner.de/tlp/faq/installation.html#does-tlp-conflict-with-other-power-management-tools)
 
