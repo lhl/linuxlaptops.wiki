@@ -952,3 +952,24 @@ One of the more useful applications of the ectool is to modify the fan curves an
 * [Changing the fan temperture points with ectool - #4 by NM64 - Linux - Framework Community](https://community.frame.work/t/changing-the-fan-temperture-points-with-ectool/17355/4)
 
 * [[Linux] Fan speed controller with custom speed curve - Linux - Framework Community](https://community.frame.work/t/linux-fan-speed-controller-with-custom-speed-curve/17208)
+
+## Kernels
+I recommend having `linux-lts` or `linux-mainline` available as a backup kernel if you are doing automatic upgrades. The [kernel 5.9.12 update was a disaster](https://wiki.archlinux.org/title/chromium#Hardware_video_acceleration) for example, so it's always better to have something you can boot into for safety.
+
+Even better, you can disable kernel updates entirely by setting this in the `IgnorePkg` line in `/etc/pacman.conf`. Something like:
+
+```
+IgnorePkg = linux linux-headers
+```
+
+With the talk of different kernels, I decided to do a comparison between `linux` (the default Arch kernel), `linux-mainline`, and `linux-clear` (MALDERLAKE compile) AUR packages. Both the AUR packages are from-source compiles so take a while to compile. Make sure your [makepkg is set for the right number of threads](https://wiki.archlinux.org/title/makepkg#Improving_compile_times) for your CPU, otherwise you will be waiting for quite a while.
+
+The long and short of it is that you probably want to stick with `linux` for the best battery performance. From my testing, I'd avoid `linux-clear` if battery life is important at all. When plugged in, performance is ever-so-slightly better, but on battery it basically keeps the same performance, profile, which just murders battery life (this is with the same `thermald` and `tlp` settings running, just swapping kernels).
+
+
+
+
+# Framework Laptop Common Issues
+To check for discussion on common problems, one can look at the top threads [from the current quarter](https://community.frame.work/top?period=quarterly) or [all time](https://community.frame.work/top?period=all) from the official discussion forums.
+
+There is a [Known issues guide](https://community.frame.work/t/known-issues-guide/21089) thread in the forums as well that might have some useful links/discussion. 
