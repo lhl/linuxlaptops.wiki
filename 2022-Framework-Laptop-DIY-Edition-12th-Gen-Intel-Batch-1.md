@@ -221,7 +221,7 @@ The Framework has 4 x USB4 (non-certified TB4) ports that are physically inset a
 This is a neat party trick, although to me, borders on being a bit of an anti-feature, since sadly, the module count and physical dimensions means that you're actually more limited on ports than the best ultraportable alternatives. The Tuxedo InfinityBook Pro 14 Gen7 for example has 2 x USB-A, 1 x USB-C, 1 x TB4, 1 x HDMI 2.0, 1 x SD card reader, and 1 x DC-IN, almost double the number of ports.
 
 It also turns out that some of the Framework's worst power issues seem to involve the expansion modules (specifically the [HDMI](https://community.frame.work/t/battery-life/861/24) and [MicroSD](https://community.frame.work/t/high-battery-drain-during-suspend/3736/41) ones), although maybe that can be mitigated with future firmware updates.
-
+* The Framework [uses 4 x JHL8040R (Burnside Bridge) retimers](https://github.com/FrameworkComputer/Mainboard/blob/main/Electrical/Mainboard_Interfaces_Schematic.pdf) to connect to the Intel CPU's iTBT controller. They recently (2022-09) [spoke about some new learnings on improving their behavior](https://news.ycombinator.com/item?id=32927094) that should lead to improved active and standby battery life. 
 * 2022-09 There is a[ new beta firmware](https://community.frame.work/t/beta-displayport-expansion-card-firmware-update-to-reduce-system-power-consumption/22325) for the DP (and maybe soon) HDMI modules that aims to lower active and standby power usage by switching the module as a HID device based on whether anything is plugged in or not.
 
 ### MicroSD Card Reader Module
