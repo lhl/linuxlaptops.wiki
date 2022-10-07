@@ -904,11 +904,24 @@ Performance can be tested with `iperf3`
 * https://www.linode.com/docs/guides/install-iperf-to-diagnose-network-speed-in-linux/
 * https://www.cyberciti.biz/faq/how-to-test-the-network-speedthroughput-between-two-linux-servers/
 
-## GPU acceleration with Firefox
+## Hardware Video Acceleration
+First, make sure your system is supporting VA-API
+* `linux-firmeware` and `intel-media-driver` for support
+* `intel-gpu-tools` (for `intel_gpu_top`) and `libva-utils` (for `vainfo`) to monitor
+* `mpv` as test app
 
+For additional reference: https://wiki.archlinux.org/title/Hardware_video_acceleration
+
+Firefox:
 * If using Wayland, set `MOZ_ENABLE_WAYLAND` in your environment variables/launcher to [start in Wayland mode](https://wiki.archlinux.org/title/firefox#Wayland)
 * Install `intel-media-driver` for [VA-API support](https://wiki.archlinux.org/title/firefox#Hardware_video_acceleration) and [verify](https://wiki.archlinux.org/title/Hardware_video_acceleration#Verification) with `vainfo`
 * Make sure you have hw acceleration [enabled in your config](https://wiki.archlinux.org/title/firefox#Hardware_video_acceleration)
+
+Chrome (doesn't work for me):
+* I've been unable to get `google-chrome-beta` to do HW video decoding. Here's the most detailed thread on the topic I was able to find: https://forum.manjaro.org/t/howto-enable-hardware-video-acceleration-video-decode-in-google-chrome-brave-vivaldi-and-opera-browsers/51895
+	* https://wiki.archlinux.org/title/chromium#Hardware_video_acceleration
+	* https://www.reddit.com/r/archlinux/comments/x1z0a0/enable_gpu_accelerationhw_videodecode_and_encode/
+* `chromium-wayland-vaapi` might be an option to try...
 
 ## ectool
 
