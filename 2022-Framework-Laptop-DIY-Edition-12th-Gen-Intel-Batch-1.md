@@ -207,6 +207,8 @@ This Liliputing review is the most comprehensive written review I've found if yo
 
 * [Framework Laptop Review: Modular, repairable, upgradeable laptop with a 12th-gen Intel Core processor - Liliputing](https://liliputing.com/framework-laptop-review-modular-repairable-upgradeable-laptop-with-a-12th-gen-intel-core-processor/)
 
+Another fellow (Debian) Linux user, anarcat, has started keeping a similar doc and has been doing their own detailed review and notes. Highly recommended if you're looking for another perspective and more testing: https://anarc.at/hardware/laptop/framework-12th-gen/
+
 # Review
 
 ## Build and Feel
