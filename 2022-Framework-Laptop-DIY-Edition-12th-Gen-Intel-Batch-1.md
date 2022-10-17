@@ -422,6 +422,7 @@ Here is a collection of useful resources/tools for looking at/tweaking performan
 * [igt-gpu-tools](https://cgit.freedesktop.org/xorg/app/intel-gpu-tools/) - this includes `intel_gpu_top`; Arch package: `intel-gpu-tools`
 * [setPL](https://github.com/horshack-dpreview/setPL) - a simple shell script for setting PL1/PL2
 * [Manual tweaking of EPP (energy performance preference)](https://community.frame.work/t/linux-battery-life-tuning/6665/204) - This is typically handled w/ EPB. See some more reference with [x86_energy_perf_policy](https://manpages.debian.org/testing/linux-cpupower/x86_energy_perf_policy.8.en.html) and [intel_pstate](https://www.kernel.org/doc/html/v4.19/admin-guide/pm/intel_pstate.html) docs
+* [Improving thermal management with Intel Running Average Power Limit (RAPL)](https://github.com/junaruga/framework-laptop-config/wiki/Improving-thermal-management-with-Intel-Running-Average-Power-Limit-(RAPL)) - Framework user's RAPL customizations
 
 ## Battery on Idle
 
