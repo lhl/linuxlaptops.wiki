@@ -783,8 +783,8 @@ There are two other power issues that you should be aware of that may or may not
   > For the future, with 12th Gen Intel Core, there are a few changes that prevent this from occurring. We’ve reduced RTC battery power consumption to make the RTC rail stay powered for about twice as long with the system unplugged. We’ve also designed in a path that allows the main battery to keep the RTC battery charged. Finally, we’ve designed a reset circuit that prevents the manual reset process from being needed, doing an automatic process instead.
   
   * [Laptop won't power on unless i plug in AC power - Community Support - Framework Community](https://community.frame.work/t/laptop-wont-power-on-unless-i-plug-in-ac-power/13085)
-  
   * [Viability of an ML 1220 rechargable battery for RTC | CMOS - Question - Framework Community](https://community.frame.work/t/viability-of-an-ml-1220-rechargable-battery-for-rtc-cmos/17664)
+  * Also, [per nrp](https://www.reddit.com/r/framework/comments/y65dum/avoiding_confirmation_bias_when_researching_linux/) w/ 12th gen, the RTC battery is completely optional for booting.
 
 * The 11th gen Framework had a power drain issue when shut down that is supposedly fixed with a recent BIOS update. This shouldn't be an issue at all with the Framework, but including this thread for reference:
   
