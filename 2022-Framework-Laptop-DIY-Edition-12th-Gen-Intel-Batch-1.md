@@ -173,6 +173,7 @@ Here's a short list of the other laptops I was looking at, and some of the pros 
 * HP Dev One
   
   * For US customers, this is an interesting, decently specced option. It's a bit cheaper and basically a variant of an EliteBook 845 G8, but [one big caveat](https://www.reddit.com/r/System76/comments/w6nkto/my_thoughts_on_the_hp_dev_one/) is that it uses a [FHD SureView display which has limited viewing angles and color weirdness](https://www.notebookcheck.net/HP-EliteBook-830-G8-business-laptop-in-review-The-1-000-nit-SureView-panel-remains-problematic.556908.0.html#toc-4). I'm glad HP is dipping their toes into the Linux laptop waters, and it's slightly cheaper than my top picks, but personally, it's just not super appealing to me. (The 845 G9 is a Ryzen 6000, but still only has FHD+ display options, and the G8 still has [some serious unfixed Linux compatibility firmware bugs](https://gitlab.freedesktop.org/drm/amd/-/issues/2004), which seems to be a theme w/ EliteBooks, so I wouldn't buy any HP laptop that wasn't like the HP Dev One with official Linux support).
+	  * [2022-10-24 Elevated Systems Video Review](https://www.youtube.com/watch?v=7oZLyHW1y-M) - thorough Linux/developer perspective review finds problems w/ the display (visual shots of a prismatic glare and poor viewing angles), also relatively poor battery life, untuned Linux setup
 
 * [Asus Vivobook S 14X OLED M5402](https://www.asus.com/Laptops/For-Home/Vivobook/Vivobook-S-14X-OLED-M5402-AMD-Ryzen-6000-Series/)
   
