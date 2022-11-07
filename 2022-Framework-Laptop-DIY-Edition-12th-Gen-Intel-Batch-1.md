@@ -952,12 +952,9 @@ Some useful threads and writeups:
 One of the more useful applications of the ectool is to modify the fan curves and to manually adjust the fan:
 
 * [GitHub - TamtamHero/fw-fanctrl](https://github.com/TamtamHero/fw-fanctrl)
-
+	* [[Linux] Fan speed controller with custom speed curve - Linux - Framework Community](https://community.frame.work/t/linux-fan-speed-controller-with-custom-speed-curve/17208)
 * [Changing the fan temperture points with ectool - Linux - Framework Community](https://community.frame.work/t/changing-the-fan-temperture-points-with-ectool/17355)
-
 * [Changing the fan temperture points with ectool - #4 by NM64 - Linux - Framework Community](https://community.frame.work/t/changing-the-fan-temperture-points-with-ectool/17355/4)
-
-* [[Linux] Fan speed controller with custom speed curve - Linux - Framework Community](https://community.frame.work/t/linux-fan-speed-controller-with-custom-speed-curve/17208)
 
 ## Kernels
 I recommend having `linux-lts` or `linux-mainline` available as a backup kernel if you are doing automatic upgrades. The [kernel 5.9.12 update was a disaster](https://wiki.archlinux.org/title/chromium#Hardware_video_acceleration) for example, so it's always better to have something you can boot into for safety.
