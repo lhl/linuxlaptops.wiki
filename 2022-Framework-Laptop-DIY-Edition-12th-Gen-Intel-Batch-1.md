@@ -378,10 +378,10 @@ There's a huge spread in results, and the Geekbench search index doesn't appeare
 
 Also, here's how the [unplugged performance compares](https://browser.geekbench.com/v5/cpu/compare/16601575?baseline=16601415) out of the box (no power setting tweaks like thermald, tlp, auto-cpufreq enabled) 
 
-|             | [Framework 1260P plugged in](https://browser.geekbench.com/v5/cpu/16601415) | [Framework 1260P unplugged](https://browser.geekbench.com/v5/cpu/compare/16601575) |
-| ----------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| Single-Core | 1921                                                                        | 932                                                                                |
-| Multi-Core  | 9658                                                                        | 6816                                                                               |
+|             | [Framework 1260P plugged in](https://browser.geekbench.com/v5/cpu/16601415) | [Framework 1260P unplugged](https://browser.geekbench.com/v5/cpu/compare/16601575) | % Delta |
+| ----------- | ------ | ------ | -------- |
+| Single-Core | 1921   | 932    | -51.5% |
+| Multi-Core  | 9658   | 6816   | -29.4% |
 
 ## Passmark
 
