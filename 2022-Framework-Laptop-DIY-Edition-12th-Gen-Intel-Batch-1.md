@@ -700,10 +700,9 @@ There are two other power issues that you should be aware of that may or may not
   * [Viability of an ML 1220 rechargable battery for RTC | CMOS - Question - Framework Community](https://community.frame.work/t/viability-of-an-ml-1220-rechargable-battery-for-rtc-cmos/17664)
   * Also, [per nrp](https://www.reddit.com/r/framework/comments/y65dum/avoiding_confirmation_bias_when_researching_linux/) w/ 12th gen, the RTC battery is completely optional for booting.
 
-* The 11th gen Framework had a power drain issue when shut down that is supposedly fixed with a recent BIOS update. This shouldn't be an issue at all with the Framework, but including this thread for reference:
+* The 11th gen Framework had a power drain issue when shut down that is supposedly fixed with a recent BIOS update. This shouldn't be an issue at all with the 12th gen Framework, but including this thread for reference:
   
   * [Battery slowly drains when completely shut down - Framework Laptop - Framework Community](https://community.frame.work/t/battery-slowly-drains-when-completely-shut-down/13923) 
-
 It's not all bad with power though. One interesting thing about the Framework is that apparently charge from 5-20V [event trickle charging off a 5V source](https://community.frame.work/t/what-voltage-is-required-to-charge-the-framework-laptop/5034/6).
 
 It also supports a max charge limit (eg 80%) that can be set in the BIOS, or [also dynamically](https://community.frame.work/t/battery-charge-control-thresholds-in-sysfs/21385/5) via `ectool`. (neat!)
