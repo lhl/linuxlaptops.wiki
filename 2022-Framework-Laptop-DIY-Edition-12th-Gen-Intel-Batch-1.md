@@ -494,48 +494,6 @@ Range (Watts) Count
 4.101 - 4.124 0 
 4.125 - 4.148 0 
 4.149 - 4.172 1 #####
-
-Histogram (of 30 CPU utilization measurements)
-
-Range (%CPU) Count
-0.131 - 0.152 15 ########################################
-0.153 - 0.173 9 ########################
-0.174 - 0.194 2 #####
-0.195 - 0.215 1 ##
-0.216 - 0.237 1 ##
-0.238 - 0.258 1 ##
-0.259 - 0.279 0 
-0.280 - 0.301 0 
-0.302 - 0.322 0 
-0.323 - 0.343 1 ##
-
-Histogram (of 30 CPU average frequencies)
-
-Range (GHz) Count
-1.847 - 1.911 3 ######
-1.912 - 1.977 0 
-1.978 - 2.042 1 ##
-2.043 - 2.107 0 
-2.108 - 2.173 1 ##
-2.174 - 2.238 0 
-2.239 - 2.303 1 ##
-2.304 - 2.368 0 
-2.369 - 2.434 4 ########
-2.435 - 2.499 20 ########################################
-
-Histogram (of 30 thermal zone x86_pkg_temp readings)
-
-Range (°C) Count
-29.000 - 29.199 1 ##
-29.200 - 29.399 0 
-29.400 - 29.599 0 
-29.600 - 29.799 0 
-29.800 - 29.999 13 ################################
-30.000 - 30.199 0 
-30.200 - 30.399 0 
-30.400 - 30.599 0 
-30.600 - 30.799 0 
-30.800 - 30.999 16 ########################################
 ```
 
 @ 0% display
@@ -565,48 +523,6 @@ Range (Watts) Count
 3.394 - 3.414     3 ########################
 3.415 - 3.435     0 
 3.436 - 3.455     2 ################
-
-Histogram (of 30 CPU utilization measurements)
-
-Range (%CPU)  Count
-0.206 - 0.239     1 #####
-0.240 - 0.272     2 ###########
-0.273 - 0.305     4 ######################
-0.306 - 0.338     6 ##################################
-0.339 - 0.371     7 ########################################
-0.372 - 0.404     5 ############################
-0.405 - 0.438     2 ###########
-0.439 - 0.471     0 
-0.472 - 0.504     1 #####
-0.505 - 0.537     2 ###########
-
-Histogram (of 30 CPU average frequencies)
-
-Range (GHz)   Count
-1.742 - 1.817     1 ##
-1.818 - 1.893     1 ##
-1.894 - 1.969     0 
-1.970 - 2.044     1 ##
-2.045 - 2.120     0 
-2.121 - 2.196     1 ##
-2.197 - 2.272     1 ##
-2.273 - 2.347     0 
-2.348 - 2.423     9 ######################
-2.424 - 2.499    16 ########################################
-
-Histogram (of 30 thermal zone x86_pkg_temp readings)
-
-Range (°C)    Count
-30.000 - 30.199     5 ########
-30.200 - 30.399     0 
-30.400 - 30.599     0 
-30.600 - 30.799     0 
-30.800 - 30.999    24 ########################################
-31.000 - 31.199     0 
-31.200 - 31.399     0 
-31.400 - 31.599     0 
-31.600 - 31.799     0 
-31.800 - 31.999     1 #
 ```
 
 @ 100% Display
@@ -636,55 +552,49 @@ Range (Watts) Count
 5.516 - 5.533     1 #####
 5.534 - 5.551     2 ##########
 5.552 - 5.570     1 #####
-
-Histogram (of 30 CPU utilization measurements)
-
-Range (%CPU)  Count
-0.131 - 0.155    19 ########################################
-0.156 - 0.180     6 ############
-0.181 - 0.205     1 ##
-0.206 - 0.230     0 
-0.231 - 0.255     0 
-0.256 - 0.280     0 
-0.281 - 0.306     1 ##
-0.307 - 0.331     0 
-0.332 - 0.356     2 ####
-0.357 - 0.381     1 ##
-
-Histogram (of 30 CPU average frequencies)
-
-Range (GHz)   Count
-1.998 - 2.047     4 ########
-2.048 - 2.098     1 ##
-2.099 - 2.148     1 ##
-2.149 - 2.198     0 
-2.199 - 2.248     1 ##
-2.249 - 2.298     1 ##
-2.299 - 2.348     0 
-2.349 - 2.399     3 ######
-2.400 - 2.449     1 ##
-2.450 - 2.499    18 ########################################
-
-Histogram (of 30 thermal zone x86_pkg_temp readings)
-
-Range (°C)    Count
-28.000 - 28.299     1 ##
-28.300 - 28.599     0 
-28.600 - 28.899     0 
-28.900 - 29.199     0 
-29.200 - 29.499     0 
-29.500 - 29.799     0 
-29.800 - 30.099    15 ########################################
-30.100 - 30.399     0 
-30.400 - 30.699     0 
-30.700 - 30.999    14 #####################################
 ```
+
+## Near Idle Performance
+The idle results are actually pretty good, and if you are doing almost nothing (perhaps occassional typing) with your system and don't have many background processes running, then you can look forward to getting 10h+ of usage.
+
+However, even light loading (moving the CPU out of mostly sitting in [C10](https://edc.intel.com/content/www/us/en/design/ipla/software-development-platforms/client/platforms/alder-lake-desktop/12th-generation-intel-core-processors-datasheet-volume-1-of-2/001/package-c-states/)) will dramatically increase power draw. If you listen to a stream on Spotify for exampe (`htop` says CPU usage for the process is about 5-6%, although `powerstat` says the average idle is 98.8%), but even with the volume completely muted (so the speaker won't factor into things), power usage according to `powerstat` more than doubles, going from idling at 3.8W (40% display brightness, ~200 nits) to 7.7W with C10 states still at 97%. That means if you're listening to some music while you type, you will down to less than 7 hours.
+
+With these dramatic changes in power consumption at "near" idle, I decided to run some tests out of curiousity. My stats are gathered largely using `powerstat` with the following flags:
+
+```
+powerstat -d 0 -c -H 1 480
+```
+
+This sets the settling delay to 0 seconds instead of 180s (life is short) and the minimum amount of sampling (480) and 1 hz.
+
+I ran two `foot` terminals in a stripped down sway. The second terminal used a bash one-liner that would echo and sleep, like:
+
+```
+while [ 1 ]; echo 'foo'; do sleep 1; done
+```
+
+Here are the results:
+
+| State | C10 % | Power |
+
+| State      | C10 %  | Power (W) |
+| ---------- | ------ | --------- |
+| idle       | 99.75% | 3.5W      |
+| sleep 1    | 99.5%  | 4.1W      |
+| sleep 0.1  | 98.7%  | 5.5W      |
+| sleep 0.01 | 93.5%  | 9W        |
+
+From `idle` to `sleep 1` brought down C10 residency 0.25% and increased power consumption by 0.5W. Setting sleep to 0.1s brought C10 down about 1% from idle and bumped up power usage to 2W. Finally, I set sleep to 0.01s and C10 residency decreased much more and power shot up to 9W. In this last test, `powerstat` reported overall CPU usage at 96.4% idle, so this is still quite a light load (remember, we aren't actually _doing_ anything except for echoing lines to our terminal, and [foot is quite performant](https://codeberg.org/dnkl/foot/wiki/Performance), but we're now down to 6h of battery life).
+
+Interestingly, switching from `balance-power` ([EPB = 8 and EPP = 192](https://manpages.debian.org/testing/linux-cpupower/x86_energy_perf_policy.8.en.html)) with the `intel_pstate` driver to `power` actually made power consumption worse on this test (less C10 residency, higher power consumption).
+
+I was able to slightly tune power usage down by setting EPP to 225 (between `balance-power` @ 192 and `power` @ 255), but your results will almost certainly vary based on your individual workload.
 
 ## Sleep and Suspend
 
 One know issue with the Framework is that it has higher than average (but sadly, not unheard of) power consumption when sleeping, so it's worth digging in more.
 
-From my initial 5.18 install,  "deep" sleep is enabled by default with no kernel options required:
+From my initial 5.18 install,  "deep" sleep is available, but not set by default:
 
 ```shell
 # cat /sys/power/mem_sleep
@@ -707,7 +617,9 @@ Here's what a suspend gets reported as:
 [  109.633308] PM: suspend entry (s2idle)
 ```
 
-In any case, wakeup from suspent-to-ram is near instant - <1 second from a few stopwatch timing attempts, and it feels more like waking up a screen than a system.
+You can [select deep sleep](https://wiki.archlinux.org/title/Framework_Laptop#Suspend) but I found that with my 2 x USB-C + 2 x USB-A module setup, that if I did, my suspend battery drain would be invariable almost 2X worse than using s2idle. 
+
+Another user, anarcat, has done more [standby testing](https://anarc.at/hardware/laptop/framework-12th-gen/standby-tests/) with various scenarios. There seems to be a lot of [funky stuff going on with various expansion modules](https://anarc.at/hardware/laptop/framework-12th-gen/#standby-expansion-cards-test-results), but since these issues have [apparently been solved in the Chromebook edition](https://news.ycombinator.com/item?id=32927094) and  [is being backported](https://www.reddit.com/r/framework/comments/y65dum/comment/isogvzg/?utm_source=reddit&utm_medium=web2x&context=3).
 
 ### Power Testing
 
@@ -968,9 +880,6 @@ IgnorePkg = linux linux-headers
 With the talk of different kernels, I decided to do a comparison between `linux` (the default Arch kernel), `linux-mainline`, and `linux-clear` (MALDERLAKE compile) AUR packages. Both the AUR packages are from-source compiles so take a while to compile. Make sure your [makepkg is set for the right number of threads](https://wiki.archlinux.org/title/makepkg#Improving_compile_times) for your CPU, otherwise you will be waiting for quite a while.
 
 The long and short of it is that you probably want to stick with `linux` for the best battery performance. From my testing, I'd avoid `linux-clear` if battery life is important at all. When plugged in, performance is ever-so-slightly better, but on battery it basically keeps the same performance, profile, which just murders battery life (this is with the same `thermald` and `tlp` settings running, just swapping kernels).
-
-
-
 
 # Framework Laptop Common Issues
 To check for discussion on common problems, one can look at the top threads [from the current quarter](https://community.frame.work/top?period=quarterly) or [all time](https://community.frame.work/top?period=all) from the official discussion forums.
