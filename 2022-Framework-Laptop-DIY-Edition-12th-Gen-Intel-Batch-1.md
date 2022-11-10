@@ -314,6 +314,9 @@ C9 (pc9)    0.0%
 C10 (pc10)  0.0%
 ```
 
+### Thunderbolt Certification
+In Nov 2022, Framework [announced that the 12th gen laptops are now TB4 certified](https://community.frame.work/t/framework-laptops-are-now-thunderbolt-4-certified/24504) with the 3.06 firmware update (the 11th gen remain uncertified due to some [issues with replugging from resume from hibernate/power on and if the mainboard is powered on without a battery](https://www.reddit.com/r/framework/comments/yowvoh/comment/ivhfb5z/?utm_source=reddit&utm_medium=web2x&context=3)).
+
 ### Third Party Modules
 A few people are working on some interesting stuff:
 
@@ -589,6 +592,18 @@ From `idle` to `sleep 1` brought down C10 residency 0.25% and increased power co
 Interestingly, switching from `balance-power` ([EPB = 8 and EPP = 192](https://manpages.debian.org/testing/linux-cpupower/x86_energy_perf_policy.8.en.html)) with the `intel_pstate` driver to `power` actually made power consumption worse on this test (less C10 residency, higher power consumption).
 
 I was able to slightly tune power usage down by setting EPP to 225 (between `balance-power` @ 192 and `power` @ 255), but your results will almost certainly vary based on your individual workload.
+
+### Touchpad Power Consumption
+Another interesting wrinkle is that because of how the i2c bus is triggered and handled with the touchpad, simply leaving a finger on the touchpad or otherwise using it will reduce C10 residency on an idle system by about 5%, and use an extra 1.2W+ of power. You can test this yourself with:
+```
+turbostat -c package -S --show IRQ,PkgWatt,C10% -i 1
+```
+and:
+```
+dstat -t --top-int
+```
+
+* [Touchpad interrupts & battery usage issues (idma64.2)](https://community.frame.work/t/touchpad-interrupts-battery-usage-issues-idma64-2/13630)
 
 ## Sleep and Suspend
 
