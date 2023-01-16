@@ -196,6 +196,15 @@ Here's a short list of the other laptops I was looking at, and some of the pros 
 	* Comes w/ a 100W GaN USB-C PD charger
 	* Over 1000 customer reviews on their 1st-party JD store (linked above) - people seem to love it except for a few negative reviews w/ various QC issues. More [discussion (in Chinese) at smzdm](https://www.smzdm.com/p/59809998/). 
 
+*  Lenovo ThinkPads
+	* Lenovo had months long delays for shipping until Fall 2022, and their current [Linux sales listing](https://www.lenovo.com/us/en/d/linux-laptops-desktops) only shows Intel models but almost all ThinkPads are on [Lenovo's Linux certification list](https://support.lenovo.com/us/en/solutions/pd031426-linux-for-personal-systems) and there are now user reports of the AMD Ryzen 6000 T, X, P, and Z series working w/ Linux pretty well. Note, that for the AMD models, the T and P series do not have USB4 support, while the X and Z series do. All of these only have soldered RAM...
+	* Lenovo is also one of the only other manufacturers that has official forums for Linux users: https://forums.lenovo.com/t5/Linux-Operating-Systems/ct-p/lx_en
+	* Reports and Notes
+		* Detailed T14 Gen 3 info: https://github.com/longsleep/t14g3amd-linux
+		* https://wiki.archlinux.org/title/Lenovo_ThinkPad_T14_(AMD)_Gen_3
+		* X13 Gen 3 report: https://www.reddit.com/r/thinkpad/comments/w43bmw/initial_experience_with_the_x13_gen_3_amd_on_linux/
+		* [Z13 report 1](https://www.reddit.com/r/thinkpad/comments/wdldry/z13_first_impressions_as_a_linux_user/),  [Z13 report 2](http://null.rip/2022/09/linux-on-the-thinkpad-z13-all-amd-almost-there/), [Z16 report](https://www.reddit.com/r/thinkpad/comments/whholv/im_giving_the_z16_a_go_with_linux/)
+
 ## Other Framework Reviews
 
 Notebookcheck has relatively thorough and standardized reviews that make it easy to compare with other devices and usually covers most of the bases. They don't do Linux testing, or get into the nitty gritty on many laptop specific issues, though (for the Framework this would include RTC/CMOS battery drain, shutdown and suspend battery drain as the biggest ones IMO).
