@@ -614,6 +614,15 @@ dstat -t --top-int
 
 * [Touchpad interrupts & battery usage issues (idma64.2)](https://community.frame.work/t/touchpad-interrupts-battery-usage-issues-idma64-2/13630)
 
+## Other Usage Scenarios
+[gnome-battery-bench](https://gitlab.gnome.org/GNOME/gnome-battery-bench) is a useful tool that can do the math for you for overall battery usage. Set it to idle and then adjust the backlight and run whatever you're going to run for a rough estimate of power consumption. These results use the default 10 minute averages.
+
+* 13.93W (3h56m) - 1440p60 VP9 YouTube streaming on Firefox (w/ HW video acceleration); 40% brightness (~200 nits), 80% volume
+  * Linux 6.1.9-arch1-1, GNOME 43.2 Wayland, Firefox 109.0.1
+
+* 11.09W (4h57m) - Regular web browsing on Firefox w/ 10 windows and ~50 tabs open; 40% brightness (~200 nits)
+  * Linux 6.1.9-arch1-1, GNOME 43.2 Wayland, Firefox 109.0.1
+
 ## Sleep and Suspend
 
 One know issue with the Framework is that it has higher than average (but sadly, not unheard of) power consumption when sleeping, so it's worth digging in more.
