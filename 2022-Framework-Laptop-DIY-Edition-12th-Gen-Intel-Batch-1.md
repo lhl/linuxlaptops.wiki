@@ -73,7 +73,7 @@ The "DIY Edition" is basically a fully assembled unit, but you BYO memory, stora
 | $19    | 1 x HDMI Module      |
 | $19    | 1 x MicroSD Module   |
 
-The barebones total comes out to about \$1200 and while some have complained about the Framework being overpriced, I'm not really seeing it. You'll pay a similar price for similar (BYO-specced) thin and light Linux workstations like the [Tuxedo Pulse 15 Gen2](https://www.tuxedocomputers.com/en/Linux-Hardware/Notebooks/15-16-inch/TUXEDO-Pulse-15-Gen2.tuxedo), [Slimbook Executive 14](https://slimbook.es/en/executive-en), or [Star Labs Starbook Mk V](https://us.starlabs.systems/products/starbook). Even with discounts, a BYO HP EliteBook 845 G9 is almost twice as expensive at \$2200. An IBM Thinkpad Z13 (35% off list) is also about that price, but with 32GB of RAM presoldered maximum, and if you wanted a Macbook with 64GB of RAM and 4TB of SSD (all first party of course, since *everything* is soldered) you will pay **\$4500** for the privilege.
+The barebones total comes out to about \$1200 and while some have complained about the Framework being overpriced, I'm not really seeing it. You'll pay a similar price for similar (BYO-specced) thin and light Linux workstations like the [Tuxedo Pulse 15 Gen2](https://www.tuxedocomputers.com/en/Linux-Hardware/Notebooks/15-16-inch/TUXEDO-Pulse-15-Gen2.tuxedo), [Slimbook Executive 14](https://slimbook.es/en/executive-en), or [Star Labs Starbook Mk VI](https://us.starlabs.systems/products/starbook). Even with discounts, a BYO HP EliteBook 845 G9 is almost twice as expensive at \$2200. An IBM Thinkpad Z13 (35% off list) is also about that price, but with 32GB of RAM presoldered maximum, and if you wanted a Macbook with 64GB of RAM and 4TB of SSD (all first party of course, since *everything* is soldered) you will pay **\$4500** for the privilege.
 
 ### BYO Parts
 
@@ -166,11 +166,11 @@ Here's a short list of the other laptops I was looking at, and some of the pros 
 
       * Also worth mentioning is that the [Framework Forums](https://community.frame.work/) are not only frequented by Framework technical staff, but is one of the most active/technically oriented communities you're likely to find for any laptop brand, and is actually a huge selling point as well. This document basically started out as a collection of links of the more useful threads/posts.
 
-* Star Labs Starbook Mk V
+* [Star Labs Starbook Mk VI](https://us.starlabs.systems/pages/starbook)
   
   * Star Labs get kudos for having a unique ODM design. It's pretty slick and they have a 5800U (Zen3) version, but only have a FHD 16:9 display option (which may be preferred by some, but not me).
 
-* HP Dev One
+* [HP Dev One](https://hpdevone.com/)
   
   * For US customers, this is an interesting, decently specced option. It's a bit cheaper and basically a variant of an EliteBook 845 G8, but [one big caveat](https://www.reddit.com/r/System76/comments/w6nkto/my_thoughts_on_the_hp_dev_one/) is that it uses a [FHD SureView display which has limited viewing angles and color weirdness](https://www.notebookcheck.net/HP-EliteBook-830-G8-business-laptop-in-review-The-1-000-nit-SureView-panel-remains-problematic.556908.0.html#toc-4). I'm glad HP is dipping their toes into the Linux laptop waters, and it's slightly cheaper than my top picks, but personally, it's just not super appealing to me. (The 845 G9 is a Ryzen 6000, but still only has FHD+ display options, and the G8 still has [some serious unfixed Linux compatibility firmware bugs](https://gitlab.freedesktop.org/drm/amd/-/issues/2004), which seems to be a theme w/ EliteBooks, so I wouldn't buy any HP laptop that wasn't like the HP Dev One with official Linux support).
 	  * [2022-10-24 Elevated Systems Video Review](https://www.youtube.com/watch?v=7oZLyHW1y-M) - thorough Linux/developer perspective review finds problems w/ the display (visual shots of a prismatic glare and poor viewing angles), also relatively poor battery life, untuned Linux setup
