@@ -378,10 +378,10 @@ All test with Geekbench 5.4.5 for Linux on Arch Linux w/a 5.18.16 kernel at abou
 
 Laptops were plugged in and on my laptop stand:
 
-|             | [Framework 1260P](https://browser.geekbench.com/v5/cpu/16601415) | [Code 01 4800H](https://browser.geekbench.com/v5/cpu/16601160) | [5950X DIY Desktop](https://browser.geekbench.com/v5/cpu/16600437) |
-| ----------- | ---------------------------------------------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------ |
-| Single-Core | 1921                                                             | 1261                                                           | 1771                                                               |
-| Multi-Core  | 9658                                                             | 7738                                                           | 18178                                                              |
+|             | [Framework 1260P](https://browser.geekbench.com/v5/cpu/16601415) | [Code 01 4800H](https://browser.geekbench.com/v5/cpu/16601160) | [M2 MacBook Air](https://browser.geekbench.com/v5/cpu/20617932) | [5950X DIY Desktop](https://browser.geekbench.com/v5/cpu/16600437) |
+| ----------- | ---------------------------------------------------------------- | ----- | -------------------------------------------------------------- | ------------------------------------------------------------------ |
+| Single-Core | 1921                                                             | 1261 | 1916                                                           | 1771                                                               |
+| Multi-Core  | 9658                                                             | 7738 | 8917                                                          | 18178                                                              |
 
 The Framework 1260P has a [substantial performance uplift](https://browser.geekbench.com/v5/cpu/compare/16601415?baseline=16601160) of about +50% on single-core and +25% on multi-core performance vs the Code 01 4800H. I've also included my 16C desktop workstation as a point of reference.
 
