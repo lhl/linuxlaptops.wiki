@@ -42,3 +42,7 @@ FE: https://github.com/Rem0o/FanControl.Releases/tree/master
 HW Support
 https://github.com/LibreHardwareMonitor/LibreHardwareMonitor
 https://github.com/falahati/NvAPIWrapper
+
+Framework Fan Control
+https://community.frame.work/t/changing-the-fan-temperture-points-with-ectool/17355
+https://www.howett.net/posts/2021-12-framework-ec/
