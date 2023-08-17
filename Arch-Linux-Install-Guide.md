@@ -82,9 +82,9 @@ Other resources:
     - `swapon /dev/sda3` 
     - `mount /dev/sda2 /mnt` 
     - `mkdir -p /mnt/boot` 
-    - `mkfs.fat -F32 /dev/sda1` (make sure partition type is set to EFI System in cfdisk)
+    - `mkfs.fat -F32 /dev/sda1`
+	    - NOTE: make sure partition type is set to EFI System in cfdisk
     - `mount /dev/sda1 /mnt/boot` 
-      - EFI partition
   
   - Encrypted BTRFS + encrypted swap
     
@@ -106,12 +106,12 @@ Other resources:
   
   - Make sure your arch key ring is up to date
     
-    - `pacman -S`
+    - `pacman -Sy`
     - `pacman -S archlinux-keyring` 
 
 - Install the base system
   
-  - `pacstrap -i /mnt base base-devel` linux linux-firmware linux-headers amd-ucode Intel-ucode 
+  - `pacstrap -i /mnt base base-devel linux linux-firmware linux-headers amd-ucode Intel-ucode` 
 
 - Generate fstab (w/ UUID)
   
@@ -135,8 +135,8 @@ Other resources:
 - Update
   
   - `pacman -Syu` 
-  - `pacman -Sy fish vim` 
-  - `cd /usr/bin; rm vi; ln -s vim vi` 
+  - `pacman -Sy fish vim neovim` 
+  - `cd /usr/bin; ln -s nvim vi` 
 
 - Locale
   
@@ -164,17 +164,19 @@ Other resources:
     - `bootctl —path=/boot install` 
     
     - `vi /boot/loader/entries/arch.conf` 
-      
-            - title          Arch Linux
-            - linux          /vmlinuz-linux
-            - initrd         /initramfs-linux.img
-            - options        root=/dev/sda2 rw
-    
+  ```
+  title Arch Linux
+  linux /vmlinuz-linux
+  initrd /initramfs-linux.img
+  options root=/dev/sda2 rw  
+  ```
+
     - `vi /boot/loader/loader.conf` 
-      
-            - timeout 3
-            - default arch
-  
+```
+timeout 3
+default arch
+```
+
   - Notes
     
     - $esp = /boot if you’ve mounted things as I have (should be where the EFI folder is)
@@ -238,43 +240,18 @@ Other resources:
 - `visudo` 
   - uncomment `%``[wheel](https://notes.dropbox.com/?q=%23wheel)` `ALL=(ALL) ALL` 
 
-## **Install pacaur for Package Management**
+## Install AUR Helper
 
-- `makepkg` won’t run as root so you need to make a local user first
-- Reference
-  - See: http://www.cdavis.us/wiki/index.php/Arch_Linux_Install_Guide#Installing_from_AUR
-  - [https://aur.archlinux.org/packages/cower/](https://aur.archlinux.org/packages/cower/)
-  - [https://aur.archlinux.org/packages/pacaur/](https://aur.archlinux.org/packages/pacaur/)
-- Set up keys so packages will build
-  - `gpg —list-keys` 
-    - makes sure your current user has a gpg database
-  - `echo ‘keyring /etc/pacman.d/gnupg/pubring.gpg’ >> ~/.gnupg/gpg.conf` 
-  - Reference
-    - https://bbs.archlinux.org/viewtopic.php?pid=1188316#p1188316
-- Get Packages (as user)
-  - `sudo pacman -S git wget curl perl yajl expac bash-completion` 
-  - cower
-    wget https://aur.archlinux.org/cgit/aur.git/snapshot/cower.tar.gz
-    tar xvfz cower.tar.gz
-    cd cower
-    makepkg
-    sudo pacman -U cower-{$version}.pkg.tar.xz 
-    - No longer needed but if you need to add keys…
-      - $ gpg --recv-key 1EB2638FF56C0C53
-      - gpg: key F56C0C53: public key "Dave Reisner <d@falconindy.com>" imported
-      - gpg: no ultimately trusted keys found
-      - gpg: Total number processed: 1
-      - gpg:               imported: 1
-      - makepkg requires `/usr/bin/core_perl` in the path
-        - bash `export PATH=/usr/bin:/usr/local/bin:/usr/bin/core_perl` 
-        - fish `set PATH /usr/bin /usr/local/bin /usr/bin/core_perl` 
-  - pacaur
-    wget https://aur.archlinux.org/cgit/aur.git/snapshot/pacaur.tar.gz
-    tar xvfz pacaur.tar.gz
-    cd pacaur
-    makepkg
-    sudo pacman -U pacaur-{$version}.pkg.tar.xz 
-- We can now use `pacaur` instead of pacman to install both official arch and unofficial AUR packages.
+NOTE: `makepkg` won’t run as root so you need to make a local user first
+
+These days I use [paru](https://github.com/Morganamilo/paru):
+```
+git clone https://aur.archlinux.org/paru-bin.git
+cd paru-bin
+makepkg -si
+```
+* [yay](https://github.com/Jguer/yay) is similar.
+* See also: https://wiki.archlinux.org/title/AUR_helpers#Pacman_wrappers
 
 ## **NTFS Drive Mounting**
 
