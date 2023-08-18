@@ -10,7 +10,7 @@ There are actually quite a few of these Ryzen 7000 mini PCs floating around. The
 * A minor factor, but while I like the colorways, the amount of "GTR" logos plastered everywhere seems a bit excessive. The chassis is a little larger than the Minisforum, but that's neglible. Both are too tall to fit in a 1U.
 * Also minor, it comes with an AX200 WiFi 6 vs an AX210 WiFi 6E card.
 
-The GTR7/GTR7 Pros have some pros though. I prefer 1 x DP + 1 x HDMI vs 2 x HDMI of the UM790. Having 2 x 2.5GbE NICs is nice. Both of these units have 2 full 40Gbps USB 4.0 ports (some might prefer the GTR7's front/back placement, I don't much care either way) and support for 2 x PCIe 4.0 M.2 slots. There are more of these mini PCs than you can shake a stick at though, and if you're looking for a big list of specs, [this Mini PC Guide spreadsheet](https://docs.google.com/spreadsheets/d/1IjCpi4_z_WfO0G53E_mWNv0qV3mLOh0ZgUNdmHmmgc8/edit#gid=1054800310) maintained by [u/SerMumble](https://www.reddit.com/user/SerMumble/) is really something.
+The GTR7/GTR7 Pros have some pros though. I prefer 1 x DP 1.4 + 1 x HDMI 2.1 vs 2 x HDMI 2.1 of the UM790. Having 2 x 2.5GbE NICs is nice. Both of these units have 2 full 40Gbps USB 4.0 ports (some might prefer the GTR7's front/back placement, I don't much care either way) and support for 2 x PCIe 4.0 M.2 slots. There are more of these mini PCs than you can shake a stick at though, and if you're looking for a big list of specs, [this Mini PC Guide spreadsheet](https://docs.google.com/spreadsheets/d/1IjCpi4_z_WfO0G53E_mWNv0qV3mLOh0ZgUNdmHmmgc8/edit#gid=1054800310) maintained by [u/SerMumble](https://www.reddit.com/user/SerMumble/) is really something.
 
 My unit arrived around 2023-07-31 (the first batch of non-barebones kits). I ordered the 64GB DDR5-5600 / 1TB SSD version and it came with:
 * AMI BIOS 1.04, EC 2.06
@@ -20,6 +20,10 @@ My unit arrived around 2023-07-31 (the first batch of non-barebones kits). I ord
 
 As of this writing, in the US, you can get the barebone kit for $519 ($270 less than the 64GB/1TB kit) and you can get 2x32GB DDR5-5600 SODIMMs for as low as $170 although certain kits are not JEDEC or have low throttling temps and might not work well. Crucial and Kingston Impact Fury 5600's have been confirmed to work, but it's probably worth checking [their forums](https://bbs.minisforum.com/forums/ryzen%E2%84%A2-9-7940hs.190/) or [Discord](https://discord.gg/AHxfwFFRCu) to double check.
 
+My plan isn't to write an in-depth review, just taking notes the hardware and software setup (Arch Linux). If you search for "UM790" on YouTube you'll find lots of review videos, and here are a couple in-depth written ones:
+* [ServeTheHome: Minisforum UM790 Pro Review Big Upgrade to a Small AMD System](https://www.servethehome.com/minisforum-um790-pro-review-big-upgrade-to-a-small-amd-system/)
+* [NotebookCheck: Minisforum Venus Series UM790 Pro review: Better than its competitors thanks to an AMD Ryzen 9 7940HS and a Radeon 780M](https://www.notebookcheck.net/Minisforum-Venus-Series-UM790-Pro-review-Better-than-its-competitors-thanks-to-an-AMD-Ryzen-9-7940HS-and-a-Radeon-780M.735424.0.html)
+
 # Windows Benchmarks
 I'd never actually touched Windows 11 before, so I had a quick poke around, mostly with the intention of running a couple benchmarks. One thing worth noting, in turns out Win11 now [requires some acrobatics](https://www.tomshardware.com/how-to/install-windows-11-without-microsoft-account) to create an offline account. The meme is that Windows 11 is now basically spyware OOTB, which may or may not be fair, but for those who are actually using Windows, I'd recommend running something like [O&O ShutUp](https://www.oo-software.com/en/shutup10) that can give you some control over your telemetry options.
 
@@ -27,6 +31,7 @@ I'd never actually touched Windows 11 before, so I had a quick poke around, most
 Surprisingly, there's basically no performance difference between performance for these drivers despite the 3 month difference.
 ### 22.40.03.38
 OEM preinstalled drivers (2023-04-28)
+
 | Type                                     | Score |
 |------------------------------------------|-------|
 | [Single-Core](https://browser.geekbench.com/v6/cpu/2286416) | 2623  |
@@ -35,6 +40,7 @@ OEM preinstalled drivers (2023-04-28)
 | [Vulkan](https://browser.geekbench.com/v6/compute/806990)      | 37019 |
 ### 23.7.2 Drivers
 First compatible [AMD released drivers](https://www.amd.com/en/support/apu/amd-ryzen-pro-processors/amd-ryzen-7-pro-processors-radeon-graphics/amd-ryzen-7-pro) (2023-07-25)
+
 | Type                                                        | Score |
 |-------------------------------------------------------------|-------|
 | [Single-Core Score](https://browser.geekbench.com/v6/cpu/2286936) | 2580  |
@@ -189,98 +195,26 @@ Driver Provider - Advanced Micro Devices, Inc.
 Windows Edition - Windows 11 Professional (64 bit)
 Windows Version - 22H2
 ```
+# Hardware in Linux
+While there's a lot of reports of people having issues with sleep/suspend, crashing, etc, the OOTB hardware experience for me has been fine.
+## BIOS
+My machine came with BIOS 1.04 (2023-07-07) OOTB. There was an "[under-verified](https://beta.reddit.com/r/MiniPCs/comments/15lkk9x/psa_bios_update_on_minisforum_um790_pro/)" 1.05 version that came out and was removed from [the UM790 Pro downloads page](https://www.minisforum.com/new/support#/support/page/download/79), and some users in Discord had 1.01 and 1.03. The BIOS has very few options (it does have SVM and a performance mode, which I've enabled, but I haven't poked much beyond that)
 
-
-# Hardware
-## sensors-detect
+I haven't run into any problems so far with my BIOS yet (knock on wood), although I would like to figure out if it's possible to increase the UMA frame buffer (defaults 2GB, 6GB is the max BIOS option). I have it set to the max (6144MB) of dedicated graphics memory currently. While the [GTT](https://en.wikipedia.org/wiki/Graphics_address_remapping_table) is much larger (~28GiB for a total of 35146MB addressable GPU memory), by default Vulkan and other compute apps may not be able to take advantage of it unless they are memory aware (naive PyTorch will fail, but more on that later).
+## hw-probe
+If you're just interested in an overview of all the hardware, you can take a look at my hw-probe submission here:  https://linux-hardware.org/?probe=94b9b057b4
 ```
-❯ sudo sensors-detect
+# https://wiki.archlinux.org/title/Hardware_probe
+paru -S hw-probe acpica mesa-utils smartmontools
 
-# sensors-detect version 3.6.0+git
-# System: Micro Computer (HK) Tech Limited F7BSC [Default string]
-# Board: Shenzhen Meigao Electronic Equipment Co.,Ltd F7BSC
-# Kernel: 6.4.10-arch1-1 x86_64
-# Processor: AMD Ryzen 9 7940HS w/ Radeon 780M Graphics (25/116/1)
-
-This program will help you determine which kernel modules you need
-to load to use lm_sensors most effectively. It is generally safe
-and recommended to accept the default answers to all questions,
-unless you know what you're doing.
-
-Some south bridges, CPUs or memory controllers contain embedded sensors.
-Do you want to scan for them? This is totally safe. (YES/no):
-Silicon Integrated Systems SIS5595...                       No
-VIA VT82C686 Integrated Sensors...                          No
-VIA VT8231 Integrated Sensors...                            No
-AMD K8 thermal sensors...                                   No
-AMD Family 10h thermal sensors...                           No
-AMD Family 11h thermal sensors...                           No
-AMD Family 12h and 14h thermal sensors...                   No
-AMD Family 15h thermal sensors...                           No
-AMD Family 16h thermal sensors...                           No
-AMD Family 17h thermal sensors...                           No
-AMD Family 15h power sensors...                             No
-AMD Family 16h power sensors...                             No
-Hygon Family 18h thermal sensors...                         No
-AMD Family 19h thermal sensors...                           No
-Intel digital thermal sensor...                             No
-Intel AMB FB-DIMM thermal sensor...                         No
-Intel 5500/5520/X58 thermal sensor...                       No
-VIA C7 thermal sensor...                                    No
-VIA Nano thermal sensor...                                  No
-
-Some Super I/O chips contain embedded sensors. We have to write to
-standard I/O ports to probe them. This is usually safe.
-Do you want to scan for Super I/O sensors? (YES/no):
-Probing for Super-I/O at 0x2e/0x2f
-Trying family `National Semiconductor/ITE'...               Yes
-Found unknown chip with ID 0x5571
-Probing for Super-I/O at 0x4e/0x4f
-Trying family `National Semiconductor/ITE'...               No
-Trying family `SMSC'...                                     No
-Trying family `VIA/Winbond/Nuvoton/Fintek'...               No
-Trying family `ITE'...                                      No
-
-Some systems (mainly servers) implement IPMI, a set of common interfaces
-through which system health data may be retrieved, amongst other things.
-We first try to get the information from SMBIOS. If we don't find it
-there, we have to read from arbitrary I/O ports to probe for such
-interfaces. This is normally safe. Do you want to scan for IPMI
-interfaces? (YES/no):
-Probing for `IPMI BMC KCS' at 0xca0...                      No
-Probing for `IPMI BMC SMIC' at 0xca8...                     No
-
-Some hardware monitoring chips are accessible through the ISA I/O ports.
-We have to write to arbitrary I/O ports to probe them. This is usually
-safe though. Yes, you do have ISA I/O ports even if you do not have any
-ISA slots! Do you want to scan the ISA I/O ports? (YES/no):
-Probing for `National Semiconductor LM78' at 0x290...       No
-Probing for `National Semiconductor LM79' at 0x290...       No
-Probing for `Winbond W83781D' at 0x290...                   No
-Probing for `Winbond W83782D' at 0x290...                   No
-
-Lastly, we can probe the I2C/SMBus adapters for connected hardware
-monitoring devices. This is the most risky part, and while it works
-reasonably well on most systems, it has been reported to cause trouble
-on some systems.
-Do you want to probe the I2C/SMBus adapters now? (YES/no):
-Using driver `i2c-piix4' for device 0000:00:14.0: AMD KERNCZ SMBus
-
-Next adapter: SMBus PIIX4 adapter port 0 at ff00 (i2c-0)
-Do you want to scan it? (YES/no/selectively):
-
-Next adapter: SMBus PIIX4 adapter port 2 at ff00 (i2c-1)
-Do you want to scan it? (YES/no/selectively):
-
-Next adapter: SMBus PIIX4 adapter port 1 at ff20 (i2c-2)
-Do you want to scan it? (YES/no/selectively):
+# https://linux-hardware.org/?view=howto
+sudo -E hw-probe -all -upload
 ```
-
 
 ## lshw
+Overview of the devices (PCIe, USB, etc)
 ```
-❯ sudo lshw
-zen2
+zen4
     description: Desktop Computer
     product: F7BSC (Default string)
     vendor: Micro Computer (HK) Tech Limited
@@ -288,7 +222,7 @@ zen2
     serial: Default string
     width: 64 bits
     capabilities: smbios-3.5.0 dmi-3.5.0 smp vsyscall32
-    configuration: boot=normal chassis=desktop family=Default string sku=Default string uuid=b5919280-25c7-11ee-aeb4-d8dc86f65900
+    configuration: boot=normal chassis=desktop family=Default string sku=Default string uuid=XXX
   *-core
        description: Motherboard
        product: F7BSC
@@ -342,7 +276,7 @@ zen2
           version: 25.116.1
           serial: Unknown
           slot: FP8
-          size: 2065MHz
+          size: 1600MHz
           capacity: 6843MHz
           width: 64 bits
           clock: 100MHz
@@ -358,7 +292,7 @@ zen2
              product: CBD56S46BD8HA-32
              vendor: Kingston
              physical id: 0
-             serial: B80CE987
+             serial: XXX
              slot: DIMM 0
              size: 32GiB
              width: 64 bits
@@ -368,7 +302,7 @@ zen2
              product: CBD56S46BD8HA-32
              vendor: Kingston
              physical id: 1
-             serial: CB0CD2A3
+             serial: XXX
              slot: DIMM 0
              size: 32GiB
              width: 64 bits
@@ -411,14 +345,14 @@ zen2
                 vendor: Micron/Crucial Technology
                 physical id: 0
                 bus info: pci@0000:01:00.0
-                logical name: /dev/nvme1
+                logical name: /dev/nvme0
                 version: P9CR30A
-                serial: 2305E6A5A3AF
+                serial: XXX
                 width: 64 bits
                 clock: 33MHz
                 capabilities: nvme pciexpress msix msi pm nvm_express bus_master cap_list
                 configuration: driver=nvme latency=0 nqn=nqn.2014.08.org.nvmexpress:c0a9c0a92305E6A5A3AF        CT4000P3SSD8 state=live
-                resources: irq:48 memory:dcd00000-dcd03fff
+                resources: irq:42 memory:dcd00000-dcd03fff
               *-namespace:0
                    description: NVMe disk
                    physical id: 0
@@ -426,27 +360,27 @@ zen2
               *-namespace:1
                    description: NVMe disk
                    physical id: 2
-                   logical name: /dev/ng1n1
+                   logical name: /dev/ng0n1
               *-namespace:2
                    description: NVMe disk
                    physical id: 1
-                   bus info: nvme@1:1
-                   logical name: /dev/nvme1n1
+                   bus info: nvme@0:1
+                   logical name: /dev/nvme0n1
                    size: 3726GiB (4TB)
                    capabilities: gpt-1.00 partitioned partitioned:gpt
-                   configuration: guid=3c05919d-2c5c-274c-87c1-1fc76598ed83 logicalsectorsize=512 sectorsize=512 wwid=nvme.c0a9-323330354536413541334146-435434303030503353534438-00000001
+                   configuration: guid=XXX logicalsectorsize=512 sectorsize=512 wwid=XXX
                  *-volume
                       description: EXT4 volume
                       vendor: Linux
                       physical id: 1
-                      bus info: nvme@1:1,1
-                      logical name: /dev/nvme1n1p1
+                      bus info: nvme@0:1,1
+                      logical name: /dev/nvme0n1p1
                       logical name: /data
                       version: 1.0
-                      serial: 0adb639a-fbc8-415c-a4b0-97f7f8a610b6
+                      serial: XXX
                       size: 3726GiB
                       capabilities: journaled extended_attributes large_files huge_files dir_nlink recover 64bit extents ext4 ext2 initialized
-                      configuration: created=2023-03-18 00:44:02 filesystem=ext4 label=4TB-P3-data lastmountpoint=/data modified=2023-08-17 12:10:52 mount.fstype=ext4 mount.options=rw,relatime mounted=2023-08-17 12:10:52 state=mounted
+                      configuration: created=2023-03-18 00:44:02 filesystem=ext4 label=4TB-P3-data lastmountpoint=/data modified=2023-08-18 05:51:23 mount.fstype=ext4 mount.options=rw,relatime mounted=2023-08-18 05:51:23 state=mounted
         *-pci:1
              description: PCI bridge
              product: Advanced Micro Devices, Inc. [AMD]
@@ -467,14 +401,13 @@ zen2
                 bus info: pci@0000:02:00.0
                 logical name: enp2s0
                 version: 05
-                serial: 58:47:ca:71:95:3c
-                size: 2500Mbit/s
+                serial: XXX
                 capacity: 2500Mbit/s
                 width: 64 bits
                 clock: 33MHz
                 capabilities: pm msi pciexpress msix vpd bus_master cap_list ethernet physical tp mii 10bt 10bt-fd 100bt 100bt-fd 1000bt-fd 2500bt-fd autonegotiation
-                configuration: autonegotiation=on broadcast=yes driver=r8169 driverversion=6.4.10-arch1-1 duplex=full firmware=rtl8125b-2_0.0.2 07/13/20 ip=192.168.1.243 latency=0 link=yes multicast=yes port=twisted pair speed=2.5Gbit/s
-                resources: irq:69 ioport:f000(size=256) memory:dcc00000-dcc0ffff memory:dcc10000-dcc13fff
+                configuration: autonegotiation=on broadcast=yes driver=r8169 driverversion=6.4.11-arch1-1-custom firmware=rtl8125b-2_0.0.2 07/13/20 latency=0 link=no multicast=yes port=twisted pair
+                resources: irq:78 ioport:f000(size=256) memory:dcc00000-dcc0ffff memory:dcc10000-dcc13fff
         *-pci:2
              description: PCI bridge
              product: Advanced Micro Devices, Inc. [AMD]
@@ -487,7 +420,7 @@ zen2
              capabilities: pci pm pciexpress msi ht normal_decode bus_master cap_list
              configuration: driver=pcieport
              resources: irq:31 memory:dcb00000-dcbfffff
-           *-network DISABLED
+           *-network
                 description: Wireless interface
                 product: Wi-Fi 6 AX210/AX211/AX411 160MHz
                 vendor: Intel Corporation
@@ -495,12 +428,12 @@ zen2
                 bus info: pci@0000:03:00.0
                 logical name: wlp3s0
                 version: 1a
-                serial: 02:45:47:4f:1e:61
+                serial: XXX
                 width: 64 bits
                 clock: 33MHz
                 capabilities: pm msi pciexpress msix bus_master cap_list ethernet physical wireless
-                configuration: broadcast=yes driver=iwlwifi driverversion=6.4.10-arch1-1 firmware=78.3bfdc55f.0 ty-a0-gf-a0-78.uc latency=0 link=no multicast=yes wireless=IEEE 802.11
-                resources: irq:45 memory:dcb00000-dcb03fff
+                configuration: broadcast=yes driver=iwlwifi driverversion=6.4.11-arch1-1-custom firmware=78.3bfdc55f.0 ty-a0-gf-a0-78.uc ip=192.168.1.245 latency=0 link=yes multicast=yes wireless=IEEE 802.11
+                resources: irq:46 memory:dcb00000-dcb03fff
         *-pci:3
              description: PCI bridge
              product: Advanced Micro Devices, Inc. [AMD]
@@ -515,18 +448,18 @@ zen2
              resources: irq:32 memory:dca00000-dcafffff
            *-nvme
                 description: NVMe device
-                product: Sabrent Rocket 4.0 2TB
-                vendor: Phison Electronics Corporation
+                product: MS950G70PCIe4 4096G
+                vendor: MAXIO Technology (Hangzhou) Ltd.
                 physical id: 0
                 bus info: pci@0000:04:00.0
-                logical name: /dev/nvme0
-                version: EGFM11.0
-                serial: 0546079618F377151364
+                logical name: /dev/nvme1
+                version: HS12717
+                serial: XXX
                 width: 64 bits
                 clock: 33MHz
-                capabilities: nvme pciexpress msix msi pm nvm_express bus_master cap_list
-                configuration: driver=nvme latency=0 nqn=nqn.2014.08.org.nvmexpress:198719870546079618F377151364Sabrent Rocket 4.0 2TB state=live
-                resources: irq:47 memory:dca00000-dca03fff
+                capabilities: nvme pm msi pciexpress msix nvm_express bus_master cap_list
+                configuration: driver=nvme latency=0 nqn=nqn.2014-08.com.maxio:nvme:1602:M.2:30105936630 state=live
+                resources: irq:43 memory:dca00000-dca03fff
               *-namespace:0
                    description: NVMe disk
                    physical id: 0
@@ -534,52 +467,49 @@ zen2
               *-namespace:1
                    description: NVMe disk
                    physical id: 2
-                   logical name: /dev/ng0n1
+                   logical name: /dev/ng1n1
               *-namespace:2
                    description: NVMe disk
                    physical id: 1
-                   bus info: nvme@0:1
-                   logical name: /dev/nvme0n1
-                   size: 1863GiB (2TB)
+                   bus info: nvme@1:1
+                   logical name: /dev/nvme1n1
+                   size: 3815GiB (4096GB)
                    capabilities: gpt-1.00 partitioned partitioned:gpt
-                   configuration: guid=b973087a-1dbf-7349-8a46-f7d94c13d1e8 logicalsectorsize=512 sectorsize=512 wwid=nvme.1987-3035343630373936313846333737313531333634-53616272656e7420526f636b657420342e3020325442-00000001
-                 *-volume:0
+                   configuration: guid=XXX logicalsectorsize=512 sectorsize=512 wwid=XXX
+                 *-volume:0 UNCLAIMED
                       description: Windows FAT volume
                       vendor: mkfs.fat
                       physical id: 1
-                      bus info: nvme@0:1,1
-                      logical name: /dev/nvme0n1p1
-                      logical name: /boot
+                      bus info: nvme@1:1,1
                       version: FAT32
-                      serial: e2e7-4281
+                      serial: XXX
                       size: 1022MiB
                       capacity: 1023MiB
                       capabilities: boot fat initialized
-                      configuration: FATs=2 filesystem=fat mount.fstype=vfat mount.options=rw,relatime,fmask=0022,dmask=0022,codepage=437,iocharset=ascii,shortname=mixed,utf8,errors=remount-ro state=mounted
+                      configuration: FATs=2 filesystem=fat label=EFI
                  *-volume:1
                       description: EXT4 volume
                       vendor: Linux
                       physical id: 2
-                      bus info: nvme@0:1,2
-                      logical name: /dev/nvme0n1p2
+                      bus info: nvme@1:1,2
+                      logical name: /dev/nvme1n1p2
                       logical name: /
                       version: 1.0
-                      serial: 6ad6add1-2fe9-4d20-8cae-ff9a92c74c16
-                      size: 1800GiB
+                      serial: XXX
+                      size: 3750GiB
                       capabilities: journaled extended_attributes large_files huge_files dir_nlink recover 64bit extents ext4 ext2 initialized
-                      configuration: created=2019-07-25 06:25:44 filesystem=ext4 lastmountpoint=/ modified=2023-08-17 12:10:50 mount.fstype=ext4 mount.options=rw,relatime mounted=2023-08-17 12:10:50 state=mounted
+                      configuration: created=2023-08-17 16:48:41 filesystem=ext4 label=MS950-root lastmountpoint=/ modified=2023-08-18 05:51:22 mount.fstype=ext4 mount.options=rw,relatime mounted=2023-08-18 05:51:22 state=mounted
                  *-volume:2
                       description: Linux swap volume
-                      vendor: Linux
                       physical id: 3
-                      bus info: nvme@0:1,3
-                      logical name: /dev/nvme0n1p3
+                      bus info: nvme@1:1,3
+                      logical name: /dev/nvme1n1p3
                       version: 1
-                      serial: 024cc008-a79c-49f1-9557-b9da6d80f5e5
-                      size: 62GiB
-                      capacity: 62GiB
-                      capabilities: nofs swap initialized
-                      configuration: filesystem=swap pagesize=4096
+                      serial: XXX
+                      size: 63GiB
+                      capacity: 63GiB
+                      capabilities: swap initialized
+                      configuration: filesystem=swap label=MS950-swap pagesize=4095
         *-pci:4
              description: PCI bridge
              product: Advanced Micro Devices, Inc. [AMD]
@@ -628,7 +558,7 @@ zen2
                 clock: 33MHz
                 capabilities: pm pciexpress msi msix vga_controller bus_master cap_list fb
                 configuration: depth=32 driver=amdgpu latency=0 mode=3840x2160 resolution=3840,2160 visual=truecolor xres=3840 yres=2160
-                resources: iomemory:7c0-7bf irq:43 memory:7c00000000-7c0fffffff memory:dc000000-dc1fffff ioport:e000(size=256) memory:dc500000-dc57ffff
+                resources: iomemory:7c0-7bf irq:40 memory:7c00000000-7c0fffffff memory:dc000000-dc1fffff ioport:e000(size=256) memory:dc500000-dc57ffff
            *-multimedia:0
                 description: Audio device
                 product: Rembrandt Radeon High Definition Audio Controller
@@ -647,27 +577,27 @@ zen2
                 clock: 33MHz
                 capabilities: pm pciexpress msi bus_master cap_list
                 configuration: driver=snd_hda_intel latency=0
-                resources: irq:121 memory:dc5c8000-dc5cbfff
+                resources: irq:113 memory:dc5c8000-dc5cbfff
               *-input:0
                    product: HD-Audio Generic HDMI/DP,pcm=3
                    physical id: 0
-                   logical name: input4
-                   logical name: /dev/input/event4
+                   logical name: input11
+                   logical name: /dev/input/event11
               *-input:1
                    product: HD-Audio Generic HDMI/DP,pcm=7
                    physical id: 1
-                   logical name: input5
-                   logical name: /dev/input/event5
+                   logical name: input12
+                   logical name: /dev/input/event12
               *-input:2
                    product: HD-Audio Generic HDMI/DP,pcm=8
                    physical id: 2
-                   logical name: input6
-                   logical name: /dev/input/event8
+                   logical name: input13
+                   logical name: /dev/input/event13
               *-input:3
                    product: HD-Audio Generic HDMI/DP,pcm=9
                    physical id: 3
-                   logical name: input7
-                   logical name: /dev/input/event9
+                   logical name: input14
+                   logical name: /dev/input/event14
            *-generic
                 description: Encryption controller
                 product: Advanced Micro Devices, Inc. [AMD]
@@ -679,7 +609,7 @@ zen2
                 clock: 33MHz
                 capabilities: pm pciexpress msi msix bus_master cap_list
                 configuration: driver=ccp latency=0
-                resources: irq:38 memory:dc400000-dc4fffff memory:dc5cc000-dc5cdfff
+                resources: irq:75 memory:dc400000-dc4fffff memory:dc5cc000-dc5cdfff
            *-usb:0
                 description: USB controller
                 product: Advanced Micro Devices, Inc. [AMD]
@@ -691,10 +621,10 @@ zen2
                 clock: 33MHz
                 capabilities: pm pciexpress msi msix xhci bus_master cap_list
                 configuration: driver=xhci_hcd latency=0
-                resources: irq:42 memory:dc300000-dc3fffff
+                resources: irq:39 memory:dc300000-dc3fffff
               *-usbhost:0
                    product: xHCI Host Controller
-                   vendor: Linux 6.4.10-arch1-1 xhci-hcd
+                   vendor: Linux 6.4.11-arch1-1-custom xhci-hcd
                    physical id: 0
                    bus info: usb@1
                    logical name: usb1
@@ -711,30 +641,6 @@ zen2
                       serial: 000000001
                       capabilities: usb-2.10
                       configuration: driver=hub slots=2 speed=480Mbit/s
-                    *-usb
-                         description: USB hub
-                         vendor: Microchip Technology, Inc. (formerly SMSC)
-                         physical id: 1
-                         bus info: usb@1:1.1
-                         version: 0.a0
-                         capabilities: usb-2.00
-                         configuration: driver=hub maxpower=2mA slots=1 speed=480Mbit/s
-                       *-usb
-                            description: Audio device
-                            product: AG06/AG03
-                            vendor: Yamaha Corporation
-                            physical id: 1
-                            bus info: usb@1:1.1.1
-                            logical name: card3
-                            logical name: /dev/snd/controlC3
-                            logical name: dmmidi3
-                            logical name: midi3
-                            logical name: /dev/snd/midiC3D0
-                            logical name: /dev/snd/pcmC3D0c
-                            logical name: /dev/snd/pcmC3D0p
-                            version: 1.10
-                            capabilities: usb-2.00 audio-control
-                            configuration: driver=snd-usb-audio maxpower=500mA speed=480Mbit/s
                  *-usb:1
                       description: USB hub
                       product: USB2.0 Hub
@@ -751,19 +657,19 @@ zen2
                          vendor: AKKO
                          physical id: 1
                          bus info: usb@1:2.1
-                         logical name: input10
-                         logical name: /dev/input/event10
-                         logical name: input11
-                         logical name: /dev/input/event11
-                         logical name: input12
-                         logical name: /dev/input/event12
+                         logical name: input2
+                         logical name: /dev/input/event2
+                         logical name: input2::capslock
+                         logical name: input2::compose
+                         logical name: input2::kana
+                         logical name: input2::numlock
+                         logical name: input2::scrolllock
                          logical name: input3
                          logical name: /dev/input/event3
-                         logical name: input3::capslock
-                         logical name: input3::compose
-                         logical name: input3::kana
-                         logical name: input3::numlock
-                         logical name: input3::scrolllock
+                         logical name: input4
+                         logical name: /dev/input/event4
+                         logical name: input5
+                         logical name: /dev/input/event5
                          version: 1.05
                          capabilities: usb-2.00 usb
                          configuration: driver=usbhid maxpower=400mA speed=12Mbit/s
@@ -773,15 +679,15 @@ zen2
                          vendor: ROCCAT
                          physical id: 2
                          bus info: usb@1:2.2
-                         logical name: input13
-                         logical name: /dev/input/event13
+                         logical name: input6
+                         logical name: /dev/input/event6
                          logical name: /dev/input/mouse0
-                         logical name: input14
-                         logical name: /dev/input/event14
-                         logical name: input15
-                         logical name: /dev/input/event15
-                         logical name: input16
-                         logical name: /dev/input/event16
+                         logical name: input7
+                         logical name: /dev/input/event7
+                         logical name: input8
+                         logical name: /dev/input/event8
+                         logical name: input9
+                         logical name: /dev/input/event9
                          version: 4.19
                          capabilities: usb-2.00 usb
                          configuration: driver=usbhid maxpower=500mA speed=12Mbit/s
@@ -796,7 +702,7 @@ zen2
                       configuration: driver=btusb maxpower=100mA speed=12Mbit/s
               *-usbhost:1
                    product: xHCI Host Controller
-                   vendor: Linux 6.4.10-arch1-1 xhci-hcd
+                   vendor: Linux 6.4.11-arch1-1-custom xhci-hcd
                    physical id: 1
                    bus info: usb@2
                    logical name: usb2
@@ -834,10 +740,10 @@ zen2
                 clock: 33MHz
                 capabilities: pm pciexpress msi msix xhci bus_master cap_list
                 configuration: driver=xhci_hcd latency=0
-                resources: irq:44 memory:dc200000-dc2fffff
+                resources: irq:41 memory:dc200000-dc2fffff
               *-usbhost:0
                    product: xHCI Host Controller
-                   vendor: Linux 6.4.10-arch1-1 xhci-hcd
+                   vendor: Linux 6.4.11-arch1-1-custom xhci-hcd
                    physical id: 0
                    bus info: usb@3
                    logical name: usb3
@@ -846,7 +752,7 @@ zen2
                    configuration: driver=hub slots=1 speed=480Mbit/s
               *-usbhost:1
                    product: xHCI Host Controller
-                   vendor: Linux 6.4.10-arch1-1 xhci-hcd
+                   vendor: Linux 6.4.11-arch1-1-custom xhci-hcd
                    physical id: 1
                    bus info: usb@4
                    logical name: usb4
@@ -867,7 +773,7 @@ zen2
                 clock: 33MHz
                 capabilities: pm pciexpress msi bus_master cap_list
                 configuration: driver=snd_pci_ps latency=0
-                resources: iomemory:7c0-7bf irq:120 memory:dc580000-dc5bffff memory:7c10000000-7c107fffff
+                resources: iomemory:7c0-7bf irq:112 memory:dc580000-dc5bffff memory:7c10000000-7c107fffff
            *-multimedia:2
                 description: Audio device
                 product: Family 17h/19h HD Audio Controller
@@ -884,17 +790,17 @@ zen2
                 clock: 33MHz
                 capabilities: pm pciexpress msi bus_master cap_list
                 configuration: driver=snd_hda_intel latency=0
-                resources: irq:122 memory:dc5c0000-dc5c7fff
+                resources: irq:114 memory:dc5c0000-dc5c7fff
               *-input:0
                    product: HD-Audio Generic Mic
                    physical id: 0
-                   logical name: input8
-                   logical name: /dev/input/event6
+                   logical name: input15
+                   logical name: /dev/input/event15
               *-input:1
                    product: HD-Audio Generic Headphone
                    physical id: 1
-                   logical name: input9
-                   logical name: /dev/input/event7
+                   logical name: input16
+                   logical name: /dev/input/event16
         *-pci:7
              description: PCI bridge
              product: Advanced Micro Devices, Inc. [AMD]
@@ -964,10 +870,10 @@ zen2
                 clock: 33MHz
                 capabilities: pm pciexpress msi msix xhci bus_master cap_list
                 configuration: driver=xhci_hcd latency=0
-                resources: irq:46 memory:dc700000-dc7fffff
+                resources: irq:47 memory:dc700000-dc7fffff
               *-usbhost:0
                    product: xHCI Host Controller
-                   vendor: Linux 6.4.10-arch1-1 xhci-hcd
+                   vendor: Linux 6.4.11-arch1-1-custom xhci-hcd
                    physical id: 0
                    bus info: usb@5
                    logical name: usb5
@@ -976,7 +882,7 @@ zen2
                    configuration: driver=hub slots=1 speed=480Mbit/s
               *-usbhost:1
                    product: xHCI Host Controller
-                   vendor: Linux 6.4.10-arch1-1 xhci-hcd
+                   vendor: Linux 6.4.11-arch1-1-custom xhci-hcd
                    physical id: 1
                    bus info: usb@6
                    logical name: usb6
@@ -994,10 +900,10 @@ zen2
                 clock: 33MHz
                 capabilities: pm pciexpress msi msix xhci bus_master cap_list
                 configuration: driver=xhci_hcd latency=0
-                resources: irq:52 memory:dc600000-dc6fffff
+                resources: irq:49 memory:dc600000-dc6fffff
               *-usbhost:0
                    product: xHCI Host Controller
-                   vendor: Linux 6.4.10-arch1-1 xhci-hcd
+                   vendor: Linux 6.4.11-arch1-1-custom xhci-hcd
                    physical id: 0
                    bus info: usb@7
                    logical name: usb7
@@ -1006,7 +912,7 @@ zen2
                    configuration: driver=hub slots=1 speed=480Mbit/s
               *-usbhost:1
                    product: xHCI Host Controller
-                   vendor: Linux 6.4.10-arch1-1 xhci-hcd
+                   vendor: Linux 6.4.11-arch1-1-custom xhci-hcd
                    physical id: 1
                    bus info: usb@8
                    logical name: usb8
@@ -1024,7 +930,7 @@ zen2
                 clock: 33MHz
                 capabilities: pm pciexpress msi msix usb4_host_interface bus_master cap_list
                 configuration: driver=thunderbolt latency=0
-                resources: irq:69 memory:dc880000-dc8fffff
+                resources: irq:78 memory:dc880000-dc8fffff
            *-usb:3
                 description: USB controller
                 product: Advanced Micro Devices, Inc. [AMD]
@@ -1036,7 +942,7 @@ zen2
                 clock: 33MHz
                 capabilities: pm pciexpress msi msix usb4_host_interface bus_master cap_list
                 configuration: driver=thunderbolt latency=0
-                resources: irq:103 memory:dc800000-dc87ffff
+                resources: irq:115 memory:dc800000-dc87ffff
         *-serial
              description: SMBus
              product: FCH SMBus Controller
@@ -1155,6 +1061,8 @@ zen2
           version: 00
           width: 32 bits
           clock: 33MHz
+          configuration: driver=k10temp
+          resources: irq:0
      *-pci:10
           description: Host bridge
           product: Advanced Micro Devices, Inc. [AMD]
@@ -1204,26 +1112,663 @@ zen2
        logical name: /dev/input/event1
        capabilities: platform
   *-input:2
-       product: keyd virtual keyboard
+       product: PC Speaker
        physical id: 3
+       logical name: input10
+       logical name: /dev/input/event10
+       capabilities: isa
+  *-input:3
+       product: keyd virtual keyboard
+       physical id: 4
        logical name: input17
        logical name: /dev/input/event17
        capabilities: usb
-  *-input:3
+  *-input:4
        product: keyd virtual pointer
-       physical id: 4
+       physical id: 5
        logical name: input18
        logical name: /dev/input/event18
        logical name: /dev/input/js0
        logical name: /dev/input/mouse1
        capabilities: usb
-  *-input:4
-       product: PC Speaker
-       physical id: 5
-       logical name: input2
-       logical name: /dev/input/event2
-       capabilities: isa
 ```
+
+## dmidecode
+More chip and memory details
+```
+# dmidecode 3.5
+Getting SMBIOS data from sysfs.
+SMBIOS 3.5.0 present.
+Table at 0x9AB7F000.
+
+Handle 0x0000, DMI type 0, 26 bytes
+BIOS Information
+	Vendor: American Megatrends International, LLC.
+	Version: 1.04
+	Release Date: 07/07/2023
+	Address: 0xF0000
+	Runtime Size: 64 kB
+	ROM Size: 32 MB
+	Characteristics:
+		PCI is supported
+		BIOS is upgradeable
+		BIOS shadowing is allowed
+		Boot from CD is supported
+		Selectable boot is supported
+		BIOS ROM is socketed
+		EDD is supported
+		ACPI is supported
+		BIOS boot specification is supported
+		Targeted content distribution is supported
+		UEFI is supported
+	BIOS Revision: 5.29
+	Firmware Revision: 2.6
+
+Handle 0x0001, DMI type 1, 27 bytes
+System Information
+	Manufacturer: Micro Computer (HK) Tech Limited
+	Product Name: F7BSC
+	Version: Default string
+	Serial Number: Default string
+	UUID: XXX
+	Wake-up Type: Power Switch
+	SKU Number: Default string
+	Family: Default string
+
+Handle 0x0002, DMI type 2, 15 bytes
+Base Board Information
+	Manufacturer: Shenzhen Meigao Electronic Equipment Co.,Ltd
+	Product Name: F7BSC
+	Version: Default string
+	Serial Number: Default string
+	Asset Tag: Default string
+	Features:
+		Board is a hosting board
+		Board is replaceable
+	Location In Chassis: Default string
+	Chassis Handle: 0x0003
+	Type: Motherboard
+	Contained Object Handles: 0
+
+Handle 0x0003, DMI type 3, 22 bytes
+Chassis Information
+	Manufacturer: Default string
+	Type: Desktop
+	Lock: Not Present
+	Version: Default string
+	Serial Number: Default string
+	Asset Tag: Default string
+	Boot-up State: Safe
+	Power Supply State: Safe
+	Thermal State: Safe
+	Security Status: None
+	OEM Information: 0x00000000
+	Height: Unspecified
+	Number Of Power Cords: 1
+	Contained Elements: 0
+	SKU Number: Default string
+
+Handle 0x0004, DMI type 10, 6 bytes
+On Board Device Information
+	Type: Video
+	Status: Enabled
+	Description:    To Be Filled By O.E.M.
+
+Handle 0x0005, DMI type 11, 5 bytes
+OEM Strings
+	String 1: Default string
+
+Handle 0x0006, DMI type 12, 5 bytes
+System Configuration Options
+	Option 1: Default string
+
+Handle 0x0007, DMI type 32, 20 bytes
+System Boot Information
+	Status: No errors detected
+
+Handle 0x0008, DMI type 44, 9 bytes
+Unknown Type
+	Header and Data:
+		2C 09 08 00 FF FF 01 01 00
+
+Handle 0x0009, DMI type 43, 31 bytes
+TPM Device
+	Vendor ID: AMD
+	Specification Version: 2.0
+	Firmware Revision: 6.8
+	Description: AMD
+	Characteristics:
+		Family configurable via platform software support
+	OEM-specific Information: 0x00000000
+
+Handle 0x000A, DMI type 45, 26 bytes
+Firmware Inventory Information
+	Firmware Component Name: TPM Firmware
+	Firmware Version: 60008:7..
+	Firmware ID: Not Specified
+	Release Date: 2021-05-15T00:00:00Z
+	Manufacturer: AMD
+	Lowest Supported Firmware Version: Not Specified
+	Image Size: Unknown
+	Characteristics:
+		Updatable: No
+		Write-Protect: No
+	State: Enabled
+	Associated Components: 1
+		0x0009
+
+Handle 0x000B, DMI type 7, 27 bytes
+Cache Information
+	Socket Designation: L1 - Cache
+	Configuration: Enabled, Not Socketed, Level 1
+	Operational Mode: Write Back
+	Location: Internal
+	Installed Size: 512 kB
+	Maximum Size: 512 kB
+	Supported SRAM Types:
+		Pipeline Burst
+	Installed SRAM Type: Pipeline Burst
+	Speed: 1 ns
+	Error Correction Type: Multi-bit ECC
+	System Type: Unified
+	Associativity: 8-way Set-associative
+
+Handle 0x000C, DMI type 7, 27 bytes
+Cache Information
+	Socket Designation: L2 - Cache
+	Configuration: Enabled, Not Socketed, Level 2
+	Operational Mode: Write Back
+	Location: Internal
+	Installed Size: 8 MB
+	Maximum Size: 8 MB
+	Supported SRAM Types:
+		Pipeline Burst
+	Installed SRAM Type: Pipeline Burst
+	Speed: 1 ns
+	Error Correction Type: Multi-bit ECC
+	System Type: Unified
+	Associativity: 8-way Set-associative
+
+Handle 0x000D, DMI type 7, 27 bytes
+Cache Information
+	Socket Designation: L3 - Cache
+	Configuration: Enabled, Not Socketed, Level 3
+	Operational Mode: Write Back
+	Location: Internal
+	Installed Size: 16 MB
+	Maximum Size: 16 MB
+	Supported SRAM Types:
+		Pipeline Burst
+	Installed SRAM Type: Pipeline Burst
+	Speed: 1 ns
+	Error Correction Type: Multi-bit ECC
+	System Type: Unified
+	Associativity: 16-way Set-associative
+
+Handle 0x000E, DMI type 4, 48 bytes
+Processor Information
+	Socket Designation: FP8
+	Type: Central Processor
+	Family: Zen
+	Manufacturer: Advanced Micro Devices, Inc.
+	ID: 41 0F A7 00 FF FB 8B 17
+	Signature: Family 25, Model 116, Stepping 1
+	Flags:
+		FPU (Floating-point unit on-chip)
+		VME (Virtual mode extension)
+		DE (Debugging extension)
+		PSE (Page size extension)
+		TSC (Time stamp counter)
+		MSR (Model specific registers)
+		PAE (Physical address extension)
+		MCE (Machine check exception)
+		CX8 (CMPXCHG8 instruction supported)
+		APIC (On-chip APIC hardware supported)
+		SEP (Fast system call)
+		MTRR (Memory type range registers)
+		PGE (Page global enable)
+		MCA (Machine check architecture)
+		CMOV (Conditional move instruction supported)
+		PAT (Page attribute table)
+		PSE-36 (36-bit page size extension)
+		CLFSH (CLFLUSH instruction supported)
+		MMX (MMX technology supported)
+		FXSR (FXSAVE and FXSTOR instructions supported)
+		SSE (Streaming SIMD extensions)
+		SSE2 (Streaming SIMD extensions 2)
+		HTT (Multi-threading)
+	Version: AMD Ryzen 9 7940HS w/ Radeon 780M Graphics     
+	Voltage: 1.2 V
+	External Clock: 100 MHz
+	Max Speed: 5250 MHz
+	Current Speed: 4000 MHz
+	Status: Populated, Enabled
+	Upgrade: None
+	L1 Cache Handle: 0x000B
+	L2 Cache Handle: 0x000C
+	L3 Cache Handle: 0x000D
+	Serial Number: Unknown
+	Asset Tag: Unknown
+	Part Number: Unknown
+	Core Count: 8
+	Core Enabled: 8
+	Thread Count: 16
+	Characteristics:
+		64-bit capable
+		Multi-Core
+		Hardware Thread
+		Execute Protection
+		Enhanced Virtualization
+		Power/Performance Control
+
+Handle 0x000F, DMI type 18, 23 bytes
+32-bit Memory Error Information
+	Type: OK
+	Granularity: Unknown
+	Operation: Unknown
+	Vendor Syndrome: Unknown
+	Memory Array Address: Unknown
+	Device Address: Unknown
+	Resolution: Unknown
+
+Handle 0x0010, DMI type 16, 23 bytes
+Physical Memory Array
+	Location: System Board Or Motherboard
+	Use: System Memory
+	Error Correction Type: None
+	Maximum Capacity: 64 GB
+	Error Information Handle: 0x000F
+	Number Of Devices: 2
+
+Handle 0x0011, DMI type 19, 31 bytes
+Memory Array Mapped Address
+	Starting Address: 0x00000000000
+	Ending Address: 0x00FFFFFFFFF
+	Range Size: 64 GB
+	Physical Array Handle: 0x0010
+	Partition Width: 2
+
+Handle 0x0012, DMI type 18, 23 bytes
+32-bit Memory Error Information
+	Type: OK
+	Granularity: Unknown
+	Operation: Unknown
+	Vendor Syndrome: Unknown
+	Memory Array Address: Unknown
+	Device Address: Unknown
+	Resolution: Unknown
+
+Handle 0x0013, DMI type 17, 92 bytes
+Memory Device
+	Array Handle: 0x0010
+	Error Information Handle: 0x0012
+	Total Width: 64 bits
+	Data Width: 64 bits
+	Size: 32 GB
+	Form Factor: SODIMM
+	Set: None
+	Locator: DIMM 0
+	Bank Locator: P0 CHANNEL A
+	Type: DDR5
+	Type Detail: Synchronous Unbuffered (Unregistered)
+	Speed: 5600 MT/s
+	Manufacturer: Kingston
+	Serial Number: XXX
+	Asset Tag: Not Specified
+	Part Number: CBD56S46BD8HA-32    
+	Rank: 2
+	Configured Memory Speed: 5600 MT/s
+	Minimum Voltage: 1.1 V
+	Maximum Voltage: 1.1 V
+	Configured Voltage: 1.1 V
+	Memory Technology: DRAM
+	Memory Operating Mode Capability: Volatile memory
+	Firmware Version: Unknown
+	Module Manufacturer ID: Bank 2, Hex 0x98
+	Module Product ID: Unknown
+	Memory Subsystem Controller Manufacturer ID: Unknown
+	Memory Subsystem Controller Product ID: Unknown
+	Non-Volatile Size: None
+	Volatile Size: 32 GB
+	Cache Size: None
+	Logical Size: None
+
+Handle 0x0014, DMI type 20, 35 bytes
+Memory Device Mapped Address
+	Starting Address: 0x00000000000
+	Ending Address: 0x007FFFFFFFF
+	Range Size: 32 GB
+	Physical Device Handle: 0x0013
+	Memory Array Mapped Address Handle: 0x0011
+	Partition Row Position: Unknown
+	Interleave Position: Unknown
+	Interleaved Data Depth: Unknown
+
+Handle 0x0015, DMI type 18, 23 bytes
+32-bit Memory Error Information
+	Type: OK
+	Granularity: Unknown
+	Operation: Unknown
+	Vendor Syndrome: Unknown
+	Memory Array Address: Unknown
+	Device Address: Unknown
+	Resolution: Unknown
+
+Handle 0x0016, DMI type 17, 92 bytes
+Memory Device
+	Array Handle: 0x0010
+	Error Information Handle: 0x0015
+	Total Width: 64 bits
+	Data Width: 64 bits
+	Size: 32 GB
+	Form Factor: SODIMM
+	Set: None
+	Locator: DIMM 0
+	Bank Locator: P0 CHANNEL B
+	Type: DDR5
+	Type Detail: Synchronous Unbuffered (Unregistered)
+	Speed: 5600 MT/s
+	Manufacturer: Kingston
+	Serial Number: XXX
+	Asset Tag: Not Specified
+	Part Number: CBD56S46BD8HA-32    
+	Rank: 2
+	Configured Memory Speed: 5600 MT/s
+	Minimum Voltage: 1.1 V
+	Maximum Voltage: 1.1 V
+	Configured Voltage: 1.1 V
+	Memory Technology: DRAM
+	Memory Operating Mode Capability: Volatile memory
+	Firmware Version: Unknown
+	Module Manufacturer ID: Bank 2, Hex 0x98
+	Module Product ID: Unknown
+	Memory Subsystem Controller Manufacturer ID: Unknown
+	Memory Subsystem Controller Product ID: Unknown
+	Non-Volatile Size: None
+	Volatile Size: 32 GB
+	Cache Size: None
+	Logical Size: None
+
+Handle 0x0017, DMI type 20, 35 bytes
+Memory Device Mapped Address
+	Starting Address: 0x00800000000
+	Ending Address: 0x00FFFFFFFFF
+	Range Size: 32 GB
+	Physical Device Handle: 0x0016
+	Memory Array Mapped Address Handle: 0x0011
+	Partition Row Position: Unknown
+	Interleave Position: Unknown
+	Interleaved Data Depth: Unknown
+
+Handle 0x0018, DMI type 40, 14 bytes
+Additional Information 1
+	Referenced Handle: 0x0000
+	Referenced Offset: 0x00
+	String: AGESA!V9 PhoenixPI-FP8-FP7 1.0.0.1e
+	Value: 0x00000000
+
+Handle 0x0019, DMI type 8, 9 bytes
+Port Connector Information
+	Internal Reference Designator: J126
+	Internal Connector Type: None
+	External Reference Designator: Keyboard
+	External Connector Type: PS/2
+	Port Type: Keyboard Port
+
+Handle 0x001A, DMI type 8, 9 bytes
+Port Connector Information
+	Internal Reference Designator: J127
+	Internal Connector Type: None
+	External Reference Designator: Touch pad
+	External Connector Type: PS/2
+	Port Type: Mouse Port
+
+Handle 0x001B, DMI type 8, 9 bytes
+Port Connector Information
+	Internal Reference Designator: USB Port 5
+	Internal Connector Type: None
+	External Reference Designator: USB 3.1 Type A
+	External Connector Type: Access Bus (USB)
+	Port Type: USB
+
+Handle 0x001C, DMI type 8, 9 bytes
+Port Connector Information
+	Internal Reference Designator: USB Port 0
+	Internal Connector Type: None
+	External Reference Designator: USB 3.2 Type-C
+	External Connector Type: Access Bus (USB)
+	Port Type: USB
+
+Handle 0x001D, DMI type 8, 9 bytes
+Port Connector Information
+	Internal Reference Designator: USB Port 1
+	Internal Connector Type: None
+	External Reference Designator: USB 3.2 Type-C
+	External Connector Type: Access Bus (USB)
+	Port Type: USB
+
+Handle 0x001E, DMI type 8, 9 bytes
+Port Connector Information
+	Internal Reference Designator: USB Port 4
+	Internal Connector Type: None
+	External Reference Designator: USB 3.2 Type-C
+	External Connector Type: Access Bus (USB)
+	Port Type: USB
+
+Handle 0x001F, DMI type 8, 9 bytes
+Port Connector Information
+	Internal Reference Designator: J90
+	Internal Connector Type: None
+	External Reference Designator: Network
+	External Connector Type: RJ-45
+	Port Type: Network Port
+
+Handle 0x0020, DMI type 8, 9 bytes
+Port Connector Information
+	Internal Reference Designator: J25
+	Internal Connector Type: None
+	External Reference Designator: eDP
+	External Connector Type: None
+	Port Type: Video Port
+
+Handle 0x0021, DMI type 8, 9 bytes
+Port Connector Information
+	Internal Reference Designator: J37
+	Internal Connector Type: None
+	External Reference Designator: NOVA DP
+	External Connector Type: None
+	Port Type: Video Port
+
+Handle 0x0022, DMI type 8, 9 bytes
+Port Connector Information
+	Internal Reference Designator: J9
+	Internal Connector Type: None
+	External Reference Designator: Microphone
+	External Connector Type: Mini Jack (headphones)
+	Port Type: Audio Port
+
+Handle 0x0023, DMI type 8, 9 bytes
+Port Connector Information
+	Internal Reference Designator: J10
+	Internal Connector Type: None
+	External Reference Designator: Headphone
+	External Connector Type: Mini Jack (headphones)
+	Port Type: Audio Port
+
+Handle 0x0024, DMI type 9, 17 bytes
+System Slot Information
+	Designation: J97
+	Type: x8 PCI Express x8
+	Current Usage: Available
+	Length: Short
+	ID: 1
+	Characteristics:
+		3.3 V is provided
+		PME signal is supported
+		Hot-plug devices are supported
+	Bus Address: 0200:00:01.1
+
+Handle 0x0025, DMI type 9, 17 bytes
+System Slot Information
+	Designation: J98
+	Type: x1 M.2 Socket 1-SD
+	Current Usage: Available
+	Length: Short
+	Characteristics:
+		3.3 V is provided
+		PME signal is supported
+		Hot-plug devices are supported
+	Bus Address: 0200:00:01.3
+
+Handle 0x0026, DMI type 9, 17 bytes
+System Slot Information
+	Designation: J103
+	Type: x1 M.2 Socket 2
+	Current Usage: Available
+	Length: Short
+	Characteristics:
+		3.3 V is provided
+		PME signal is supported
+		Hot-plug devices are supported
+	Bus Address: 0200:00:02.2
+
+Handle 0x0027, DMI type 9, 17 bytes
+System Slot Information
+	Designation: J91
+	Type: x4 M.2 Socket 3
+	Current Usage: In Use
+	Length: Short
+	Characteristics:
+		3.3 V is provided
+		PME signal is supported
+	Bus Address: 0000:00:02.4
+
+Handle 0x0028, DMI type 9, 17 bytes
+System Slot Information
+	Designation: U93
+	Type: x4 M.2 Socket 3
+	Current Usage: In Use
+	Length: Short
+	Characteristics:
+		3.3 V is provided
+		PME signal is supported
+	Bus Address: 0000:00:01.2
+
+Handle 0x0029, DMI type 41, 11 bytes
+Onboard Device
+	Reference Designation: Realtek
+	Type: Ethernet
+	Status: Disabled
+	Type Instance: 1
+	Bus Address: 0000:00:01.3
+
+Handle 0x002A, DMI type 41, 11 bytes
+Onboard Device
+	Reference Designation: Realtek ALC256
+	Type: Sound
+	Status: Enabled
+	Type Instance: 1
+	Bus Address: 0000:c5:00.6
+
+Handle 0x002B, DMI type 13, 22 bytes
+BIOS Language Information
+	Language Description Format: Long
+	Installable Languages: 1
+		en|US|iso8859-1
+	Currently Installed Language: en|US|iso8859-1
+
+Handle 0x002C, DMI type 127, 4 bytes
+End Of Table
+```
+
+
+
+
+## sensors-detect
+```
+❯ sudo sensors-detect
+
+# sensors-detect version 3.6.0+git
+# System: Micro Computer (HK) Tech Limited F7BSC [Default string]
+# Board: Shenzhen Meigao Electronic Equipment Co.,Ltd F7BSC
+# Kernel: 6.4.10-arch1-1 x86_64
+# Processor: AMD Ryzen 9 7940HS w/ Radeon 780M Graphics (25/116/1)
+
+This program will help you determine which kernel modules you need
+to load to use lm_sensors most effectively. It is generally safe
+and recommended to accept the default answers to all questions,
+unless you know what you're doing.
+
+Some south bridges, CPUs or memory controllers contain embedded sensors.
+Do you want to scan for them? This is totally safe. (YES/no):
+Silicon Integrated Systems SIS5595...                       No
+VIA VT82C686 Integrated Sensors...                          No
+VIA VT8231 Integrated Sensors...                            No
+AMD K8 thermal sensors...                                   No
+AMD Family 10h thermal sensors...                           No
+AMD Family 11h thermal sensors...                           No
+AMD Family 12h and 14h thermal sensors...                   No
+AMD Family 15h thermal sensors...                           No
+AMD Family 16h thermal sensors...                           No
+AMD Family 17h thermal sensors...                           No
+AMD Family 15h power sensors...                             No
+AMD Family 16h power sensors...                             No
+Hygon Family 18h thermal sensors...                         No
+AMD Family 19h thermal sensors...                           No
+Intel digital thermal sensor...                             No
+Intel AMB FB-DIMM thermal sensor...                         No
+Intel 5500/5520/X58 thermal sensor...                       No
+VIA C7 thermal sensor...                                    No
+VIA Nano thermal sensor...                                  No
+
+Some Super I/O chips contain embedded sensors. We have to write to
+standard I/O ports to probe them. This is usually safe.
+Do you want to scan for Super I/O sensors? (YES/no):
+Probing for Super-I/O at 0x2e/0x2f
+Trying family `National Semiconductor/ITE'...               Yes
+Found unknown chip with ID 0x5571
+Probing for Super-I/O at 0x4e/0x4f
+Trying family `National Semiconductor/ITE'...               No
+Trying family `SMSC'...                                     No
+Trying family `VIA/Winbond/Nuvoton/Fintek'...               No
+Trying family `ITE'...                                      No
+
+Some systems (mainly servers) implement IPMI, a set of common interfaces
+through which system health data may be retrieved, amongst other things.
+We first try to get the information from SMBIOS. If we don't find it
+there, we have to read from arbitrary I/O ports to probe for such
+interfaces. This is normally safe. Do you want to scan for IPMI
+interfaces? (YES/no):
+Probing for `IPMI BMC KCS' at 0xca0...                      No
+Probing for `IPMI BMC SMIC' at 0xca8...                     No
+
+Some hardware monitoring chips are accessible through the ISA I/O ports.
+We have to write to arbitrary I/O ports to probe them. This is usually
+safe though. Yes, you do have ISA I/O ports even if you do not have any
+ISA slots! Do you want to scan the ISA I/O ports? (YES/no):
+Probing for `National Semiconductor LM78' at 0x290...       No
+Probing for `National Semiconductor LM79' at 0x290...       No
+Probing for `Winbond W83781D' at 0x290...                   No
+Probing for `Winbond W83782D' at 0x290...                   No
+
+Lastly, we can probe the I2C/SMBus adapters for connected hardware
+monitoring devices. This is the most risky part, and while it works
+reasonably well on most systems, it has been reported to cause trouble
+on some systems.
+Do you want to probe the I2C/SMBus adapters now? (YES/no):
+Using driver `i2c-piix4' for device 0000:00:14.0: AMD KERNCZ SMBus
+
+Next adapter: SMBus PIIX4 adapter port 0 at ff00 (i2c-0)
+Do you want to scan it? (YES/no/selectively):
+
+Next adapter: SMBus PIIX4 adapter port 2 at ff00 (i2c-1)
+Do you want to scan it? (YES/no/selectively):
+
+Next adapter: SMBus PIIX4 adapter port 1 at ff20 (i2c-2)
+Do you want to scan it? (YES/no/selectively):
+```
+
+
 
 
 ```
@@ -1263,15 +1808,6 @@ sudo decode-dimms
 i2c-detect - check dmesg outputs, make sure you are i2c smbus
 ```
 
-## hw-probe
-```
-# https://wiki.archlinux.org/title/Hardware_probe
-paru -S hw-probe acpica mesa-utils smartmontools
-
-# https://linux-hardware.org/?view=howto
-sudo -E hw-probe -all -upload
-```
- https://linux-hardware.org/?probe=94b9b057b4
  
 
 # Projects
@@ -1356,3 +1892,44 @@ paru -S mpv vlc
 
 
 conda init fish
+
+
+video acceleration
+wayland chrome
+
+# Arch Linux
+https://wiki.archlinux.org/title/Environment_variables#Per_Wayland_session
+https://wiki.archlinux.org/title/firefox
+
+https://wiki.archlinux.org/title/HiDPI
+https://wiki.archlinux.org/title/Talk:HiDPI
+https://aur.archlinux.org/packages/mutter-x11-scaling
+https://wiki.archlinux.org/title/Hardware_video_acceleration
+
+
+https://github.com/mlc-ai/mlc-llm/issues
+https://github.com/mlc-ai/mlc-llm/issues/775
+https://github.com/mlc-ai/mlc-llm/issues/727
+
+Settings for Wayland Scaling
+
+   2  
+   3 Mozilla
+   4 * Wayland
+   5 * VAAPI 
+   6  
+   7 https://wiki.archlinux.org/title/Hardware_video_acceleration
+   8 * VA-API https://archlinux.org/packages/?name=libva-mesa-driver
+   9 * VDPAU https://archlinux.org/packages/?name=mesa-vdpau
+  10  
+  11 vainfo - libva-utils
+
+# TODO
+
+## Tuning
+https://github.com/FlyGoat/RyzenAdj
+https://gitlab.com/leogx9r/ryzen_smu
+
+## Fans
+
+## GPU
