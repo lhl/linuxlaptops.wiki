@@ -43,8 +43,8 @@ First compatible [AMD released drivers](https://www.amd.com/en/support/apu/amd-r
 
 | Type                                                        | Score |
 |-------------------------------------------------------------|-------|
-| [Single-Core Score](https://browser.geekbench.com/v6/cpu/2286936) | 2580  |
-| [Multi-Core Score](https://browser.geekbench.com/v6/cpu/2286936)  | 13588 |
+| [Single-Core](https://browser.geekbench.com/v6/cpu/2286936) | 2580  |
+| [Multi-Core](https://browser.geekbench.com/v6/cpu/2286936)  | 13588 |
 | [OpenCL](https://browser.geekbench.com/v6/compute/807169)         | 32888 |
 | [Vulkan](https://browser.geekbench.com/v6/compute/807182)         | 37058 |
 ## CrystalDiskInfo
@@ -1680,18 +1680,14 @@ BIOS Language Information
 Handle 0x002C, DMI type 127, 4 bytes
 End Of Table
 ```
-
-
-
-
 ## sensors-detect
-```
-❯ sudo sensors-detect
+Here we try to get the fan/temps. It looks like there's an ITE 5571 Super-I/O at 0x2e/0x2f. We will eventually try this working.
 
+```
 # sensors-detect version 3.6.0+git
 # System: Micro Computer (HK) Tech Limited F7BSC [Default string]
 # Board: Shenzhen Meigao Electronic Equipment Co.,Ltd F7BSC
-# Kernel: 6.4.10-arch1-1 x86_64
+# Kernel: 6.4.11-arch1-1-custom x86_64
 # Processor: AMD Ryzen 9 7940HS w/ Radeon 780M Graphics (25/116/1)
 
 This program will help you determine which kernel modules you need
@@ -1700,7 +1696,7 @@ and recommended to accept the default answers to all questions,
 unless you know what you're doing.
 
 Some south bridges, CPUs or memory controllers contain embedded sensors.
-Do you want to scan for them? This is totally safe. (YES/no):
+Do you want to scan for them? This is totally safe. (YES/no): 
 Silicon Integrated Systems SIS5595...                       No
 VIA VT82C686 Integrated Sensors...                          No
 VIA VT8231 Integrated Sensors...                            No
@@ -1723,7 +1719,7 @@ VIA Nano thermal sensor...                                  No
 
 Some Super I/O chips contain embedded sensors. We have to write to
 standard I/O ports to probe them. This is usually safe.
-Do you want to scan for Super I/O sensors? (YES/no):
+Do you want to scan for Super I/O sensors? (YES/no): 
 Probing for Super-I/O at 0x2e/0x2f
 Trying family `National Semiconductor/ITE'...               Yes
 Found unknown chip with ID 0x5571
@@ -1738,14 +1734,14 @@ through which system health data may be retrieved, amongst other things.
 We first try to get the information from SMBIOS. If we don't find it
 there, we have to read from arbitrary I/O ports to probe for such
 interfaces. This is normally safe. Do you want to scan for IPMI
-interfaces? (YES/no):
+interfaces? (YES/no): 
 Probing for `IPMI BMC KCS' at 0xca0...                      No
 Probing for `IPMI BMC SMIC' at 0xca8...                     No
 
 Some hardware monitoring chips are accessible through the ISA I/O ports.
 We have to write to arbitrary I/O ports to probe them. This is usually
 safe though. Yes, you do have ISA I/O ports even if you do not have any
-ISA slots! Do you want to scan the ISA I/O ports? (YES/no):
+ISA slots! Do you want to scan the ISA I/O ports? (YES/no): 
 Probing for `National Semiconductor LM78' at 0x290...       No
 Probing for `National Semiconductor LM79' at 0x290...       No
 Probing for `Winbond W83781D' at 0x290...                   No
@@ -1755,28 +1751,1046 @@ Lastly, we can probe the I2C/SMBus adapters for connected hardware
 monitoring devices. This is the most risky part, and while it works
 reasonably well on most systems, it has been reported to cause trouble
 on some systems.
-Do you want to probe the I2C/SMBus adapters now? (YES/no):
+Do you want to probe the I2C/SMBus adapters now? (YES/no): 
 Using driver `i2c-piix4' for device 0000:00:14.0: AMD KERNCZ SMBus
 
-Next adapter: SMBus PIIX4 adapter port 0 at ff00 (i2c-0)
-Do you want to scan it? (YES/no/selectively):
+Next adapter: AMDGPU DM i2c hw bus 0 (i2c-0)
+Do you want to scan it? (yes/NO/selectively): 
 
-Next adapter: SMBus PIIX4 adapter port 2 at ff00 (i2c-1)
-Do you want to scan it? (YES/no/selectively):
+Next adapter: AMDGPU DM i2c hw bus 1 (i2c-1)
+Do you want to scan it? (yes/NO/selectively): 
 
-Next adapter: SMBus PIIX4 adapter port 1 at ff20 (i2c-2)
-Do you want to scan it? (YES/no/selectively):
-```
+Next adapter: AMDGPU DM i2c hw bus 2 (i2c-2)
+Do you want to scan it? (yes/NO/selectively): 
 
+Next adapter: AMDGPU DM i2c hw bus 3 (i2c-3)
+Do you want to scan it? (yes/NO/selectively): 
 
+Next adapter: AMDGPU DM i2c hw bus 4 (i2c-4)
+Do you want to scan it? (yes/NO/selectively): 
 
+Next adapter: AMDGPU DM i2c hw bus 5 (i2c-5)
+Do you want to scan it? (yes/NO/selectively): 
 
-```
-dmesg
+Next adapter: AMDGPU DM i2c hw bus 6 (i2c-6)
+Do you want to scan it? (yes/NO/selectively): 
+
+Next adapter: AMDGPU DM i2c hw bus 7 (i2c-7)
+Do you want to scan it? (yes/NO/selectively): 
+
+Next adapter: AMDGPU DM i2c hw bus 8 (i2c-8)
+Do you want to scan it? (yes/NO/selectively): 
+
+Next adapter: AMDGPU DM aux hw bus 2 (i2c-9)
+Do you want to scan it? (yes/NO/selectively): 
+
+Next adapter: AMDGPU DM aux hw bus 3 (i2c-10)
+Do you want to scan it? (yes/NO/selectively): 
+
+Next adapter: AMDGPU DM aux hw bus 4 (i2c-11)
+Do you want to scan it? (yes/NO/selectively): 
+
+Next adapter: AMDGPU DM aux hw bus 5 (i2c-12)
+Do you want to scan it? (yes/NO/selectively): 
+
+Next adapter: AMDGPU DM aux hw bus 6 (i2c-13)
+Do you want to scan it? (yes/NO/selectively): 
+
+Next adapter: AMDGPU DM aux hw bus 7 (i2c-14)
+Do you want to scan it? (yes/NO/selectively): 
+
+Next adapter: AMDGPU DM aux hw bus 8 (i2c-15)
+Do you want to scan it? (yes/NO/selectively): 
+
+Next adapter: SMBus PIIX4 adapter port 0 at 0b00 (i2c-16)
+Do you want to scan it? (YES/no/selectively): 
+Client found at address 0x48
+Probing for `National Semiconductor LM75'...                No
+Probing for `National Semiconductor LM75A'...               No
+Probing for `Dallas Semiconductor DS75'...                  No
+Probing for `National Semiconductor LM77'...                No
+Probing for `Analog Devices ADT7410/ADT7420'...             No
+Probing for `Analog Devices ADT7411'...                     No
+Probing for `Maxim MAX6642'...                              No
+Probing for `Texas Instruments TMP435'...                   No
+Probing for `National Semiconductor LM73'...                No
+Probing for `National Semiconductor LM92'...                No
+Probing for `National Semiconductor LM76'...                No
+Probing for `Maxim MAX6633/MAX6634/MAX6635'...              No
+Probing for `NXP/Philips SA56004'...                        No
+Probing for `SMSC EMC1023'...                               No
+Probing for `SMSC EMC1043'...                               No
+Probing for `SMSC EMC1053'...                               No
+Probing for `SMSC EMC1063'...                               No
+Client found at address 0x49
+Probing for `National Semiconductor LM75'...                No
+Probing for `National Semiconductor LM75A'...               No
+Probing for `Dallas Semiconductor DS75'...                  No
+Probing for `National Semiconductor LM77'...                No
+Probing for `Analog Devices ADT7410/ADT7420'...             No
+Probing for `Maxim MAX6642'...                              No
+Probing for `Texas Instruments TMP435'...                   No
+Probing for `National Semiconductor LM73'...                No
+Probing for `National Semiconductor LM92'...                No
+Probing for `National Semiconductor LM76'...                No
+Probing for `Maxim MAX6633/MAX6634/MAX6635'...              No
+Probing for `NXP/Philips SA56004'...                        No
+Probing for `SMSC EMC1023'...                               No
+Probing for `SMSC EMC1043'...                               No
+Probing for `SMSC EMC1053'...                               No
+Probing for `SMSC EMC1063'...                               No
+Client found at address 0x50
+Probing for `Analog Devices ADM1033'...                     No
+Probing for `Analog Devices ADM1034'...                     No
+Probing for `SPD EEPROM'...                                 
+No
+Probing for `EDID EEPROM'...                                No
+Client found at address 0x51
+Probing for `Analog Devices ADM1033'...                     No
+Probing for `Analog Devices ADM1034'...                     No
+Probing for `SPD EEPROM'...                                 No
+
+Next adapter: SMBus PIIX4 adapter port 2 at 0b00 (i2c-17)
+Do you want to scan it? (YES/no/selectively): 
+Next adapter: SMBus PIIX4 adapter port 1 at 0b20 (i2c-18)
+Do you want to scan it? (YES/no/selectively): 
+Client found at address 0x18
+Probing for `Analog Devices ADM1021'...                     No
+Probing for `Analog Devices ADM1021A/ADM1023'...            No
+Probing for `Maxim MAX1617'...                              No
+Probing for `Maxim MAX1617A'...                             No
+Probing for `Maxim MAX1668'...                              No
+Probing for `Maxim MAX1805'...                              No
+Probing for `Maxim MAX1989'...                              No
+Probing for `Maxim MAX6655/MAX6656'...                      No
+Probing for `TI THMC10'...                                  No
+Probing for `National Semiconductor LM84'...                No
+Probing for `Genesys Logic GL523SM'...                      No
+Probing for `Onsemi MC1066'...                              No
+Probing for `Maxim MAX1618'...                              No
+Probing for `Maxim MAX1619'...                              No
+Probing for `National Semiconductor LM82/LM83'...           No
+Probing for `Maxim MAX6654'...                              No
+Probing for `Maxim MAX6690'...                              No
+Probing for `Maxim MAX6680/MAX6681'...                      No
+Probing for `Maxim MAX6695/MAX6696'...                      No
+Probing for `Texas Instruments TMP400'...                   No
+Probing for `Texas Instruments AMC6821'...                  No
+Probing for `National Semiconductor LM95233'...             No
+Probing for `National Semiconductor LM95234'...             No
+Probing for `National Semiconductor LM95235'...             No
+Probing for `National Semiconductor LM95245'...             No
+Probing for `National Semiconductor LM64'...                No
+Probing for `SMSC EMC1047'...                               No
+Probing for `SMSC EMC1402'...                               No
+Probing for `SMSC EMC1403'...                               No
+Probing for `SMSC EMC1404'...                               No
+Probing for `ST STTS424'...                                 No
+Probing for `ST STTS424E'...                                No
+Probing for `ST STTS2002'...                                No
+Probing for `ST STTS3000'...                                No
+Probing for `NXP SE97/SE97B'...                             No
+Probing for `NXP SE98'...                                   No
+Probing for `Analog Devices ADT7408'...                     No
+Probing for `IDT TS3000/TSE2002'...                         No
+Probing for `IDT TSE2004'...                                No
+Probing for `IDT TS3001'...                                 No
+Probing for `Maxim MAX6604'...                              No
+Probing for `Microchip MCP9804'...                          No
+Probing for `Microchip MCP9808'...                          No
+Probing for `Microchip MCP98242'...                         No
+Probing for `Microchip MCP98243'...                         No
+Probing for `Microchip MCP98244'...                         No
+Probing for `Microchip MCP9843'...                          No
+Probing for `ON CAT6095/CAT34TS02'...                       No
+Probing for `ON CAT34TS02C'...                              No
+Probing for `ON CAT34TS04'...                               No
+Probing for `Atmel AT30TS00'...                             No
+Probing for `Giantec GT30TS00'...                           No
+Client found at address 0x19
+Probing for `Analog Devices ADM1021'...                     No
+Probing for `Analog Devices ADM1021A/ADM1023'...            No
+Probing for `Maxim MAX1617'...                              No
+Probing for `Maxim MAX1617A'...                             No
+Probing for `Maxim MAX1668'...                              No
+Probing for `Maxim MAX1805'...                              No
+Probing for `Maxim MAX1989'...                              No
+Probing for `Maxim MAX6655/MAX6656'...                      No
+Probing for `TI THMC10'...                                  No
+Probing for `National Semiconductor LM84'...                No
+Probing for `Genesys Logic GL523SM'...                      No
+Probing for `Onsemi MC1066'...                              No
+Probing for `Maxim MAX1618'...                              No
+Probing for `Maxim MAX1619'...                              No
+Probing for `National Semiconductor LM82/LM83'...           No
+Probing for `Maxim MAX6654'...                              No
+Probing for `Maxim MAX6690'...                              No
+Probing for `Maxim MAX6680/MAX6681'...                      No
+Probing for `Maxim MAX6695/MAX6696'...                      No
+Probing for `Texas Instruments TMP400'...                   No
+Probing for `Texas Instruments AMC6821'...                  No
+Probing for `National Semiconductor LM95231'...             No
+Probing for `National Semiconductor LM95241'...             No
+Probing for `National Semiconductor LM95245'...             No
+Probing for `ST STTS424'...                                 No
+Probing for `ST STTS424E'...                                No
+Probing for `ST STTS2002'...                                No
+Probing for `ST STTS3000'...                                No
+Probing for `NXP SE97/SE97B'...                             No
+Probing for `NXP SE98'...                                   No
+Probing for `Analog Devices ADT7408'...                     No
+Probing for `IDT TS3000/TSE2002'...                         No
+Probing for `IDT TSE2004'...                                No
+Probing for `IDT TS3001'...                                 No
+Probing for `Maxim MAX6604'...                              No
+Probing for `Microchip MCP9804'...                          No
+Probing for `Microchip MCP9808'...                          No
+Probing for `Microchip MCP98242'...                         No
+Probing for `Microchip MCP98243'...                         No
+Probing for `Microchip MCP98244'...                         No
+Probing for `Microchip MCP9843'...                          No
+Probing for `ON CAT6095/CAT34TS02'...                       No
+Probing for `ON CAT34TS02C'...                              No
+Probing for `ON CAT34TS04'...                               No
+Probing for `Atmel AT30TS00'...                             No
+Probing for `Giantec GT30TS00'...                           No
+Client found at address 0x1a
+Probing for `Analog Devices ADM1021'...                     No
+Probing for `Analog Devices ADM1021A/ADM1023'...            No
+Probing for `Maxim MAX1617'...                              No
+Probing for `Maxim MAX1617A'...                             No
+Probing for `Maxim MAX1668'...                              No
+Probing for `Maxim MAX1805'...                              No
+Probing for `Maxim MAX1989'...                              No
+Probing for `Maxim MAX6655/MAX6656'...                      No
+Probing for `TI THMC10'...                                  No
+Probing for `National Semiconductor LM84'...                No
+Probing for `Genesys Logic GL523SM'...                      No
+Probing for `Onsemi MC1066'...                              No
+Probing for `Maxim MAX1618'...                              No
+Probing for `Maxim MAX1619'...                              No
+Probing for `National Semiconductor LM82/LM83'...           No
+Probing for `Maxim MAX6654'...                              No
+Probing for `Maxim MAX6690'...                              No
+Probing for `Maxim MAX6680/MAX6681'...                      No
+Probing for `Maxim MAX6695/MAX6696'...                      No
+Probing for `Texas Instruments TMP400'...                   No
+Probing for `Texas Instruments AMC6821'...                  No
+Probing for `ST STTS424'...                                 No
+Probing for `ST STTS424E'...                                No
+Probing for `ST STTS2002'...                                No
+Probing for `ST STTS3000'...                                No
+Probing for `NXP SE97/SE97B'...                             No
+Probing for `NXP SE98'...                                   No
+Probing for `Analog Devices ADT7408'...                     No
+Probing for `IDT TS3000/TSE2002'...                         No
+Probing for `IDT TSE2004'...                                No
+Probing for `IDT TS3001'...                                 No
+Probing for `Maxim MAX6604'...                              No
+Probing for `Microchip MCP9804'...                          No
+Probing for `Microchip MCP9808'...                          No
+Probing for `Microchip MCP98242'...                         No
+Probing for `Microchip MCP98243'...                         No
+Probing for `Microchip MCP98244'...                         No
+Probing for `Microchip MCP9843'...                          No
+Probing for `ON CAT6095/CAT34TS02'...                       No
+Probing for `ON CAT34TS02C'...                              No
+Probing for `ON CAT34TS04'...                               No
+Probing for `Atmel AT30TS00'...                             No
+Probing for `Giantec GT30TS00'...                           No
+Client found at address 0x1b
+Probing for `ST STTS424'...                                 No
+Probing for `ST STTS424E'...                                No
+Probing for `ST STTS2002'...                                No
+Probing for `ST STTS3000'...                                No
+Probing for `NXP SE97/SE97B'...                             No
+Probing for `NXP SE98'...                                   No
+Probing for `Analog Devices ADT7408'...                     No
+Probing for `IDT TS3000/TSE2002'...                         No
+Probing for `IDT TSE2004'...                                No
+Probing for `IDT TS3001'...                                 No
+Probing for `Maxim MAX6604'...                              No
+Probing for `Microchip MCP9804'...                          No
+Probing for `Microchip MCP9808'...                          No
+Probing for `Microchip MCP98242'...                         No
+Probing for `Microchip MCP98243'...                         No
+Probing for `Microchip MCP98244'...                         No
+Probing for `Microchip MCP9843'...                          No
+Probing for `ON CAT6095/CAT34TS02'...                       No
+Probing for `ON CAT34TS02C'...                              No
+Probing for `ON CAT34TS04'...                               No
+Probing for `Atmel AT30TS00'...                             No
+Probing for `Giantec GT30TS00'...                           No
+Client found at address 0x1c
+Probing for `Texas Instruments TMP421'...                   No
+Probing for `Texas Instruments TMP441'...                   No
+Probing for `SMSC EMC1072'...                               No
+Probing for `SMSC EMC1073'...                               No
+Probing for `SMSC EMC1074'...                               No
+Probing for `ST STTS424'...                                 No
+Probing for `ST STTS424E'...                                No
+Probing for `ST STTS2002'...                                No
+Probing for `ST STTS3000'...                                No
+Probing for `NXP SE97/SE97B'...                             No
+Probing for `NXP SE98'...                                   No
+Probing for `Analog Devices ADT7408'...                     No
+Probing for `IDT TS3000/TSE2002'...                         No
+Probing for `IDT TSE2004'...                                No
+Probing for `IDT TS3001'...                                 No
+Probing for `Maxim MAX6604'...                              No
+Probing for `Microchip MCP9804'...                          No
+Probing for `Microchip MCP9808'...                          No
+Probing for `Microchip MCP98242'...                         No
+Probing for `Microchip MCP98243'...                         No
+Probing for `Microchip MCP98244'...                         No
+Probing for `Microchip MCP9843'...                          No
+Probing for `ON CAT6095/CAT34TS02'...                       No
+Probing for `ON CAT34TS02C'...                              No
+Probing for `ON CAT34TS04'...                               No
+Probing for `Atmel AT30TS00'...                             No
+Probing for `Giantec GT30TS00'...                           No
+Client found at address 0x1d
+Probing for `TI / National Semiconductor ADC128D818'...     No
+Probing for `Texas Instruments TMP421'...                   No
+Probing for `Texas Instruments TMP441'...                   No
+Probing for `ST STTS424'...                                 No
+Probing for `ST STTS424E'...                                No
+Probing for `ST STTS2002'...                                No
+Probing for `ST STTS3000'...                                No
+Probing for `NXP SE97/SE97B'...                             No
+Probing for `NXP SE98'...                                   No
+Probing for `Analog Devices ADT7408'...                     No
+Probing for `IDT TS3000/TSE2002'...                         No
+Probing for `IDT TSE2004'...                                No
+Probing for `IDT TS3001'...                                 No
+Probing for `Maxim MAX6604'...                              No
+Probing for `Microchip MCP9804'...                          No
+Probing for `Microchip MCP9808'...                          No
+Probing for `Microchip MCP98242'...                         No
+Probing for `Microchip MCP98243'...                         No
+Probing for `Microchip MCP98244'...                         No
+Probing for `Microchip MCP9843'...                          No
+Probing for `ON CAT6095/CAT34TS02'...                       No
+Probing for `ON CAT34TS02C'...                              No
+Probing for `ON CAT34TS04'...                               No
+Probing for `Atmel AT30TS00'...                             No
+Probing for `Giantec GT30TS00'...                           No
+Client found at address 0x1e
+Probing for `TI / National Semiconductor ADC128D818'...     No
+Probing for `Texas Instruments TMP421'...                   No
+Probing for `Texas Instruments TMP441'...                   No
+Probing for `ST STTS424'...                                 No
+Probing for `ST STTS424E'...                                No
+Probing for `ST STTS2002'...                                No
+Probing for `ST STTS3000'...                                No
+Probing for `NXP SE97/SE97B'...                             No
+Probing for `NXP SE98'...                                   No
+Probing for `Analog Devices ADT7408'...                     No
+Probing for `IDT TS3000/TSE2002'...                         No
+Probing for `IDT TSE2004'...                                No
+Probing for `IDT TS3001'...                                 No
+Probing for `Maxim MAX6604'...                              No
+Probing for `Microchip MCP9804'...                          No
+Probing for `Microchip MCP9808'...                          No
+Probing for `Microchip MCP98242'...                         No
+Probing for `Microchip MCP98243'...                         No
+Probing for `Microchip MCP98244'...                         No
+Probing for `Microchip MCP9843'...                          No
+Probing for `ON CAT6095/CAT34TS02'...                       No
+Probing for `ON CAT34TS02C'...                              No
+Probing for `ON CAT34TS04'...                               No
+Probing for `Atmel AT30TS00'...                             No
+Probing for `Giantec GT30TS00'...                           No
+Client found at address 0x1f
+Probing for `TI / National Semiconductor ADC128D818'...     No
+Probing for `Texas Instruments TMP421'...                   No
+Probing for `Texas Instruments TMP441'...                   No
+Probing for `ST STTS424'...                                 No
+Probing for `ST STTS424E'...                                No
+Probing for `ST STTS2002'...                                No
+Probing for `ST STTS3000'...                                No
+Probing for `NXP SE97/SE97B'...                             No
+Probing for `NXP SE98'...                                   No
+Probing for `Analog Devices ADT7408'...                     No
+Probing for `IDT TS3000/TSE2002'...                         No
+Probing for `IDT TSE2004'...                                No
+Probing for `IDT TS3001'...                                 No
+Probing for `Maxim MAX6604'...                              No
+Probing for `Microchip MCP9804'...                          No
+Probing for `Microchip MCP9808'...                          No
+Probing for `Microchip MCP98242'...                         No
+Probing for `Microchip MCP98243'...                         No
+Probing for `Microchip MCP98244'...                         No
+Probing for `Microchip MCP9843'...                          No
+Probing for `ON CAT6095/CAT34TS02'...                       No
+Probing for `ON CAT34TS02C'...                              No
+Probing for `ON CAT34TS04'...                               No
+Probing for `Atmel AT30TS00'...                             No
+Probing for `Giantec GT30TS00'...                           No
+Client found at address 0x28
+Probing for `National Semiconductor LM78'...                No
+Probing for `National Semiconductor LM79'...                No
+Probing for `National Semiconductor LM80'...                No
+Probing for `National Semiconductor LM96080'...             No
+Probing for `Winbond W83781D'...                            No
+Probing for `Winbond W83782D'...                            No
+Probing for `Nuvoton NCT7802Y'...                           No
+Probing for `Winbond W83627HF'...                           No
+Probing for `Winbond W83627EHF'...                          No
+Probing for `Winbond W83627DHG/W83667HG/W83677HG'...        No
+Probing for `Asus AS99127F (rev.1)'...                      No
+Probing for `Asus AS99127F (rev.2)'...                      No
+Probing for `Asus ASB100 Bach'...                           No
+Probing for `Analog Devices ADM1029'...                     No
+Probing for `ITE IT8712F'...                                No
+Client found at address 0x29
+Probing for `National Semiconductor LM78'...                No
+Probing for `National Semiconductor LM79'...                No
+Probing for `National Semiconductor LM80'...                No
+Probing for `National Semiconductor LM96080'...             No
+Probing for `Winbond W83781D'...                            No
+Probing for `Winbond W83782D'...                            No
+Probing for `Nuvoton NCT7802Y'...                           No
+Probing for `Winbond W83627HF'...                           No
+Probing for `Winbond W83627EHF'...                          No
+Probing for `Winbond W83627DHG/W83667HG/W83677HG'...        No
+Probing for `Asus AS99127F (rev.1)'...                      No
+Probing for `Asus AS99127F (rev.2)'...                      No
+Probing for `Asus ASB100 Bach'...                           No
+Probing for `Analog Devices ADM1021'...                     No
+Probing for `Analog Devices ADM1021A/ADM1023'...            No
+Probing for `Maxim MAX1617'...                              No
+Probing for `Maxim MAX1617A'...                             No
+Probing for `Maxim MAX1668'...                              No
+Probing for `Maxim MAX1805'...                              No
+Probing for `Maxim MAX1989'...                              No
+Probing for `Maxim MAX6655/MAX6656'...                      No
+Probing for `TI THMC10'...                                  No
+Probing for `National Semiconductor LM84'...                No
+Probing for `Genesys Logic GL523SM'...                      No
+Probing for `Onsemi MC1066'...                              No
+Probing for `Maxim MAX1618'...                              No
+Probing for `Maxim MAX1619'...                              No
+Probing for `National Semiconductor LM82/LM83'...           No
+Probing for `Maxim MAX6654'...                              No
+Probing for `Maxim MAX6690'...                              No
+Probing for `Maxim MAX6680/MAX6681'...                      No
+Probing for `Maxim MAX6695/MAX6696'...                      No
+Probing for `Texas Instruments TMP400'...                   No
+Probing for `National Semiconductor LM95235'...             No
+Probing for `National Semiconductor LM95245'...             No
+Probing for `Analog Devices ADM1029'...                     No
+Probing for `ITE IT8712F'...                                No
+Probing for `SMSC EMC1402'...                               No
+Probing for `SMSC EMC1403'...                               No
+Probing for `SMSC EMC1404'...                               No
+Client found at address 0x2a
+Probing for `National Semiconductor LM78'...                No
+Probing for `National Semiconductor LM79'...                No
+Probing for `National Semiconductor LM80'...                No
+Probing for `National Semiconductor LM96080'...             No
+Probing for `Winbond W83781D'...                            No
+Probing for `Winbond W83782D'...                            No
+Probing for `Nuvoton NCT7802Y'...                           No
+Probing for `Winbond W83627HF'...                           No
+Probing for `Winbond W83627EHF'...                          No
+Probing for `Winbond W83627DHG/W83667HG/W83677HG'...        No
+Probing for `Asus AS99127F (rev.1)'...                      No
+Probing for `Asus AS99127F (rev.2)'...                      No
+Probing for `Asus ASB100 Bach'...                           No
+Probing for `Analog Devices ADM1021'...                     No
+Probing for `Analog Devices ADM1021A/ADM1023'...            No
+Probing for `Maxim MAX1617'...                              No
+Probing for `Maxim MAX1617A'...                             No
+Probing for `Maxim MAX1668'...                              No
+Probing for `Maxim MAX1805'...                              No
+Probing for `Maxim MAX1989'...                              No
+Probing for `Maxim MAX6655/MAX6656'...                      No
+Probing for `TI THMC10'...                                  No
+Probing for `National Semiconductor LM84'...                No
+Probing for `Genesys Logic GL523SM'...                      No
+Probing for `Onsemi MC1066'...                              No
+Probing for `Maxim MAX1618'...                              No
+Probing for `Maxim MAX1619'...                              No
+Probing for `National Semiconductor LM82/LM83'...           No
+Probing for `Maxim MAX6654'...                              No
+Probing for `Maxim MAX6690'...                              No
+Probing for `Maxim MAX6680/MAX6681'...                      No
+Probing for `Maxim MAX6695/MAX6696'...                      No
+Probing for `Texas Instruments TMP400'...                   No
+Probing for `Texas Instruments TMP421'...                   No
+Probing for `Texas Instruments TMP441'...                   No
+Probing for `National Semiconductor LM95231'...             No
+Probing for `National Semiconductor LM95233'...             No
+Probing for `National Semiconductor LM95241'...             No
+Probing for `Analog Devices ADM1029'...                     No
+Probing for `ITE IT8712F'...                                No
+Client found at address 0x2b
+Probing for `National Semiconductor LM78'...                No
+Probing for `National Semiconductor LM79'...                No
+Probing for `National Semiconductor LM80'...                No
+Probing for `National Semiconductor LM96080'...             No
+Probing for `Winbond W83781D'...                            No
+Probing for `Winbond W83782D'...                            No
+Probing for `Nuvoton NCT7802Y'...                           No
+Probing for `Winbond W83627HF'...                           No
+Probing for `Winbond W83627EHF'...                          No
+Probing for `Winbond W83627DHG/W83667HG/W83677HG'...        No
+Probing for `Asus AS99127F (rev.1)'...                      No
+Probing for `Asus AS99127F (rev.2)'...                      No
+Probing for `Asus ASB100 Bach'...                           No
+Probing for `Analog Devices ADM1021'...                     No
+Probing for `Analog Devices ADM1021A/ADM1023'...            No
+Probing for `Maxim MAX1617'...                              No
+Probing for `Maxim MAX1617A'...                             No
+Probing for `Maxim MAX1668'...                              No
+Probing for `Maxim MAX1805'...                              No
+Probing for `Maxim MAX1989'...                              No
+Probing for `Maxim MAX6655/MAX6656'...                      No
+Probing for `TI THMC10'...                                  No
+Probing for `National Semiconductor LM84'...                No
+Probing for `Genesys Logic GL523SM'...                      No
+Probing for `Onsemi MC1066'...                              No
+Probing for `Maxim MAX1618'...                              No
+Probing for `Maxim MAX1619'...                              No
+Probing for `National Semiconductor LM82/LM83'...           No
+Probing for `Maxim MAX6654'...                              No
+Probing for `Maxim MAX6690'...                              No
+Probing for `Maxim MAX6680/MAX6681'...                      No
+Probing for `Maxim MAX6695/MAX6696'...                      No
+Probing for `Texas Instruments TMP400'...                   No
+Probing for `National Semiconductor LM95231'...             No
+Probing for `National Semiconductor LM95233'...             No
+Probing for `National Semiconductor LM95241'...             No
+Probing for `Analog Devices ADM1029'...                     No
+Probing for `ITE IT8712F'...                                No
+Client found at address 0x2c
+Probing for `Myson MTP008'...                               No
+Probing for `National Semiconductor LM78'...                No
+Probing for `National Semiconductor LM79'...                No
+Probing for `National Semiconductor LM80'...                No
+Probing for `National Semiconductor LM96080'...             No
+Probing for `National Semiconductor LM85'...                No
+Probing for `National Semiconductor LM96000 or PC8374L'...  No
+Probing for `Analog Devices ADM1027'...                     No
+Probing for `Analog Devices ADT7460 or ADT7463'...          No
+Probing for `SMSC EMC6D100 or EMC6D101'...                  No
+Probing for `SMSC EMC6D102'...                              No
+Probing for `SMSC EMC6D103'...                              No
+Probing for `SMSC EMC6D103S or EMC2300'...                  No
+Probing for `SMSC EMC6W201'...                              No
+Probing for `Analog Devices ADT7470'...                     No
+Probing for `Analog Devices ADT7473'...                     No
+Probing for `Analog Devices ADT7476'...                     No
+Probing for `Analog Devices ADT7490'...                     No
+Probing for `Andigilog aSC7611'...                          No
+Probing for `Andigilog aSC7621'...                          No
+Probing for `National Semiconductor LM87'...                No
+Probing for `Analog Devices ADM1024'...                     No
+Probing for `National Semiconductor LM93'...                No
+Probing for `National Semiconductor LM94 or LM96194'...     No
+Probing for `Winbond W83781D'...                            No
+Probing for `Winbond W83782D'...                            No
+Probing for `Winbond W83791D'...                            No
+Probing for `Winbond W83792D'...                            No
+Probing for `Winbond W83793R/G'...                          No
+Probing for `Nuvoton W83795G/ADG'...                        No
+Probing for `Nuvoton NCT7802Y'...                           No
+Probing for `Winbond W83627HF'...                           No
+Probing for `Winbond W83627EHF'...                          No
+Probing for `Winbond W83627DHG/W83667HG/W83677HG'...        No
+Probing for `Asus AS99127F (rev.1)'...                      No
+Probing for `Asus AS99127F (rev.2)'...                      No
+Probing for `Asus ASB100 Bach'...                           No
+Probing for `Genesys Logic GL518SM'...                      No
+Probing for `Genesys Logic GL520SM'...                      No
+Probing for `Analog Devices ADM9240'...                     No
+Probing for `Dallas Semiconductor DS1780'...                No
+Probing for `National Semiconductor LM81'...                No
+Probing for `Analog Devices ADM1026'...                     No
+Probing for `Analog Devices ADM1025'...                     No
+Probing for `Philips NE1619'...                             No
+Probing for `Maxim MAX6639'...                              No
+Probing for `Texas Instruments AMC6821'...                  No
+Probing for `Analog Devices ADM1029'...                     No
+Probing for `Analog Devices ADM1030'...                     No
+Probing for `Analog Devices ADM1031'...                     No
+Probing for `Analog Devices ADM1022'...                     No
+Probing for `Texas Instruments THMC50'...                   No
+Probing for `ITE IT8712F'...                                No
+Probing for `ALi M5879'...                                  No
+Probing for `SMSC LPC47M15x/192/292/997'...                 No
+Probing for `SMSC DME1737'...                               No
+Probing for `SMSC SCH5027D-NW'...                           No
+Probing for `SMSC EMC1072'...                               No
+Probing for `SMSC EMC1073'...                               No
+Probing for `SMSC EMC1074'...                               No
+Probing for `Winbond W83791SD'...                           No
+Probing for `Winbond WPCD377I'...                           No
+Client found at address 0x2d
+Probing for `Myson MTP008'...                               No
+Probing for `National Semiconductor LM78'...                No
+Probing for `National Semiconductor LM79'...                No
+Probing for `National Semiconductor LM80'...                No
+Probing for `National Semiconductor LM96080'...             No
+Probing for `TI / National Semiconductor ADC128D818'...     No
+Probing for `National Semiconductor LM85'...                No
+Probing for `National Semiconductor LM96000 or PC8374L'...  No
+Probing for `Analog Devices ADM1027'...                     No
+Probing for `Analog Devices ADT7460 or ADT7463'...          No
+Probing for `SMSC EMC6D100 or EMC6D101'...                  No
+Probing for `SMSC EMC6D102'...                              No
+Probing for `SMSC EMC6D103'...                              No
+Probing for `SMSC EMC6D103S or EMC2300'...                  No
+Probing for `SMSC EMC6W201'...                              No
+Probing for `Analog Devices ADT7473'...                     No
+Probing for `Analog Devices ADT7476'...                     No
+Probing for `Analog Devices ADT7490'...                     No
+Probing for `Andigilog aSC7611'...                          No
+Probing for `Andigilog aSC7621'...                          No
+Probing for `National Semiconductor LM87'...                No
+Probing for `Analog Devices ADM1024'...                     No
+Probing for `National Semiconductor LM93'...                No
+Probing for `National Semiconductor LM94 or LM96194'...     No
+Probing for `Winbond W83781D'...                            No
+Probing for `Winbond W83782D'...                            No
+Probing for `Winbond W83783S'...                            No
+Probing for `Winbond W83791D'...                            No
+Probing for `Winbond W83792D'...                            No
+Probing for `Winbond W83793R/G'...                          No
+Probing for `Nuvoton W83795G/ADG'...                        No
+Probing for `Nuvoton NCT7802Y'...                           No
+Probing for `Nuvoton NCT7904D'...                           No
+Probing for `Winbond W83627HF'...                           No
+Probing for `Winbond W83627EHF'...                          No
+Probing for `Winbond W83627DHG/W83667HG/W83677HG'...        No
+Probing for `Asus AS99127F (rev.1)'...                      No
+Probing for `Asus AS99127F (rev.2)'...                      No
+Probing for `Asus ASB100 Bach'...                           No
+Probing for `Winbond W83L784R/AR/G'...                      No
+Probing for `Winbond W83L785R/G'...                         No
+Probing for `Genesys Logic GL518SM'...                      No
+Probing for `Genesys Logic GL520SM'...                      No
+Probing for `Genesys Logic GL525SM'...                      No
+Probing for `Analog Devices ADM9240'...                     No
+Probing for `Dallas Semiconductor DS1780'...                No
+Probing for `National Semiconductor LM81'...                No
+Probing for `Analog Devices ADM1026'...                     No
+Probing for `Analog Devices ADM1025'...                     No
+Probing for `Philips NE1619'...                             No
+Probing for `Texas Instruments AMC6821'...                  No
+Probing for `Analog Devices ADM1029'...                     No
+Probing for `Analog Devices ADM1030'...                     No
+Probing for `Analog Devices ADM1031'...                     No
+Probing for `Analog Devices ADM1022'...                     No
+Probing for `Texas Instruments THMC50'...                   No
+Probing for `VIA VT1211 (I2C)'...                           No
+Probing for `ITE IT8712F'...                                No
+Probing for `ALi M5879'...                                  No
+Probing for `SMSC LPC47M15x/192/292/997'...                 No
+Probing for `SMSC DME1737'...                               No
+Probing for `SMSC SCH5027D-NW'...                           No
+Probing for `Fintek F75373S/SG'...                          No
+Probing for `Fintek F75375S/SP'...                          No
+Probing for `Fintek F75387SG/RG'...                         No
+Probing for `Winbond W83791SD'...                           No
+Probing for `Winbond WPCD377I'...                           No
+Client found at address 0x2e
+Probing for `Myson MTP008'...                               No
+Probing for `National Semiconductor LM78'...                No
+Probing for `National Semiconductor LM79'...                No
+Probing for `National Semiconductor LM80'...                No
+Probing for `National Semiconductor LM96080'...             No
+Probing for `TI / National Semiconductor ADC128D818'...     No
+Probing for `National Semiconductor LM85'...                No
+Probing for `National Semiconductor LM96000 or PC8374L'...  No
+Probing for `Analog Devices ADM1027'...                     No
+Probing for `Analog Devices ADT7460 or ADT7463'...          No
+Probing for `SMSC EMC6D100 or EMC6D101'...                  No
+Probing for `SMSC EMC6D102'...                              No
+Probing for `SMSC EMC6D103'...                              No
+Probing for `SMSC EMC6D103S or EMC2300'...                  No
+Probing for `SMSC EMC6W201'...                              No
+Probing for `Analog Devices ADT7467 or ADT7468'...          No
+Probing for `Analog Devices ADT7470'...                     No
+Probing for `Analog Devices ADT7473'...                     No
+Probing for `Analog Devices ADT7475'...                     No
+Probing for `Analog Devices ADT7476'...                     No
+Probing for `Analog Devices ADT7490'...                     No
+Probing for `Andigilog aSC7611'...                          No
+Probing for `Andigilog aSC7621'...                          No
+Probing for `National Semiconductor LM87'...                No
+Probing for `Analog Devices ADM1024'...                     No
+Probing for `National Semiconductor LM93'...                No
+Probing for `National Semiconductor LM94 or LM96194'...     No
+Probing for `Winbond W83781D'...                            No
+Probing for `Winbond W83782D'...                            No
+Probing for `Winbond W83791D'...                            No
+Probing for `Winbond W83792D'...                            No
+Probing for `Winbond W83793R/G'...                          No
+Probing for `Nuvoton W83795G/ADG'...                        No
+Probing for `Nuvoton NCT7802Y'...                           No
+Probing for `Nuvoton NCT7904D'...                           No
+Probing for `Winbond W83627HF'...                           No
+Probing for `Winbond W83627EHF'...                          No
+Probing for `Winbond W83627DHG/W83667HG/W83677HG'...        No
+Probing for `Asus AS99127F (rev.1)'...                      No
+Probing for `Asus AS99127F (rev.2)'...                      No
+Probing for `Asus ASB100 Bach'...                           No
+Probing for `Winbond W83L786NR/NG/R/G'...                   No
+Probing for `Winbond W83L785TS-S'...                        No
+Probing for `Analog Devices ADM9240'...                     No
+Probing for `Dallas Semiconductor DS1780'...                No
+Probing for `National Semiconductor LM81'...                No
+Probing for `Analog Devices ADM1026'...                     No
+Probing for `Analog Devices ADM1025'...                     No
+Probing for `Maxim MAX6639'...                              No
+Probing for `Texas Instruments AMC6821'...                  No
+Probing for `Analog Devices ADM1029'...                     No
+Probing for `Analog Devices ADM1030'...                     No
+Probing for `Analog Devices ADM1031'...                     No
+Probing for `Analog Devices ADM1022'...                     No
+Probing for `Texas Instruments THMC50'...                   No
+Probing for `Analog Devices ADM1028'...                     No
+Probing for `Texas Instruments THMC51'...                   No
+Probing for `ITE IT8712F'...                                No
+Probing for `SMSC DME1737'...                               No
+Probing for `SMSC SCH5027D-NW'...                           No
+Probing for `SMSC EMC2103'...                               No
+Probing for `Fintek F75373S/SG'...                          No
+Probing for `Fintek F75375S/SP'...                          No
+Probing for `Fintek F75387SG/RG'...                         No
+Probing for `Winbond W83791SD'...                           No
+Probing for `Winbond WPCD377I'...                           No
+Client found at address 0x2f
+Probing for `National Semiconductor LM78'...                No
+Probing for `National Semiconductor LM79'...                No
+Probing for `National Semiconductor LM80'...                No
+Probing for `National Semiconductor LM96080'...             No
+Probing for `TI / National Semiconductor ADC128D818'...     No
+Probing for `Analog Devices ADT7470'...                     No
+Probing for `Winbond W83781D'...                            No
+Probing for `Winbond W83782D'...                            No
+Probing for `Winbond W83791D'...                            No
+Probing for `Winbond W83792D'...                            No
+Probing for `Winbond W83793R/G'...                          No
+Probing for `Nuvoton W83795G/ADG'...                        No
+Probing for `Nuvoton NCT7802Y'...                           No
+Probing for `Winbond W83627HF'...                           No
+Probing for `Winbond W83627EHF'...                          No
+Probing for `Winbond W83627DHG/W83667HG/W83677HG'...        No
+Probing for `Asus AS99127F (rev.1)'...                      No
+Probing for `Asus AS99127F (rev.2)'...                      No
+Probing for `Asus ASB100 Bach'...                           No
+Probing for `Winbond W83L786NR/NG/R/G'...                   No
+Probing for `Analog Devices ADM9240'...                     No
+Probing for `Dallas Semiconductor DS1780'...                No
+Probing for `National Semiconductor LM81'...                No
+Probing for `Maxim MAX6639'...                              No
+Probing for `Analog Devices ADM1029'...                     No
+Probing for `ITE IT8712F'...                                No
+Probing for `SMSC EMC2104'...                               No
+Probing for `Fintek custom power control IC'...             No
+Probing for `Winbond W83791SD'...                           No
+Client found at address 0x48
+Probing for `National Semiconductor LM75'...                No
+Probing for `National Semiconductor LM75A'...               No
+Probing for `Dallas Semiconductor DS75'...                  No
+Probing for `National Semiconductor LM77'...                No
+Probing for `Analog Devices ADT7410/ADT7420'...             No
+Probing for `Analog Devices ADT7411'...                     No
+Probing for `Maxim MAX6642'...                              No
+Probing for `Texas Instruments TMP435'...                   No
+Probing for `National Semiconductor LM73'...                No
+Probing for `National Semiconductor LM92'...                No
+Probing for `National Semiconductor LM76'...                No
+Probing for `Maxim MAX6633/MAX6634/MAX6635'...              No
+Probing for `NXP/Philips SA56004'...                        No
+Probing for `SMSC EMC1023'...                               No
+Probing for `SMSC EMC1043'...                               No
+Probing for `SMSC EMC1053'...                               No
+Probing for `SMSC EMC1063'...                               No
+Client found at address 0x49
+Probing for `National Semiconductor LM75'...                No
+Probing for `National Semiconductor LM75A'...               No
+Probing for `Dallas Semiconductor DS75'...                  No
+Probing for `National Semiconductor LM77'...                No
+Probing for `Analog Devices ADT7410/ADT7420'...             No
+Probing for `Maxim MAX6642'...                              No
+Probing for `Texas Instruments TMP435'...                   No
+Probing for `National Semiconductor LM73'...                No
+Probing for `National Semiconductor LM92'...                No
+Probing for `National Semiconductor LM76'...                No
+Probing for `Maxim MAX6633/MAX6634/MAX6635'...              No
+Probing for `NXP/Philips SA56004'...                        No
+Probing for `SMSC EMC1023'...                               No
+Probing for `SMSC EMC1043'...                               No
+Probing for `SMSC EMC1053'...                               No
+Probing for `SMSC EMC1063'...                               No
+Client found at address 0x4a
+Probing for `National Semiconductor LM75'...                No
+Probing for `National Semiconductor LM75A'...               No
+Probing for `Dallas Semiconductor DS75'...                  No
+Probing for `National Semiconductor LM77'...                No
+Probing for `Analog Devices ADT7410/ADT7420'...             No
+Probing for `Analog Devices ADT7411'...                     No
+Probing for `Maxim MAX6642'...                              No
+Probing for `Texas Instruments TMP435'...                   No
+Probing for `National Semiconductor LM73'...                No
+Probing for `National Semiconductor LM92'...                No
+Probing for `National Semiconductor LM76'...                No
+Probing for `Maxim MAX6633/MAX6634/MAX6635'...              No
+Probing for `NXP/Philips SA56004'...                        No
+Client found at address 0x4b
+Probing for `National Semiconductor LM75'...                No
+Probing for `National Semiconductor LM75A'...               No
+Probing for `Dallas Semiconductor DS75'...                  No
+Probing for `National Semiconductor LM77'...                No
+Probing for `Analog Devices ADT7410/ADT7420'...             No
+Probing for `Analog Devices ADT7411'...                     No
+Probing for `Maxim MAX6642'...                              No
+Probing for `Texas Instruments TMP435'...                   No
+Probing for `National Semiconductor LM92'...                No
+Probing for `National Semiconductor LM76'...                No
+Probing for `Maxim MAX6633/MAX6634/MAX6635'...              No
+Probing for `NXP/Philips SA56004'...                        No
+Probing for `Analog Devices ADT7481'...                     No
+Client found at address 0x4c
+Probing for `National Semiconductor LM75'...                No
+Probing for `National Semiconductor LM75A'...               No
+Probing for `Dallas Semiconductor DS75'...                  No
+Probing for `Analog Devices ADT7466'...                     No
+Probing for `Andigilog aSC7511'...                          No
+Probing for `Analog Devices ADM1021'...                     No
+Probing for `Analog Devices ADM1021A/ADM1023'...            No
+Probing for `Global Mixed-mode Technology G781'...          No
+Probing for `Maxim MAX1617'...                              No
+Probing for `Maxim MAX1617A'...                             No
+Probing for `Maxim MAX1668'...                              No
+Probing for `Maxim MAX1805'...                              No
+Probing for `Maxim MAX1989'...                              No
+Probing for `Maxim MAX6642'...                              No
+Probing for `Maxim MAX6655/MAX6656'...                      No
+Probing for `TI THMC10'...                                  No
+Probing for `National Semiconductor LM84'...                No
+Probing for `Genesys Logic GL523SM'...                      No
+Probing for `Onsemi MC1066'...                              No
+Probing for `Maxim MAX1618'...                              No
+Probing for `Maxim MAX1619'...                              No
+Probing for `National Semiconductor LM82/LM83'...           No
+Probing for `National Semiconductor LM90'...                No
+Probing for `National Semiconductor LM89/LM99'...           No
+Probing for `National Semiconductor LM86'...                No
+Probing for `Analog Devices ADM1032'...                     No
+Probing for `Maxim MAX6654'...                              No
+Probing for `Maxim MAX6690'...                              No
+Probing for `Maxim MAX6657/MAX6658/MAX6659'...              No
+Probing for `Maxim MAX6648/MAX6649/MAX6692'...              No
+Probing for `Maxim MAX6680/MAX6681'...                      No
+Probing for `Maxim MAX6695/MAX6696'...                      No
+Probing for `Winbond W83L771W/G'...                         No
+Probing for `Winbond W83L771AWG/ASG'...                     No
+Probing for `Texas Instruments TMP400'...                   No
+Probing for `Texas Instruments TMP401'...                   No
+Probing for `Texas Instruments TMP411A'...                  No
+Probing for `Texas Instruments TMP421'...                   No
+Probing for `Texas Instruments TMP422'...                   No
+Probing for `Texas Instruments TMP423'...                   No
+Probing for `Texas Instruments TMP431'...                   No
+Probing for `Texas Instruments TMP432'...                   No
+Probing for `Texas Instruments TMP435'...                   No
+Probing for `Texas Instruments TMP441'...                   No
+Probing for `Texas Instruments TMP442'...                   No
+Probing for `Texas Instruments TMP451'...                   No
+Probing for `Texas Instruments AMC6821'...                  No
+Probing for `National Semiconductor LM95235'...             No
+Probing for `National Semiconductor LM95245'...             No
+Probing for `National Semiconductor LM63'...                No
+Probing for `National Semiconductor LM96163'...             No
+Probing for `Fintek F75363SG'...                            No
+Probing for `National Semiconductor LM73'...                No
+Probing for `Maxim MAX6633/MAX6634/MAX6635'...              No
+Probing for `Analog Devices ADT7461'...                     No
+Probing for `Analog Devices ADT7461A, ON Semiconductor NCT1008'... No
+Probing for `NXP/Philips SA56004'...                        No
+Probing for `Analog Devices ADT7481'...                     No
+Probing for `Fintek F75383S/M'...                           No
+Probing for `SMSC EMC1002'...                               No
+Probing for `SMSC EMC1023'...                               No
+Probing for `SMSC EMC1033'...                               No
+Probing for `SMSC EMC1043'...                               No
+Probing for `SMSC EMC1046'...                               No
+Probing for `SMSC EMC1053'...                               No
+Probing for `SMSC EMC1063'...                               No
+Probing for `SMSC EMC1072'...                               No
+Probing for `SMSC EMC1073'...                               No
+Probing for `SMSC EMC1074'...                               No
+Probing for `SMSC EMC1402'...                               No
+Probing for `SMSC EMC1403'...                               No
+Probing for `SMSC EMC1404'...                               No
+Probing for `SMSC EMC1422'...                               No
+Probing for `SMSC EMC1423'...                               No
+Probing for `SMSC EMC1424'...                               No
+Client found at address 0x4d
+Probing for `National Semiconductor LM75'...                No
+Probing for `National Semiconductor LM75A'...               No
+Probing for `Dallas Semiconductor DS75'...                  No
+Probing for `Analog Devices ADM1021'...                     No
+Probing for `Analog Devices ADM1021A/ADM1023'...            No
+Probing for `Global Mixed-mode Technology G781'...          No
+Probing for `Maxim MAX1617'...                              No
+Probing for `Maxim MAX1617A'...                             No
+Probing for `Maxim MAX1668'...                              No
+Probing for `Maxim MAX1805'...                              No
+Probing for `Maxim MAX1989'...                              No
+Probing for `Maxim MAX6642'...                              No
+Probing for `Maxim MAX6655/MAX6656'...                      No
+Probing for `TI THMC10'...                                  No
+Probing for `National Semiconductor LM84'...                No
+Probing for `Genesys Logic GL523SM'...                      No
+Probing for `Onsemi MC1066'...                              No
+Probing for `Maxim MAX1618'...                              No
+Probing for `Maxim MAX1619'...                              No
+Probing for `National Semiconductor LM82/LM83'...           No
+Probing for `National Semiconductor LM89/LM99'...           No
+Probing for `Analog Devices ADM1032'...                     No
+Probing for `Maxim MAX6654'...                              No
+Probing for `Maxim MAX6690'...                              No
+Probing for `Maxim MAX6659'...                              No
+Probing for `Maxim MAX6646'...                              No
+Probing for `Maxim MAX6680/MAX6681'...                      No
+Probing for `Maxim MAX6695/MAX6696'...                      No
+Probing for `Texas Instruments TMP400'...                   No
+Probing for `Texas Instruments TMP411B'...                  No
+Probing for `Texas Instruments TMP421'...                   No
+Probing for `Texas Instruments TMP422'...                   No
+Probing for `Texas Instruments TMP423'...                   No
+Probing for `Texas Instruments TMP431'...                   No
+Probing for `Texas Instruments TMP432'...                   No
+Probing for `Texas Instruments TMP435'...                   No
+Probing for `Texas Instruments TMP441'...                   No
+Probing for `Texas Instruments TMP442'...                   No
+Probing for `Texas Instruments AMC6821'...                  No
+Probing for `National Semiconductor LM95234'...             No
+Probing for `National Semiconductor LM95245'...             No
+Probing for `National Semiconductor LM73'...                No
+Probing for `Maxim MAX6633/MAX6634/MAX6635'...              No
+Probing for `Analog Devices ADT7461'...                     No
+Probing for `Analog Devices ADT7461A, ON Semiconductor NCT1008'... No
+Probing for `NXP/Philips SA56004'...                        No
+Probing for `Fintek F75384S/M'...                           No
+Probing for `SMSC EMC1002'...                               No
+Probing for `SMSC EMC1023'...                               No
+Probing for `SMSC EMC1033'...                               No
+Probing for `SMSC EMC1043'...                               No
+Probing for `SMSC EMC1046'...                               No
+Probing for `SMSC EMC1053'...                               No
+Probing for `SMSC EMC1063'...                               No
+Probing for `SMSC EMC1402'...                               No
+Probing for `SMSC EMC1403'...                               No
+Probing for `SMSC EMC1404'...                               No
+Client found at address 0x4e
+Probing for `National Semiconductor LM75'...                No
+Probing for `National Semiconductor LM75A'...               No
+Probing for `Dallas Semiconductor DS75'...                  No
+Probing for `Analog Devices ADM1021'...                     No
+Probing for `Analog Devices ADM1021A/ADM1023'...            No
+Probing for `Maxim MAX1617'...                              No
+Probing for `Maxim MAX1617A'...                             No
+Probing for `Maxim MAX1668'...                              No
+Probing for `Maxim MAX1805'...                              No
+Probing for `Maxim MAX1989'...                              No
+Probing for `Maxim MAX6642'...                              No
+Probing for `Maxim MAX6655/MAX6656'...                      No
+Probing for `TI THMC10'...                                  No
+Probing for `National Semiconductor LM84'...                No
+Probing for `Genesys Logic GL523SM'...                      No
+Probing for `Onsemi MC1066'...                              No
+Probing for `Maxim MAX1618'...                              No
+Probing for `Maxim MAX1619'...                              No
+Probing for `National Semiconductor LM82/LM83'...           No
+Probing for `Maxim MAX6654'...                              No
+Probing for `Maxim MAX6690'...                              No
+Probing for `Maxim MAX6659'...                              No
+Probing for `Maxim MAX6647'...                              No
+Probing for `Maxim MAX6680/MAX6681'...                      No
+Probing for `Maxim MAX6695/MAX6696'...                      No
+Probing for `Texas Instruments TMP400'...                   No
+Probing for `Texas Instruments TMP411C'...                  No
+Probing for `Texas Instruments TMP421'...                   No
+Probing for `Texas Instruments TMP422'...                   No
+Probing for `Texas Instruments TMP435'...                   No
+Probing for `Texas Instruments TMP441'...                   No
+Probing for `Texas Instruments AMC6821'...                  No
+Probing for `National Semiconductor LM95234'...             No
+Probing for `National Semiconductor LM64'...                No
+Probing for `National Semiconductor LM73'...                No
+Probing for `Maxim MAX6633/MAX6634/MAX6635'...              No
+Probing for `NXP/Philips SA56004'...                        No
+Probing for `Fintek F75121R/F75122R/RG (VID+GPIO)'...       No
+Probing for `Fintek F75111R/RG/N (GPIO)'...                 No
+Probing for `ITE IT8201R/IT8203R/IT8206R/IT8266R'...        No
+Client found at address 0x4f
+Probing for `National Semiconductor LM75'...                No
+Probing for `National Semiconductor LM75A'...               No
+Probing for `Dallas Semiconductor DS75'...                  No
+Probing for `Maxim MAX6642'...                              No
+Probing for `Texas Instruments TMP421'...                   No
+Probing for `Texas Instruments TMP422'...                   No
+Probing for `Texas Instruments TMP435'...                   No
+Probing for `Texas Instruments TMP441'...                   No
+Probing for `Maxim MAX6633/MAX6634/MAX6635'...              No
+Probing for `NXP/Philips SA56004'...                        No
+Client found at address 0x50
+Probing for `Analog Devices ADM1033'...                     No
+Probing for `Analog Devices ADM1034'...                     No
+Probing for `SPD EEPROM'...                                 No
+Probing for `EDID EEPROM'...                                No
+Client found at address 0x51
+Probing for `Analog Devices ADM1033'...                     No
+Probing for `Analog Devices ADM1034'...                     No
+Probing for `SPD EEPROM'...                                 No
+Client found at address 0x52
+Probing for `Analog Devices ADM1033'...                     No
+Probing for `Analog Devices ADM1034'...                     No
+Probing for `SPD EEPROM'...                                 No
+Client found at address 0x53
+Probing for `Analog Devices ADM1033'...                     No
+Probing for `Analog Devices ADM1034'...                     No
+Probing for `SPD EEPROM'...                                 No
+Client found at address 0x58
+Probing for `Analog Devices ADT7462'...                     No
+Probing for `Andigilog aSC7512'...                          No
+Client found at address 0x5c
+Probing for `Analog Devices ADT7462'...                     No
+Probing for `SMSC EMC1072'...                               No
+Probing for `SMSC EMC1073'...                               No
+Probing for `SMSC EMC1074'...                               No
+Client found at address 0x73
+Probing for `FSC Poseidon I'...                             No
+Probing for `FSC Poseidon II'...                            No
+Probing for `FSC Scylla'...                                 No
+Probing for `FSC Hermes'...                                 No
+Probing for `FSC Heimdal'...                                No
+Probing for `FSC Heracles'...                               No
+Probing for `FSC Hades'...                                  No
+Probing for `FSC Syleus'...                                 No
+Probing for `FTS Teutates'...                               No
+Client found at address 0x77
+Probing for `Asus Mozart-2'...                              No
+
+Sorry, no sensors were detected.
+Either your system has no sensors, or they are not supported, or
+they are connected to an I2C or SMBus adapter that is not
+supported. If you find out what chips are on your board, check
+https://hwmon.wiki.kernel.org/device_support_status for driver status.
 ```
 
 ## i2cdetect
+Lets get some i2c info:
 ```
+paru -S i2c-tools
+modprobe i2c-dev
 ❯ sudo i2cdetect -l
 i2c-0	smbus     	SMBus PIIX4 adapter port 0 at ff00	SMBus adapter
 i2c-1	smbus     	SMBus PIIX4 adapter port 2 at ff00	SMBus adapter
@@ -1800,24 +2814,358 @@ i2c-18	i2c       	AMDGPU DM aux hw bus 8          	I2C adapter
 ```
 
 ## decode-dimms
+`decode-dimms`... does not work
 ```
-yay -S i2c-tools
-sudo modprobe eeprom # at24, ee1004
-sudo decode-dimms
+sudo modprobe eeprom # at24, ee1004 give nothing
+# decode-dimms
+# decode-dimms version 4.3
 
-i2c-detect - check dmesg outputs, make sure you are i2c smbus
+Memory Serial Presence Detect Decoder
+By Philip Edelbrock, Christian Zuckschwerdt, Burkart Lingner,
+Jean Delvare, Trent Piepho and others
+
+
+Decoding EEPROM: /sys/bus/i2c/drivers/eeprom/18-0050
+Guessing DIMM is in                              bank 1
+Kernel driver used                               eeprom
+
+---=== SPD EEPROM Information ===---
+EEPROM Checksum of bytes 0-62                    OK (0x00)
+SPD Revision                                     Invalid
+Fundamental Memory type                          Unknown (0x00)
+
+---=== Manufacturing Information ===---
+Manufacturer                                     Undefined
+Part Number                                      Undefined
+
+
+Decoding EEPROM: /sys/bus/i2c/drivers/eeprom/18-0051
+Guessing DIMM is in                              bank 2
+Kernel driver used                               eeprom
+
+---=== SPD EEPROM Information ===---
+EEPROM Checksum of bytes 0-62                    OK (0x00)
+SPD Revision                                     Invalid
+Fundamental Memory type                          Unknown (0x00)
+
+---=== Manufacturing Information ===---
+Manufacturer                                     Undefined
+Part Number                                      Undefined
+
+
+Decoding EEPROM: /sys/bus/i2c/drivers/eeprom/18-0052
+Guessing DIMM is in                              bank 3
+Kernel driver used                               eeprom
+
+---=== SPD EEPROM Information ===---
+EEPROM Checksum of bytes 0-62                    OK (0x00)
+SPD Revision                                     Invalid
+Fundamental Memory type                          Unknown (0x00)
+
+---=== Manufacturing Information ===---
+Manufacturer                                     Undefined
+Part Number                                      Undefined
+
+
+Decoding EEPROM: /sys/bus/i2c/drivers/eeprom/18-0053
+Guessing DIMM is in                              bank 4
+Kernel driver used                               eeprom
+
+---=== SPD EEPROM Information ===---
+EEPROM Checksum of bytes 0-62                    OK (0x00)
+SPD Revision                                     Invalid
+Fundamental Memory type                          Unknown (0x00)
+
+---=== Manufacturing Information ===---
+Manufacturer                                     Undefined
+Part Number                                      Undefined
+
+
+Decoding EEPROM: /sys/bus/i2c/drivers/eeprom/18-0054
+Guessing DIMM is in                              bank 5
+Kernel driver used                               eeprom
+
+---=== SPD EEPROM Information ===---
+EEPROM Checksum of bytes 0-62                    OK (0x00)
+SPD Revision                                     Invalid
+Fundamental Memory type                          Unknown (0x00)
+
+---=== Manufacturing Information ===---
+Manufacturer                                     Undefined
+Part Number                                      Undefined
+
+
+Decoding EEPROM: /sys/bus/i2c/drivers/eeprom/18-0055
+Guessing DIMM is in                              bank 6
+Kernel driver used                               eeprom
+
+---=== SPD EEPROM Information ===---
+EEPROM Checksum of bytes 0-62                    OK (0x00)
+SPD Revision                                     Invalid
+Fundamental Memory type                          Unknown (0x00)
+
+---=== Manufacturing Information ===---
+Manufacturer                                     Undefined
+Part Number                                      Undefined
+
+
+Decoding EEPROM: /sys/bus/i2c/drivers/eeprom/18-0056
+Guessing DIMM is in                              bank 7
+Kernel driver used                               eeprom
+
+---=== SPD EEPROM Information ===---
+EEPROM Checksum of bytes 0-62                    OK (0x00)
+SPD Revision                                     Invalid
+Fundamental Memory type                          Unknown (0x00)
+
+---=== Manufacturing Information ===---
+Manufacturer                                     Undefined
+Part Number                                      Undefined
+
+
+Decoding EEPROM: /sys/bus/i2c/drivers/eeprom/18-0057
+Guessing DIMM is in                              bank 8
+Kernel driver used                               eeprom
+
+---=== SPD EEPROM Information ===---
+EEPROM Checksum of bytes 0-62                    OK (0x00)
+SPD Revision                                     Invalid
+Fundamental Memory type                          Unknown (0x00)
+
+---=== Manufacturing Information ===---
+Manufacturer                                     Undefined
+Part Number                                      Undefined
+
+
+Number of SDRAM DIMMs detected and decoded: 8
 ```
 
- 
+# Linux Benchmarks
+## Geekbench
 
-# Projects
+| Type                                                        | Score |
+|-------------------------------------------------------------|-------|
+| [Single-Core](https://browser.geekbench.com/v6/cpu/2292021)        | 2764  |
+| [Multi-Core](https://browser.geekbench.com/v6/cpu/2292021)         | 13939 |
+| [OpenCL](https://browser.geekbench.com/v6/compute/813547)          | 33704 |
+| [Vulkan](https://browser.geekbench.com/v6/compute/813550)          | 39349 |
+* "Performance" mode in the BIOS
+* 6.4.11-arch1 kernel
+* [opencl-amd 5.6.0-2](https://aur.archlinux.org/packages/opencl-amd)
+* [vulkan-radeon 23.1.5-1](https://archlinux.org/packages/extra/x86_64/vulkan-radeon/)
+
+## KDiskMark
+The drives I'm using are not what comes with the pre-built kit.
+### [Monster Storage MS950 G70 PCIe4 4TB](https://taurus-digital.co.jp/products/ms950g75pcie4hs/) (MS950G70PCIe4)
+* This drive uses a MAXIO MAP1602 controller and the latest YMTC 232-Layer (3dv4) TLC NAND chips (which have flooded the market cheaply as [the US blacklisted the company last year](https://www.theregister.com/2022/12/18/us_blacklist_spells_trouble/)). I picked up for ~$200, a decent price for something pretty well reviewed. It's similar to the [Lexar NM790 (LNM790X004T)](https://www.techpowerup.com/review/lexar-nm790-4-tb/) - there are other good options like the [Silicon Power 4TB XS70](https://amzn.to/3saj4lQ) (Phison E18) that can hit similar performance numbers for around the same price.
+	* https://www.youtube.com/watch?v=X53ZZDzLD54
+	* https://lore.kernel.org/lkml/7cd693dd-a6d7-4aab-aef0-76a8366ceee6@archlinux.org/
+	* https://lore.kernel.org/lkml/ZLT11NpGd4hR4yp7@kbusch-mbp.dhcp.thefacebook.com/
+* Note, there are issues with the MAXIO MAP1602 with Linux that require some adventures to get working (custom kernel patch) atm so I wouldn't recommend it for the faint of heart
+```
+                        KDiskMark (3.1.3): https://github.com/JonMagon/KDiskMark
+                    Flexible I/O Tester (fio-3.35): https://github.com/axboe/fio
+--------------------------------------------------------------------------------
+* MB/s = 1,000,000 bytes/s [SATA/600 = 600,000,000 bytes/s]
+* KB = 1000 bytes, KiB = 1024 bytes
+
+[Read]
+Sequential   1 MiB (Q=  8, T= 1):  6305.970 MB/s [   6158.2 IOPS] <  1290.57 us>
+Sequential   1 MiB (Q=  1, T= 1):  4779.431 MB/s [   4667.4 IOPS] <   213.35 us>
+    Random   4 KiB (Q= 32, T= 1):  1012.543 MB/s [ 253135.8 IOPS] <   127.17 us>
+    Random   4 KiB (Q=  1, T= 1):    74.566 MB/s [  18641.8 IOPS] <    53.28 us>
+
+[Write]
+Sequential   1 MiB (Q=  8, T= 1):  6051.464 MB/s [   5909.6 IOPS] <  1252.68 us>
+Sequential   1 MiB (Q=  1, T= 1):  3888.512 MB/s [   3797.4 IOPS] <   191.65 us>
+    Random   4 KiB (Q= 32, T= 1):   786.778 MB/s [ 196694.7 IOPS] <   167.43 us>
+    Random   4 KiB (Q=  1, T= 1):   330.887 MB/s [  82722.0 IOPS] <    11.58 us>
+
+Profile: Default
+   Test: 1 GiB (x5) [Measure: 5 sec / Interval: 5 sec]
+   Date: 2023-08-18 18:32:32
+     OS: arch unknown [linux 6.4.11-arch1-1-custom]
+```
+
+### Crucial P3 4TB  (CT4000P3SSD8)
+* I bought this a while back as one of the cheapest storage drives available a while back. It uses Micron 176-Layer QLC and a Phison controller, and it's been totally drama free, although you can get much better TLC drives so cheap now that it probably doesn't matter.
+```
+                        KDiskMark (3.1.3): https://github.com/JonMagon/KDiskMark
+                    Flexible I/O Tester (fio-3.35): https://github.com/axboe/fio
+--------------------------------------------------------------------------------
+* MB/s = 1,000,000 bytes/s [SATA/600 = 600,000,000 bytes/s]
+* KB = 1000 bytes, KiB = 1024 bytes
+
+[Read]
+Sequential   1 MiB (Q=  8, T= 1):  3449.263 MB/s [   3368.4 IOPS] <  2360.27 us>
+Sequential   1 MiB (Q=  1, T= 1):  2438.627 MB/s [   2381.5 IOPS] <   419.24 us>
+    Random   4 KiB (Q= 32, T= 1):  1137.067 MB/s [ 284266.8 IOPS] <   112.24 us>
+    Random   4 KiB (Q=  1, T= 1):    58.694 MB/s [  14673.6 IOPS] <    67.63 us>
+
+[Write]
+Sequential   1 MiB (Q=  8, T= 1):  3111.868 MB/s [   3038.9 IOPS] <  2515.39 us>
+Sequential   1 MiB (Q=  1, T= 1):  2131.981 MB/s [   2082.0 IOPS] <   365.15 us>
+    Random   4 KiB (Q= 32, T= 1):  1039.240 MB/s [ 259810.2 IOPS] <   122.15 us>
+    Random   4 KiB (Q=  1, T= 1):    96.591 MB/s [  24147.9 IOPS] <    45.32 us>
+
+Profile: Default
+   Test: 1 GiB (x5) [Measure: 5 sec / Interval: 5 sec]
+   Date: 2023-08-18 19:01:53
+     OS: arch unknown [linux 6.4.11-arch1-1-custom]
+```
+
+## PassMark PerformanceTest Linux
+`passmark-performancetest-bin` results:
+
+|           | [UM790 7940HS](https://www.passmark.com/baselines/V11/display.php?id=504428862304) | [Custom 5950X](https://www.passmark.com/baselines/V11/display.php?id=504429043779) | [Framework 1260P](https://www.passmark.com/baselines/V11/display.php?id=504429242491) |
+|-----------|----------|----------|------------|
+| CPU Mark  | 32,530   | 46,951   | 19,813 |
+| Memory Mark | 3,559   | 2,995    | 3,505 |
+* For memory, the UM790 is 2 x DDR5-5600 JEDEC, my 5950X workstation is running 4 x DDR4-3800 XMP, and the Framework is 2 x DDR4-3200 JEDEC - all are dual channel
+* The 1260P has much worse bandwidth but better latency
+
+## llama.cpp
+So here's an interesting real-world test. We are using the latest [llama.cpp](https://github.com/ggerganov/llama.cpp) HEAD ([097e121](https://github.com/ggerganov/llama.cpp/commit/097e121e2f17ed3541cf02c55ff7e9febc091b19)) testing with a [llama-2-7b.ggmlv3.q4_0](https://huggingface.co/TheBloke/Llama-2-7B-GGML/tree/main) model using the same settings (CPU rendering):
+```
+time ./main -m llama-2-7b.ggmlv3.q4_0.bin -c 128 -n 1920 --ignore-eos
+```
+
+For fun, we'll also add an RTX 4090 and the M2 MBA Metal version for comparison:
+
+|           | UM790 7940HS | Custom 5950X | RTX 4090 | Framework 1260P | M2 MBA | M2 Metal |
+|-----------|----------|----------|------------|---------|---|---|
+| Compile (s) | 14.48 | 16.07 | | 16.75 | 9.18 | |
+| Bench (s) | 217.66 | 185.35 | 17.38 | 438.55 | 239.54 | 114.94 |
+| Prompt (t/s)  | 32.83   |  48.31 | 764.27 | 9.78 | 19.48 | 101.11 |
+| Inference (t/s) | 11.90 | 13.05 | 146.46 | 7.75 | 14.07 | 20.45 |
+
+# Arch Linux
+I originally started just by moving my workstation's boot drive over and it worked, however it has been getting crufty over the years and I decided to start fresh. This was complicated by two things:
+* My networking was super flaky - this turned out to be either a cable or a 2.5GbE port issue (when plugged into a 2.5GbE switch it negotiates to 1GbE, when plugged directly into my router's 2.5GbE i225-V Rev 3, it was not happy). This took way too long to figure out (it would sometimes transfer fine, but I was chasing down what I thought was hanging DNS requests for way too long), but I did manage to put the WiFi through it's paces. The antennas aren't the strongest, but it was serviceable.
+* The 4TB SSD I had bought with the Maxio MAP1602 had worked fine in my old system when plugged into a PCIe riser card, but not in the NVMe slot. I decided that I should be able to figure out why, and I actually was able to get it working - it just required patching and compiling a custom kernel. Not sure if that was worth it, but I guess I learned something? (I used to compile custom kernels all the time, but had never done it through Arch's package building system before).
+
+## Boot USB Wifi
+
+## Environment
+```
+paru -S atuin starship
+```
+## Utils
+```
+paru -S btop dstat htop
+paru -S git-lfs
+paru -S lsof
+paru -S wget
+```
+### Compression Tools
+```
+paru -S lbzip2 pigz pixz pbzip2
+```
+
+### Benchmarking
+```
+paru -S geekbench
+paru -S kdiskmark
+paru -S passmark-performancetest-bin
+```
+
+
+## GPU
+
+### Vulkan
+```
+# Vulkan
+paru -S vulkan-radeon vulkan-icd-loader vulkan-headers vulkan-validation-layers vulkan-tools
+```
+* `amdvlk` basically doesn't work atm
+
+### OpenCL
+```
+paru -S opencl-headers opencl-clhpp
+paru -S opencl-amd opencl-amd-dev
+```
+* `opencl-clover-mesa` supports AMD APUs but not gfx1103/gfx1103_r1
+* `opencl-rusticl-mesa` is the maintained/future open source package but doesn't seem to support the APU either
+
+
+
+
+conda init fish
+```
+paru -S clblast-git
+```
+
+video acceleration
+wayland chrome
+
+https://wiki.archlinux.org/title/Environment_variables#Per_Wayland_session
+https://wiki.archlinux.org/title/firefox
+
+https://wiki.archlinux.org/title/HiDPI
+https://wiki.archlinux.org/title/Talk:HiDPI
+https://aur.archlinux.org/packages/mutter-x11-scaling
+https://wiki.archlinux.org/title/Hardware_video_acceleration
+
+
+https://github.com/mlc-ai/mlc-llm/issues
+https://github.com/mlc-ai/mlc-llm/issues/775
+https://github.com/mlc-ai/mlc-llm/issues/727
+
+Settings for Wayland Scaling
+
+   2  
+   3 Mozilla
+   4 * Wayland
+   5 * VAAPI 
+   6  
+   7 https://wiki.archlinux.org/title/Hardware_video_acceleration
+   8 * VA-API https://archlinux.org/packages/?name=libva-mesa-driver
+   9 * VDPAU https://archlinux.org/packages/?name=mesa-vdpau
+  10  
+  11 vainfo - libva-utils
+
 * Make sure our logger works
 * SPD output - can we get memory temperature?
 * RyzenAdj - see what we can get for tuning
 * fan-control - I2C or ACPI?
 
+## GUI
+```
+paru -S gnome gnome-extras
+systemctl enable gdm
+```
+### Ulauncher
+```
+paru -S ulauncher
 
-# DUMP
+# Add `ulauncher-toggle` to Settings -> Keyboard -> Keyboard Shortcuts for global shortcuts
+```
+
+### Media
+```
+paru -S mpv vlc
+paru -S spotify
+```
+
+
+
+
+# TODO
+
+## Tuning
+https://github.com/FlyGoat/RyzenAdj
+https://gitlab.com/leogx9r/ryzen_smu
+
+## Fans
+https://github.com/frankcrawford/it87
+https://aur.archlinux.org/packages/it87-dkms-git
+https://forums.debian.net/viewtopic.php?t=124192
+
+Here is a datasheet for the: IT5576E-128.pdf
+It seems IT5570/IT5576/IT8528/IT8587 are somewhat similar.
+https://github.com/coreboot/coreboot/tree/master/src/ec/clevo/it5570e
+https://github.com/lm-sensors/lm-sensors/issues/380
+
 https://raw.githubusercontent.com/wiki/lhl/linuxlaptops/Mechrevo%20Code%2001%20(TongFang%20PF5NU1G)%20Information%208009025fdefc40118ab0ea973e7e0988/TongFang%20EC%20and%20WMI%20Stuff%20298187ff605a4d20a09658bec918cbf9.md
 
 
@@ -1848,88 +3196,15 @@ Framework Fan Control
 https://community.frame.work/t/changing-the-fan-temperture-points-with-ectool/17355
 https://www.howett.net/posts/2021-12-framework-ec/
 
-
-
-# Arch
-
-
-# Environment
-```
-paru -S atuin starship
-```
-## Utils
-```
-paru -S btop dstat htop
-paru -S git-lfs
-paru -S lsof
-paru -S wget
-```
-
 ## GPU
+https://archlinux.org/packages/extra/x86_64/rocm-opencl-sdk/
+https://archlinux.org/packages/extra/x86_64/rocm-hip-sdk/
 
-```
-# Vulkan
-paru -S vulkan-radeon amdvlk
+https://wiki.archlinux.org/title/installation_guide#Connect_to_the_internet
 
-paru -S opencl-headers opencl-clhpp
-
-paru -S opencl-amd
-
-# supports AMD APUs but not gfx1103/gfx1103_r1?
-# paru -S opencl-clover-mesa
-
-# rusticl is faster and maintained but doesn't support AMD?
-# paru -S opencl-rusticl-mesa
-
-paru -S clblast-git
-```
-
-## GUI
-```
-paru -S gnome gnome-extras
-paru -S mpv vlc
-```
-
-
-conda init fish
-
-
-video acceleration
-wayland chrome
-
-# Arch Linux
-https://wiki.archlinux.org/title/Environment_variables#Per_Wayland_session
-https://wiki.archlinux.org/title/firefox
-
-https://wiki.archlinux.org/title/HiDPI
-https://wiki.archlinux.org/title/Talk:HiDPI
-https://aur.archlinux.org/packages/mutter-x11-scaling
-https://wiki.archlinux.org/title/Hardware_video_acceleration
-
-
-https://github.com/mlc-ai/mlc-llm/issues
-https://github.com/mlc-ai/mlc-llm/issues/775
-https://github.com/mlc-ai/mlc-llm/issues/727
-
-Settings for Wayland Scaling
-
-   2  
-   3 Mozilla
-   4 * Wayland
-   5 * VAAPI 
-   6  
-   7 https://wiki.archlinux.org/title/Hardware_video_acceleration
-   8 * VA-API https://archlinux.org/packages/?name=libva-mesa-driver
-   9 * VDPAU https://archlinux.org/packages/?name=mesa-vdpau
-  10  
-  11 vainfo - libva-utils
-
-# TODO
-
-## Tuning
-https://github.com/FlyGoat/RyzenAdj
-https://gitlab.com/leogx9r/ryzen_smu
-
-## Fans
-
-## GPU
+https://unix.stackexchange.com/questions/225902/list-that-contains-the-last-installed-upgraded-packages-in-arch-linux
+https://unix.stackexchange.com/questions/638874/is-there-a-way-to-list-arch-linux-packages-by-original-install-date
+https://unix.stackexchange.com/questions/409895/pacman-get-list-of-packages-installed-by-user
+https://unix.stackexchange.com/questions/685149/pacman-print-number-or-list-of-upgradable-packages
+https://ostechnix.com/list-installed-packages-sorted-installation-date-linux/
+https://www.reddit.com/r/archlinux/comments/65ocd3/pacman_q_installed_list_sort_by_date_arch/
