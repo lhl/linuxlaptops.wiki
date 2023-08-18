@@ -2936,7 +2936,6 @@ Part Number                                      Undefined
 
 Number of SDRAM DIMMs detected and decoded: 8
 ```
-
 # Linux Benchmarks
 ## Geekbench
 
@@ -2950,7 +2949,29 @@ Number of SDRAM DIMMs detected and decoded: 8
 * 6.4.11-arch1 kernel
 * [opencl-amd 5.6.0-2](https://aur.archlinux.org/packages/opencl-amd)
 * [vulkan-radeon 23.1.5-1](https://archlinux.org/packages/extra/x86_64/vulkan-radeon/)
+## PassMark PerformanceTest Linux
+`passmark-performancetest-bin` results:
 
+|           | [UM790 7940HS](https://www.passmark.com/baselines/V11/display.php?id=504428862304) | [Custom 5950X](https://www.passmark.com/baselines/V11/display.php?id=504429043779) | [Framework 1260P](https://www.passmark.com/baselines/V11/display.php?id=504429242491) |
+|-----------|----------|----------|------------|
+| CPU Mark  | 32,530   | 46,951   | 19,813 |
+| Memory Mark | 3,559   | 2,995    | 3,505 |
+* For memory, the UM790 is 2 x DDR5-5600 JEDEC, my 5950X workstation is running 4 x DDR4-3800 XMP, and the Framework is 2 x DDR4-3200 JEDEC - all are dual channel
+* The 1260P has much worse bandwidth but better latency
+## llama.cpp
+So here's an interesting real-world test. We are using the latest [llama.cpp](https://github.com/ggerganov/llama.cpp) HEAD ([097e121](https://github.com/ggerganov/llama.cpp/commit/097e121e2f17ed3541cf02c55ff7e9febc091b19)) testing with a [llama-2-7b.ggmlv3.q4_0](https://huggingface.co/TheBloke/Llama-2-7B-GGML/tree/main) model using the same settings (CPU rendering):
+```
+time ./main -m llama-2-7b.ggmlv3.q4_0.bin -c 128 -n 1920 --ignore-eos
+```
+
+For fun, we'll also add an RTX 4090 and the M2 MBA Metal version for comparison:
+
+|           | UM790 7940HS | Custom 5950X | RTX 4090 | Framework 1260P | M2 MBA | M2 Metal |
+|-----------|----------|----------|------------|---------|---|---|
+| Compile (s) | 14.48 | 16.07 | | 16.75 | 9.18 | |
+| Bench (s) | 217.66 | 185.35 | 17.38 | 438.55 | 239.54 | 114.94 |
+| Prompt (t/s)  | 32.83   |  48.31 | 764.27 | 9.78 | 19.48 | 101.11 |
+| Inference (t/s) | 11.90 | 13.05 | 146.46 | 7.75 | 14.07 | 20.45 |
 ## KDiskMark
 The drives I'm using are not what comes with the pre-built kit.
 ### [Monster Storage MS950 G70 PCIe4 4TB](https://taurus-digital.co.jp/products/ms950g75pcie4hs/) (MS950G70PCIe4)
@@ -3010,29 +3031,7 @@ Profile: Default
    Date: 2023-08-18 19:01:53
      OS: arch unknown [linux 6.4.11-arch1-1-custom]
 ```
-## PassMark PerformanceTest Linux
-`passmark-performancetest-bin` results:
 
-|           | [UM790 7940HS](https://www.passmark.com/baselines/V11/display.php?id=504428862304) | [Custom 5950X](https://www.passmark.com/baselines/V11/display.php?id=504429043779) | [Framework 1260P](https://www.passmark.com/baselines/V11/display.php?id=504429242491) |
-|-----------|----------|----------|------------|
-| CPU Mark  | 32,530   | 46,951   | 19,813 |
-| Memory Mark | 3,559   | 2,995    | 3,505 |
-* For memory, the UM790 is 2 x DDR5-5600 JEDEC, my 5950X workstation is running 4 x DDR4-3800 XMP, and the Framework is 2 x DDR4-3200 JEDEC - all are dual channel
-* The 1260P has much worse bandwidth but better latency
-## llama.cpp
-So here's an interesting real-world test. We are using the latest [llama.cpp](https://github.com/ggerganov/llama.cpp) HEAD ([097e121](https://github.com/ggerganov/llama.cpp/commit/097e121e2f17ed3541cf02c55ff7e9febc091b19)) testing with a [llama-2-7b.ggmlv3.q4_0](https://huggingface.co/TheBloke/Llama-2-7B-GGML/tree/main) model using the same settings (CPU rendering):
-```
-time ./main -m llama-2-7b.ggmlv3.q4_0.bin -c 128 -n 1920 --ignore-eos
-```
-
-For fun, we'll also add an RTX 4090 and the M2 MBA Metal version for comparison:
-
-|           | UM790 7940HS | Custom 5950X | RTX 4090 | Framework 1260P | M2 MBA | M2 Metal |
-|-----------|----------|----------|------------|---------|---|---|
-| Compile (s) | 14.48 | 16.07 | | 16.75 | 9.18 | |
-| Bench (s) | 217.66 | 185.35 | 17.38 | 438.55 | 239.54 | 114.94 |
-| Prompt (t/s)  | 32.83   |  48.31 | 764.27 | 9.78 | 19.48 | 101.11 |
-| Inference (t/s) | 11.90 | 13.05 | 146.46 | 7.75 | 14.07 | 20.45 |
 # Arch Linux
 I originally started just by moving my workstation's boot drive over and it worked, however it has been getting crufty over the years and I decided to start fresh. This was complicated by two things:
 * My networking was super flaky - this turned out to be either a cable or a 2.5GbE port issue (when plugged into a 2.5GbE switch it negotiates to 1GbE, when plugged directly into my router's 2.5GbE i225-V Rev 3, it was not happy). This took way too long to figure out (it would sometimes transfer fine, but I was chasing down what I thought was hanging DNS requests for way too long), but I did manage to put the WiFi through it's paces. The antennas aren't the strongest, but it was serviceable.
