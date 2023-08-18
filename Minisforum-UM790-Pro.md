@@ -1,7 +1,13 @@
 I had a Batch 1 [Framework AMD Ryzen 7 7840U Mainboard Kit](https://frame.work/products/mainboard-kit-amd-ryzen-7040-series) order but cancelled when it was clear there wouldn't be ECC support (despite the chip's [ECC capability](https://www.amd.com/en/product/13186)). I picked up a MBA earlier in the year because [my 12th Gen Framework](https://github.com/lhl/linuxlaptops/wiki/2022-Framework-Laptop-DIY-Edition-12th-Gen-Intel-Batch-1) wasn't cutting it on battery life for all-day travel and while my original thought was that it would be fun to upgrade and see if I could give it another go w/ the improvements that a Ryzen upgrade could bring, being able to move it for use as a home server later was a big part of the draw.
 
 However, as it turns out, soon after cancelling, I ended up relocating my Ryzen 5950X workstation and repurposing it as a full-time multi-GPU AI dev box and needed a home workstation. I tried using the Framework as my main workstation for bit. That was honestly fine, but I had [seen some good benchmark scores](https://fediverse.randomfoo.net/notice/AWZhiXBD0blmoGXtnE) for the Ryzen 7000s and eventually I decided that I wanted to test it out for myself, so why not.
+# Reviews
+My plan isn't to write an in-depth review, more taking notes on the hardware and software setup (Arch Linux). If you search for "UM790" on YouTube you'll find lots of review videos, and here are a couple in-depth written ones:
+* [ServeTheHome: Minisforum UM790 Pro Review Big Upgrade to a Small AMD System](https://www.servethehome.com/minisforum-um790-pro-review-big-upgrade-to-a-small-amd-system/)
+* [NotebookCheck: Minisforum Venus Series UM790 Pro review: Better than its competitors thanks to an AMD Ryzen 9 7940HS and a Radeon 780M](https://www.notebookcheck.net/Minisforum-Venus-Series-UM790-Pro-review-Better-than-its-competitors-thanks-to-an-AMD-Ryzen-9-7940HS-and-a-Radeon-780M.735424.0.html)
 
+Still, maybe this will be useful for some, as it will be... detailed.
+# Mini PC Choices
 There are actually quite a few of these Ryzen 7000 mini PCs floating around. The highest end alternative to the UM790 Pro is the [Beelink GTR7 Pro](https://www.servethehome.com/beelink-gtr7-pro-review-a-faster-amd-ryzen-9-mini-pc/), and it looks like a good choice as well, but I went for the Minisforum for a couple reasons:
 * The Beelink had inadequate bottom-plate cooling for the RAM and SSDs. DDR5 and PCIe 4.0 SSDs both are quite hot now and the UM790 Pro had better temps in the technical reviews I could find (Chinese-only - western reviewers need to step up their temp measuring game). This bit Minisforum hard with their UM690 and was something they specifically worked on/improved greatly for the UM790. It looks like Beelink is learning their lesson now and is actually going to be shipping new bottom plates with better ventilation to existing/new owners.
 * Beelink was not selling a barebones or a 64GB version, so it would have been more expensive to get to 64GB.
@@ -11,7 +17,7 @@ There are actually quite a few of these Ryzen 7000 mini PCs floating around. The
 * Also minor, it comes with an AX200 WiFi 6 vs an AX210 WiFi 6E card.
 
 The GTR7/GTR7 Pros have some pros though. I prefer 1 x DP 1.4 + 1 x HDMI 2.1 vs 2 x HDMI 2.1 of the UM790. Having 2 x 2.5GbE NICs is nice. Both of these units have 2 full 40Gbps USB 4.0 ports (some might prefer the GTR7's front/back placement, I don't much care either way) and support for 2 x PCIe 4.0 M.2 slots. There are more of these mini PCs than you can shake a stick at though, and if you're looking for a big list of specs, [this Mini PC Guide spreadsheet](https://docs.google.com/spreadsheets/d/1IjCpi4_z_WfO0G53E_mWNv0qV3mLOh0ZgUNdmHmmgc8/edit#gid=1054800310) maintained by [u/SerMumble](https://www.reddit.com/user/SerMumble/) is really something.
-
+# Unit Details
 My unit arrived around 2023-07-31 (the first batch of non-barebones kits). I ordered the 64GB DDR5-5600 / 1TB SSD version and it came with:
 * AMI BIOS 1.04, EC 2.06
 * 2 x Kingston [CBD56S46BD8HA-32](https://www.memorybenchmark.net/ram.php?ram=Kingston+CBD56S46BD8HA-32+32GB) 32GB DDR5-5600
@@ -19,14 +25,8 @@ My unit arrived around 2023-07-31 (the first batch of non-barebones kits). I ord
 * A clean, non-setup Windows 11 w/ OEM AMD drivers 22.40.03.38 ([image](https://www.minisforum.com/new/support#/support/page/download/79))
 
 As of this writing, in the US, you can get the barebone kit for $519 ($270 less than the 64GB/1TB kit) and you can get 2x32GB DDR5-5600 SODIMMs for as low as $170 although certain kits are not JEDEC or have low throttling temps and might not work well. Crucial and Kingston Impact Fury 5600's have been confirmed to work, but it's probably worth checking [their forums](https://bbs.minisforum.com/forums/ryzen%E2%84%A2-9-7940hs.190/) or [Discord](https://discord.gg/AHxfwFFRCu) to double check.
-
-My plan isn't to write an in-depth review, just taking notes the hardware and software setup (Arch Linux). If you search for "UM790" on YouTube you'll find lots of review videos, and here are a couple in-depth written ones:
-* [ServeTheHome: Minisforum UM790 Pro Review Big Upgrade to a Small AMD System](https://www.servethehome.com/minisforum-um790-pro-review-big-upgrade-to-a-small-amd-system/)
-* [NotebookCheck: Minisforum Venus Series UM790 Pro review: Better than its competitors thanks to an AMD Ryzen 9 7940HS and a Radeon 780M](https://www.notebookcheck.net/Minisforum-Venus-Series-UM790-Pro-review-Better-than-its-competitors-thanks-to-an-AMD-Ryzen-9-7940HS-and-a-Radeon-780M.735424.0.html)
-
 # Windows Benchmarks
 I'd never actually touched Windows 11 before, so I had a quick poke around, mostly with the intention of running a couple benchmarks. One thing worth noting, in turns out Win11 now [requires some acrobatics](https://www.tomshardware.com/how-to/install-windows-11-without-microsoft-account) to create an offline account. The meme is that Windows 11 is now basically spyware OOTB, which may or may not be fair, but for those who are actually using Windows, I'd recommend running something like [O&O ShutUp](https://www.oo-software.com/en/shutup10) that can give you some control over your telemetry options.
-
 ## Geekbench
 Surprisingly, there's basically no performance difference between performance for these drivers despite the 3 month difference.
 ### 22.40.03.38
@@ -87,7 +87,6 @@ CrystalDiskInfo 9.1.1 (C) 2008-2023 hiyohiyo
 	Drive Letter : C:
 
 ```
-
 ## CrystalDiskMark
 And [CrystaliskMark](https://crystalmark.info/en/download/) results:
 ```
@@ -119,7 +118,6 @@ Profile: Default
 ```
 
 This is an OEM/embedded drive and won't win drag races, but looks totally cromulent and the sequential reads/writes would have been considered top-tier just a few years ago.
-
 ## AMD Driver Details
 Just for reference here are the AMD Adrenalin dumps for the OEM 22.40.03.38:
 ```
@@ -210,7 +208,6 @@ paru -S hw-probe acpica mesa-utils smartmontools
 # https://linux-hardware.org/?view=howto
 sudo -E hw-probe -all -upload
 ```
-
 ## lshw
 Overview of the devices (PCIe, USB, etc)
 ```
@@ -3013,7 +3010,6 @@ Profile: Default
    Date: 2023-08-18 19:01:53
      OS: arch unknown [linux 6.4.11-arch1-1-custom]
 ```
-
 ## PassMark PerformanceTest Linux
 `passmark-performancetest-bin` results:
 
@@ -3023,7 +3019,6 @@ Profile: Default
 | Memory Mark | 3,559   | 2,995    | 3,505 |
 * For memory, the UM790 is 2 x DDR5-5600 JEDEC, my 5950X workstation is running 4 x DDR4-3800 XMP, and the Framework is 2 x DDR4-3200 JEDEC - all are dual channel
 * The 1260P has much worse bandwidth but better latency
-
 ## llama.cpp
 So here's an interesting real-world test. We are using the latest [llama.cpp](https://github.com/ggerganov/llama.cpp) HEAD ([097e121](https://github.com/ggerganov/llama.cpp/commit/097e121e2f17ed3541cf02c55ff7e9febc091b19)) testing with a [llama-2-7b.ggmlv3.q4_0](https://huggingface.co/TheBloke/Llama-2-7B-GGML/tree/main) model using the same settings (CPU rendering):
 ```
@@ -3038,12 +3033,10 @@ For fun, we'll also add an RTX 4090 and the M2 MBA Metal version for comparison:
 | Bench (s) | 217.66 | 185.35 | 17.38 | 438.55 | 239.54 | 114.94 |
 | Prompt (t/s)  | 32.83   |  48.31 | 764.27 | 9.78 | 19.48 | 101.11 |
 | Inference (t/s) | 11.90 | 13.05 | 146.46 | 7.75 | 14.07 | 20.45 |
-
 # Arch Linux
 I originally started just by moving my workstation's boot drive over and it worked, however it has been getting crufty over the years and I decided to start fresh. This was complicated by two things:
 * My networking was super flaky - this turned out to be either a cable or a 2.5GbE port issue (when plugged into a 2.5GbE switch it negotiates to 1GbE, when plugged directly into my router's 2.5GbE i225-V Rev 3, it was not happy). This took way too long to figure out (it would sometimes transfer fine, but I was chasing down what I thought was hanging DNS requests for way too long), but I did manage to put the WiFi through it's paces. The antennas aren't the strongest, but it was serviceable.
 * The 4TB SSD I had bought with the Maxio MAP1602 had worked fine in my old system when plugged into a PCIe riser card, but not in the NVMe slot. I decided that I should be able to figure out why, and I actually was able to get it working - it just required patching and compiling a custom kernel. Not sure if that was worth it, but I guess I learned something? (I used to compile custom kernels all the time, but had never done it through Arch's package building system before).
-
 ## Boot USB Wifi
 
 ## Environment
