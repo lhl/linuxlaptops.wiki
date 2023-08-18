@@ -14,27 +14,19 @@ Other resources:
 
 # USB Boot Stick
 
-- Download ISO
-  
+- Download ISO  
   - From: https://www.archlinux.org/download/
-  - Directly: https://mirrors.kernel.org/archlinux/iso/latest/
-
+  - Directly:
+	  - https://geo.mirror.pkgbuild.com/iso/latest/
+	  - https://mirrors.kernel.org/archlinux/iso/latest/
 - Check Signature
-  
-  - `gpg --verify archlinux-xxx.iso.sig archlinux-xxx.iso` 
-
+	- `gpg --verify archlinux-xxx.iso.sig archlinux-xxx.iso` 
 - Write to USB stick
-  
   - `lsblk -l` 
-  
   - `dd bs=4M if=archlinux.iso of=/dev/sdb && sync` 
-    
     - run as root
-    
     - `/dev/sdb` should be USB drive
-    
     - you can double check device w/ `fdisk -l` 
-    
     - Docs: https://wiki.archlinux.org/index.php/USB_flash_installation_media#In_GNU.2FLinux
 
 ****
@@ -125,6 +117,10 @@ Other resources:
 ****
 
 # **In New System (chroot)**
+
+* paru
+* rate-mirrors-bin
+* rate-mirrors --save mirrorlist arch
 
 - Select a mirror
   
