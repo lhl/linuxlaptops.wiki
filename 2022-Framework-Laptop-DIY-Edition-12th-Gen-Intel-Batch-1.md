@@ -205,6 +205,7 @@ Here's a short list of the other laptops I was looking at, and some of the pros 
 		* https://wiki.archlinux.org/title/Lenovo_ThinkPad_T14_(AMD)_Gen_3
 		* X13 Gen 3 report: https://www.reddit.com/r/thinkpad/comments/w43bmw/initial_experience_with_the_x13_gen_3_amd_on_linux/
 		* [Z13 report 1](https://www.reddit.com/r/thinkpad/comments/wdldry/z13_first_impressions_as_a_linux_user/),  [Z13 report 2](http://null.rip/2022/09/linux-on-the-thinkpad-z13-all-amd-almost-there/), [Z16 report](https://www.reddit.com/r/thinkpad/comments/whholv/im_giving_the_z16_a_go_with_linux/)
+		* Watch out for [soldered wifi](https://www.reddit.com/r/AMDLaptops/comments/10h0pm4/my_negative_experience_with_2022_ryzen_6000/)...
 
 ## Other Framework Reviews
 
@@ -440,6 +441,8 @@ Here is a collection of useful resources/tools for looking at/tweaking performan
 * [Improving thermal management with Intel Running Average Power Limit (RAPL)](https://github.com/junaruga/framework-laptop-config/wiki/Improving-thermal-management-with-Intel-Running-Average-Power-Limit-(RAPL)) - Framework user's RAPL customizations
 
 ## Battery on Idle
+
+UPDATE: In April 2023, Framework have published an official guide on [Optimizing Ubuntu Battery Life](https://knowledgebase.frame.work/en_us/optimizing-ubuntu-battery-life-Sye_48Lg3) that is also generally applicable for Linux users.
 
 Using:
 
