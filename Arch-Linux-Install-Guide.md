@@ -3,16 +3,17 @@
 This is a personal install and setup guide that I've maintained/kept mostly up to date since 2015. This doc is migrated from [its original location on Dropbox Paper](https://paper.dropbox.com/doc/Arch-Linux-Install--BnWushdlRViNi5Puf13V2u65Ag-rJqQZXV8kp6qSX20nFEJ4) for stability and b/c Dropbox Paper seems to have dropped old revision history. 
 
 Other resources:
-
-* [Arch Linux Wiki: Installation guide](https://wiki.archlinux.org/title/Installation_guide)
+* [Arch Linux Wiki: Installation guide](https://wiki.archlinux.org/title/Installation_guide) - This is the official guide and will be the most up-to-date, but it has the bad habit of eliding or linking out important details, hence prompting the original creation of this guide
 * [LunaSec: Arch Linux Installation Guide For Developers](https://www.lunasec.io/docs/blog/arch-linux-installation-guide/)
 * [GitHub - ejmg/an-idiots-guide-to-installing-arch-on-a-lenovo-carbon-x1-gen-6: so you wanted to install arch huh](https://github.com/ejmg/an-idiots-guide-to-installing-arch-on-a-lenovo-carbon-x1-gen-6#partitioning-and-configuring)
 * [Arch Linux - UEFI, systemd-boot, LUKS, and btrfs - Austin Morlan](https://austinmorlan.com/posts/arch_linux_install/)
 * [Arch Linux Full-Disk Encryption Installation Guide [Encrypted Boot, UEFI, NVMe, Evil Maid] · GitHub](https://gist.github.com/huntrar/e42aee630bee3295b2c671d098c81268)
 * [User:Altercation/Bullet Proof Arch Install - ArchWiki](https://wiki.archlinux.org/title/User:Altercation/Bullet_Proof_Arch_Install)
 * [The Arch Linux Handbook – Learn Arch Linux for Beginners](https://www.freecodecamp.org/news/how-to-install-arch-linux/)
+* https://www.cdavis.us/wiki/index.php/Arch_Linux_Install_Guide - Last edited 2016 so likely out of date
 
-# USB Boot Stick
+# USB Boot Stick Installer
+This is a manual proce
 
 - Download ISO  
   - From: https://www.archlinux.org/download/
@@ -20,27 +21,29 @@ Other resources:
 	  - https://geo.mirror.pkgbuild.com/iso/latest/
 	  - https://mirrors.kernel.org/archlinux/iso/latest/
 - Check Signature
-	- `gpg --verify archlinux-xxx.iso.sig archlinux-xxx.iso` 
+  ```
+  gpg --keyserver-options auto-key-retrieve --verify archlinux-<version>.iso.sig archlinux-<version>.iso
+  
+  # If you're doing this from Arch Linux, you can use:
+  pacman-key -v archlinux-<version>.iso.sig
+  ``` 
 - Write to USB stick
-  - `lsblk -l` 
-  - `dd bs=4M if=archlinux.iso of=/dev/sdb && sync` 
-    - run as root
-    - `/dev/sdb` should be USB drive
-    - you can double check device w/ `fdisk -l` 
-    - Docs: https://wiki.archlinux.org/index.php/USB_flash_installation_media#In_GNU.2FLinux
+  ```
+  # Old School
+  lsblk -l
+  sudo dd bs=4M if=archlinux-<version>.iso of=/dev/<usb-stick> && sync
+  
+  # Is this easier?
+  ls -l /dev/disk/by-id/usb-*
+  sudo bash -c 'cat archlinux-<version>.iso > /dev/disk/by-id/usb-<usb-stick>'
+  ```
+  - https://wiki.archlinux.org/title/USB_flash_installation_medium
+  - `lsblk` to check unmounted
 
 ****
 
 # **Initial Boot and Getting into New System**
 
-- See Reference
-  
-  - https://wiki.archlinux.org/index.php/Installation_guide
-    - High level, bare bones
-  - https://wiki.archlinux.org/index.php/Beginners'_guide
-    - More detailed, but lots of links
-  - http://www.cdavis.us/wiki/index.php/Arch_Linux_Install_Guide
-    - A complete personal guide
 
 - Get a network connection
   
@@ -53,11 +56,7 @@ Other resources:
     - `station [wlan0] connect [SSID]`
   - See: https://wiki.archlinux.org/title/installation_guide#Connect_to_the_internet
 
-- Make sure your clock is OK
-  
-  - `timedatectl set-ntp true` 
-  - `timedatectl status` 
-
+-
 - Figure out your storage devices
   
   - Blah blah blah: https://wiki.archlinux.org/index.php/Beginners'_guide#Prepare_the_storage_devices
