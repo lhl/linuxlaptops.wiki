@@ -1,12 +1,197 @@
-Not quite a laptop, but running with a AMD Ryzen 7940U mobile board in a MiniPC/NUC form factor, so potentially relevant.
+I had a Batch 1 [Framework AMD Ryzen 7 7840U Mainboard Kit](https://frame.work/products/mainboard-kit-amd-ryzen-7040-series) order but cancelled when it was clear there wouldn't be ECC support (despite the chip's [ECC capability](https://www.amd.com/en/product/13186)). I picked up a MBA earlier in the year because [my 12th Gen Framework](https://github.com/lhl/linuxlaptops/wiki/2022-Framework-Laptop-DIY-Edition-12th-Gen-Intel-Batch-1) wasn't cutting it on battery life for all-day travel and while my original thought was that it would be fun to upgrade and see if I could give it another go w/ the improvements that a Ryzen upgrade could bring, being able to move it for use as a home server later was a big part of the draw.
 
-Received 2024-07-31
+However, as it turns out, soon after cancelling, I ended up relocating my Ryzen 5950X workstation and repurposing it as a full-time multi-GPU AI dev box and needed a home workstation. I tried using the Framework as my main workstation for bit. That was honestly fine, but I had [seen some good benchmark scores](https://fediverse.randomfoo.net/notice/AWZhiXBD0blmoGXtnE) for the Ryzen 7000s and eventually I decided that I wanted to test it out for myself, so why not.
+
+There are actually quite a few of these Ryzen 7000 mini PCs floating around. The highest end alternative to the UM790 Pro is the [Beelink GTR7 Pro](https://www.servethehome.com/beelink-gtr7-pro-review-a-faster-amd-ryzen-9-mini-pc/), and it looks like a good choice as well, but I went for the Minisforum for a couple reasons:
+* The Beelink had inadequate bottom-plate cooling for the RAM and SSDs. DDR5 and PCIe 4.0 SSDs both are quite hot now and the UM790 Pro had better temps in the technical reviews I could find (Chinese-only - western reviewers need to step up their temp measuring game). This bit Minisforum hard with their UM690 and was something they specifically worked on/improved greatly for the UM790. It looks like Beelink is learning their lesson now and is actually going to be shipping new bottom plates with better ventilation to existing/new owners.
+* Beelink was not selling a barebones or a 64GB version, so it would have been more expensive to get to 64GB.
+* Minisforum had an active Discord, while Beelink seems to have just their [forums](https://forum.bee-link.com/forum.php?mod=forumdisplay&fid=243) (or I suppose [r/MiniPCs](https://www.reddit.com/r/MiniPCs/)).
+* The GTR7 has a (pointless?) proprietary power supply plug that's not a deal-killer, but the future PITA potential is very high...
+* A minor factor, but while I like the colorways, the amount of "GTR" logos plastered everywhere seems a bit excessive. The chassis is a little larger than the Minisforum, but that's neglible. Both are too tall to fit in a 1U.
+* Also minor, it comes with an AX200 WiFi 6 vs an AX210 WiFi 6E card.
+
+The GTR7/GTR7 Pros have some pros though. I prefer 1 x DP + 1 x HDMI vs 2 x HDMI of the UM790. Having 2 x 2.5GbE NICs is nice. Both of these units have 2 full 40Gbps USB 4.0 ports (some might prefer the GTR7's front/back placement, I don't much care either way) and support for 2 x PCIe 4.0 M.2 slots. There are more of these mini PCs than you can shake a stick at though, and if you're looking for a big list of specs, [this Mini PC Guide spreadsheet](https://docs.google.com/spreadsheets/d/1IjCpi4_z_WfO0G53E_mWNv0qV3mLOh0ZgUNdmHmmgc8/edit#gid=1054800310) maintained by [u/SerMumble](https://www.reddit.com/user/SerMumble/) is really something.
+
+My unit arrived around 2023-07-31 (the first batch of non-barebones kits). I ordered the 64GB DDR5-5600 / 1TB SSD version and it came with:
+* AMI BIOS 1.04, EC 2.06
+* 2 x Kingston [CBD56S46BD8HA-32](https://www.memorybenchmark.net/ram.php?ram=Kingston+CBD56S46BD8HA-32+32GB) 32GB DDR5-5600
+* 1TB Kingston [KINGSTON OM8PGP41024Q-A0](https://www.mouser.com/ProductDetail/Kingston/OM8SEP41024Q-A0?qs=vvQtp7zwQdOzG%2FNwjPXOWQ%3D%3D) NVMe PCIe 4.0 x4
+* A clean, non-setup Windows 11 w/ OEM AMD drivers 22.40.03.38 ([image](https://www.minisforum.com/new/support#/support/page/download/79))
+
+As of this writing, in the US, you can get the barebone kit for $519 ($270 less than the 64GB/1TB kit) and you can get 2x32GB DDR5-5600 SODIMMs for as low as $170 although certain kits are not JEDEC or have low throttling temps and might not work well. Crucial and Kingston Impact Fury 5600's have been confirmed to work, but it's probably worth checking [their forums](https://bbs.minisforum.com/forums/ryzen%E2%84%A2-9-7940hs.190/) or [Discord](https://discord.gg/AHxfwFFRCu) to double check.
+
+# Windows Benchmarks
+I'd never actually touched Windows 11 before, so I had a quick poke around, mostly with the intention of running a couple benchmarks. One thing worth noting, in turns out Win11 now [requires some acrobatics](https://www.tomshardware.com/how-to/install-windows-11-without-microsoft-account) to create an offline account. The meme is that Windows 11 is now basically spyware OOTB, which may or may not be fair, but for those who are actually using Windows, I'd recommend running something like [O&O ShutUp](https://www.oo-software.com/en/shutup10) that can give you some control over your telemetry options.
+
+## Geekbench
+Surprisingly, there's basically no performance difference between performance for these drivers despite the 3 month difference.
+### 22.40.03.38
+OEM preinstalled drivers (2023-04-28)
+| Type                                     | Score |
+|------------------------------------------|-------|
+| [Single-Core](https://browser.geekbench.com/v6/cpu/2286416) | 2623  |
+| [Multi-Core](https://browser.geekbench.com/v6/cpu/2286416)  | 13547 |
+| [OpenCL](https://browser.geekbench.com/v6/compute/806967)      | 33871 |
+| [Vulkan](https://browser.geekbench.com/v6/compute/806990)      | 37019 |
+### 23.7.2 Drivers
+First compatible [AMD released drivers](https://www.amd.com/en/support/apu/amd-ryzen-pro-processors/amd-ryzen-7-pro-processors-radeon-graphics/amd-ryzen-7-pro) (2023-07-25)
+| Type                                                        | Score |
+|-------------------------------------------------------------|-------|
+| [Single-Core Score](https://browser.geekbench.com/v6/cpu/2286936) | 2580  |
+| [Multi-Core Score](https://browser.geekbench.com/v6/cpu/2286936)  | 13588 |
+| [OpenCL](https://browser.geekbench.com/v6/compute/807169)         | 32888 |
+| [Vulkan](https://browser.geekbench.com/v6/compute/807182)         | 37058 |
+## CrystalDiskInfo
+Since I pulled the included drive, here's some benchmarks and info. First the [CrystalDiskInfo](https://crystalmark.info/en/download/):
+
+```
+----------------------------------------------------------------------------
+CrystalDiskInfo 9.1.1 (C) 2008-2023 hiyohiyo
+                            	Crystal Dew World: https://crystalmark.info/
+----------------------------------------------------------------------------
+
+	OS : Windows 11 Professional [10.0 Build 22621] (x64)
+  Date : 2023/08/16 8:57:20
+
+-- Controller Map ----------------------------------------------------------
+ - Microsoft Storage Spaces Controller [SCSI]
+ + Standard NVM Express Controller [SCSI]
+   - KINGSTON OM8PGP41024Q-A0
+
+-- Disk List ---------------------------------------------------------------
+ (01) KINGSTON OM8PGP41024Q-A0 : 1024.2 GB [0/0/0, sq] - nv
+
+----------------------------------------------------------------------------
+ (01) KINGSTON OM8PGP41024Q-A0
+----------------------------------------------------------------------------
+       	Model : KINGSTON OM8PGP41024Q-A0
+    	Firmware : ELFK0S.6
+   Serial Number : XXX
+   	Disk Size : 1024.2 GB
+   	Interface : NVM Express
+    	Standard : NVM Express 1.4
+   Transfer Mode : PCIe 4.0 x4 | PCIe 4.0 x4
+  Power On Hours : 0 hours
+  Power On Count : 11 count
+  	Host Reads : 104 GB
+ 	Host Writes : 100 GB
+ 	Temperature : 32 C (89 F)
+   Health Status : Good (100 %)
+    	Features : S.M.A.R.T., TRIM, VolatileWriteCache
+	Drive Letter : C:
+
+```
+
+## CrystalDiskMark
+And [CrystaliskMark](https://crystalmark.info/en/download/) results:
+```
+------------------------------------------------------------------------------
+CrystalDiskMark 8.0.4 x64 (C) 2007-2021 hiyohiyo
+                              	Crystal Dew World: https://crystalmark.info/
+------------------------------------------------------------------------------
+* MB/s = 1,000,000 bytes/s [SATA/600 = 600,000,000 bytes/s]
+* KB = 1000 bytes, KiB = 1024 bytes
+
+[Read]
+  SEQ	1MiB (Q=  8, T= 1):  4795.149 MB/s [   4573.0 IOPS] <  1748.46 us>
+  SEQ	1MiB (Q=  1, T= 1):  2253.813 MB/s [   2149.4 IOPS] <   465.05 us>
+  RND	4KiB (Q= 32, T= 1):   505.928 MB/s [ 123517.6 IOPS] <   250.86 us>
+  RND	4KiB (Q=  1, T= 1):	60.269 MB/s [  14714.1 IOPS] <	67.88 us>
+
+[Write]
+  SEQ	1MiB (Q=  8, T= 1):  3951.092 MB/s [   3768.1 IOPS] <  2117.30 us>
+  SEQ	1MiB (Q=  1, T= 1):  3707.050 MB/s [   3535.3 IOPS] <   282.63 us>
+  RND	4KiB (Q= 32, T= 1):   736.102 MB/s [ 179712.4 IOPS] <   177.62 us>
+  RND	4KiB (Q=  1, T= 1):   187.869 MB/s [  45866.5 IOPS] <	21.73 us>
+
+Profile: Default
+   Test: 1 GiB (x5) [C: 11% (103/953GiB)]
+   Mode: [Admin]
+   Time: Measure 5 sec / Interval 5 sec
+   Date: 2023/08/17 1:23:18
+ 	OS: Windows 11 Professional [10.0 Build 22621] (x64)
+```
+
+This is an OEM/embedded drive and won't win drag races, but looks totally cromulent and the sequential reads/writes would have been considered top-tier just a few years ago.
+
+## AMD Driver Details
+Just for reference here are the AMD Adrenalin dumps for the OEM 22.40.03.38:
+```
+APU - AMD Radeon 780M Graphics - Primary/Integrated
+VRAM - 2048 MB - DDR5 2800 MHz
+Graphics - AMD Radeon 780M Graphics
+Graphics Manufacturer - Built by AMD
+Usable Memory Size - 2048 MB
+Core Clock - 2799 MHz
+Memory Type - DDR5
+Memory Clock - 2800 MHz
+Memory Bit Rate - 5.60 Gbps
+Total Memory Bandwidth - 89 GByte/s
+BIOS Part Number - 113-PHXGENERIC-001
+BIOS Version - 022.012.000.016
+BIOS Date - 2023/03/28 03:12
+Device ID - 15BF
+Revision ID - C1
+Vendor ID - 1002
+SubSystem ID - 0124
+SubSystem Vendor ID - 1002
+Bus Type - PCI
+Current Bus Settings - PCI
+
+APU - AMD Radeon 780M Graphics - Primary/Integrated
+VRAM - 2048 MB - DDR5 2800 MHz
+Driver Version - 22.40.03.38-230428a-391535C-ATI
+AMD Windows Driver Version - 31.0.14003.38003
+Direct3D API Version - 12.2
+Vulkan™ API Version - 1.3.237
+OpenCL™ API Version - 2.0
+OpenGL® API Version - 4.6
+Direct3D® Driver Version - 9.14.10.01525
+Vulkan™ Driver Version - 2.0.250
+OpenCL® Driver Version - 31.0.14003.38003
+OpenGL® Driver Version - 23.04.221211_b5b27f1
+2D Driver Version - 8.1.1.1634
+2D Driver File Path - /REGISTRY/MACHINE/SYSTEM/CurrentControlSet/Control/Class/{4d36e968-e325-11ce-bfc1-08002be10318}/0001
+UI Version - 2023.0428.2157.1963
+AMD Audio Driver Version - 10.0.1.24
+Driver Provider - Advanced Micro Devices, Inc.
+Windows Edition - Windows 11 Professional (64 bit)
+Windows Version - 22H2
+
+CPU - AMD Ryzen 9 7940HS w/ Radeon 780M Graphics - 8 Cores
+RAM - 64 GB
+Model - AMD Ryzen 9 7940HS w/ Radeon 780M Graphics
+Processor Speed - 3.99 GHz
+Cores - 8
+Threads - 16
+RAM - 64 GB
+```
+
+And when updated to 23.7.2:
+```
+APU - AMD Radeon 780M Graphics - Primary/Integrated
+VRAM - 2048 MB - DDR5 2800 MHz
+Driver Version - 23.10.23.02-230720a-394441C-AMD-Software-Adrenalin-Edition
+AMD Windows Driver Version - 31.0.21023.2012
+Direct3D API Version - 12.2
+Vulkan™ API Version - 1.3.250
+OpenCL™ API Version - 2.0
+OpenGL® API Version - 4.6
+Direct3D® Driver Version - 9.14.10.01526
+Vulkan™ Driver Version - 2.0.270
+OpenCL® Driver Version - 31.0.21023.2010
+OpenGL® Driver Version - 23.07.230531_53c0013
+2D Driver Version - 8.1.1.1634
+2D Driver File Path - /REGISTRY/MACHINE/SYSTEM/CurrentControlSet/Control/Class/{4d36e968-e325-11ce-bfc1-08002be10318}/0000
+UI Version - 2023.0725.0042.1980
+AMD Audio Driver Version - 10.0.1.27
+Driver Provider - Advanced Micro Devices, Inc.
+Windows Edition - Windows 11 Professional (64 bit)
+Windows Version - 22H2
+```
 
 
 # Hardware
-
-
-
 ## sensors-detect
 ```
 ❯ sudo sensors-detect
