@@ -1,12 +1,59 @@
 I had a Batch 1 [Framework AMD Ryzen 7 7840U Mainboard Kit](https://frame.work/products/mainboard-kit-amd-ryzen-7040-series) order but cancelled when it was clear there wouldn't be ECC support (despite the chip's [ECC capability](https://www.amd.com/en/product/13186)). I picked up a MBA earlier in the year because [my 12th Gen Framework](https://github.com/lhl/linuxlaptops/wiki/2022-Framework-Laptop-DIY-Edition-12th-Gen-Intel-Batch-1) wasn't cutting it on battery life for all-day travel and while my original thought was that it would be fun to upgrade and see if I could give it another go w/ the improvements that a Ryzen upgrade could bring, being able to move it for use as a home server later was a big part of the draw.
 
-However, as it turns out, soon after cancelling, I ended up relocating my Ryzen 5950X workstation and repurposing it as a full-time multi-GPU AI dev box and needed a home workstation. I tried using the Framework as my main workstation for bit. That was honestly fine, but I had [seen some good benchmark scores](https://fediverse.randomfoo.net/notice/AWZhiXBD0blmoGXtnE) for the Ryzen 7000s and eventually I decided that I wanted to test it out for myself, so why not.
+However, as it turns out, soon after cancelling, I ended up relocating my Ryzen 5950X workstation and repurposing it as a full-time multi-GPU AI dev box and needed a home workstation. I tried using the Framework as my main workstation for bit. That was honestly fine, but I had [seen some good benchmark scores](https://fediverse.randomfoo.net/notice/AWZhiXBD0blmoGXtnE) for the Ryzen 7000s and eventually I decided that I wanted to test it out for myself, so here we are.
 # Reviews
 My plan isn't to write an in-depth review, more taking notes on the hardware and software setup (Arch Linux). If you search for "UM790" on YouTube you'll find lots of review videos, and here are a couple in-depth written ones:
 * [ServeTheHome: Minisforum UM790 Pro Review Big Upgrade to a Small AMD System](https://www.servethehome.com/minisforum-um790-pro-review-big-upgrade-to-a-small-amd-system/)
 * [NotebookCheck: Minisforum Venus Series UM790 Pro review: Better than its competitors thanks to an AMD Ryzen 9 7940HS and a Radeon 780M](https://www.notebookcheck.net/Minisforum-Venus-Series-UM790-Pro-review-Better-than-its-competitors-thanks-to-an-AMD-Ryzen-9-7940HS-and-a-Radeon-780M.735424.0.html)
 
 Still, maybe this will be useful for some, as it will be... detailed.
+## 2023-08-19 IMPORTANT NOTE
+I'll update this as the situation changes, but apparently none of the reviews have mentioned it, but a lot of users have been having major (idle?) instability issues leading to frequent crashing/reboots. From the forums:
+* [Random crashes/reboots UM 790pro](https://bbs.minisforum.com/threads/random-crashes-reboots-um-790pro.2767/) - says 1.06 and 1.07 BIOS versions in validation will have a fix?
+* [Crashing randomly](https://bbs.minisforum.com/threads/crashing-randomly.2742/)
+
+From the second thread, this appears to be affecting the Beelink Ryzen 7000 mini PCs as well, and might be an AMD BIOS or AGESA issue. In the Discord, a user suggested going in the BIOS and disabling PSS (Power Support States). I ran into a black screen hang (no reboot, just a full lockup, nothing in `journalctl` after rebooting) and I did this and haven't seen it crashing again yet (knock on wood). (this is happening to Windows and Linux users)
+
+When you disable PSS, this appears to disable core parking, although I need to do a bit more research into what [amd-pstate](https://docs.kernel.org/admin-guide/pm/amd-pstate.html) looks like...
+```
+cpupower frequency-info
+analyzing CPU 3:
+  no or unknown cpufreq driver is active on this CPU
+  CPUs which run at the same hardware frequency: Not Available
+  CPUs which need to have their frequency coordinated by software: Not Available
+  maximum transition latency:  Cannot determine or is not supported.
+Not Available
+  available cpufreq governors: Not Available
+  Unable to determine current policy
+  current CPU frequency: Unable to call hardware
+  current CPU frequency:  Unable to call to kernel
+  boost state support:
+    Supported: yes
+    Active: yes
+    Boost States: 0
+    Total States: 3
+    Pstate-P0:  4000MHz
+    Pstate-P1:  2200MHz
+    Pstate-P2:  1600MHz
+
+```
+
+TODO:
+* Move this into a separate section?
+* Show `cpupower` results with PSS on and off
+* Does balanced vs performance BIOS option matter?
+* compare `amd_pstate` in `active`, `passive`, `guided`, `disable` mode
+* See
+	* https://www.reddit.com/r/thinkpad/comments/13ckyhh/linux_t14s_g3_new_amd_pstate_epp_driver_seems_to/
+	* https://old.reddit.com/r/archlinux/comments/1381g2g/amd_pstate_epp_scaling_driver_available_with/
+	* https://archlinux.org/packages/extra/any/otf-ipafont/
+	* https://www.phoronix.com/review/amd-pstate-epp-ryzen-mobile
+	* https://gist.github.com/wmealing/2dd2b543c4d3cff6cab7
+* History of AMD AGESA/C-states...
+	* https://forum.level1techs.com/t/ryzen-and-disabling-c6-c-state-the-curse-of-c6/153167
+	* https://www.reddit.com/r/Amd/comments/13j086h/asus_x670e_users_experience_with_agesa_pi_1007a/
+* Measure wall output power
+
 # Mini PC Choices
 There are actually quite a few of these Ryzen 7000 mini PCs floating around. The highest end alternative to the UM790 Pro is the [Beelink GTR7 Pro](https://www.servethehome.com/beelink-gtr7-pro-review-a-faster-amd-ryzen-9-mini-pc/), and it looks like a good choice as well, but I went for the Minisforum for a couple reasons:
 * The Beelink had inadequate bottom-plate cooling for the RAM and SSDs. DDR5 and PCIe 4.0 SSDs both are quite hot now and the UM790 Pro had better temps in the technical reviews I could find (Chinese-only - western reviewers need to step up their temp measuring game). This bit Minisforum hard with their UM690 and was something they specifically worked on/improved greatly for the UM790. It looks like Beelink is learning their lesson now and is actually going to be shipping new bottom plates with better ventilation to existing/new owners.
