@@ -38,7 +38,47 @@ Not Available
 
 ```
 
+vs w/ PSS
+```
+analyzing CPU 5:
+  driver: acpi-cpufreq
+  CPUs which run at the same hardware frequency: 5
+  CPUs which need to have their frequency coordinated by software: 5
+  maximum transition latency:  Cannot determine or is not supported.
+  hardware limits: 1.60 GHz - 6.84 GHz
+  available frequency steps:  4.00 GHz, 2.20 GHz, 1.60 GHz
+  available cpufreq governors: conservative ondemand userspace powersave performance schedutil
+  current policy: frequency should be within 1.60 GHz and 4.00 GHz.
+                  The governor "schedutil" may decide which speed to use
+                  within this range.
+  current CPU frequency: Unable to call hardware
+  current CPU frequency: 1.41 GHz (asserted by call to kernel)
+  boost state support:
+    Supported: yes
+    Active: no
+```
+
+and if I use `amd_pstate=active` on the kernel options...
+```
+analyzing CPU 10:
+  driver: amd-pstate-epp
+  CPUs which run at the same hardware frequency: 10
+  CPUs which need to have their frequency coordinated by software: 10
+  maximum transition latency:  Cannot determine or is not supported.
+  hardware limits: 400 MHz - 6.07 GHz
+  available cpufreq governors: performance powersave
+  current policy: frequency should be within 400 MHz and 6.07 GHz.
+                  The governor "powersave" may decide which speed to use
+                  within this range.
+  current CPU frequency: Unable to call hardware
+  current CPU frequency: 2.88 GHz (asserted by call to kernel)
+  boost state support:
+    Supported: yes
+    Active: no
+```
+
 TODO:
+* https://wiki.archlinux.org/title/CPU_frequency_scaling
 * Move this into a separate section?
 * Show `cpupower` results with PSS on and off
 * Does balanced vs performance BIOS option matter?
@@ -3079,7 +3119,9 @@ Profile: Default
      OS: arch unknown [linux 6.4.11-arch1-1-custom]
 ```
 
-# Arch Linux
+# Power Managemnt
+
+# Arch Linux Config
 I originally started just by moving my workstation's boot drive over and it worked, however it has been getting crufty over the years and I decided to start fresh. This was complicated by two things:
 * My networking was super flaky - this turned out to be either a cable or a 2.5GbE port issue (when plugged into a 2.5GbE switch it negotiates to 1GbE, when plugged directly into my router's 2.5GbE i225-V Rev 3, it was not happy). This took way too long to figure out (it would sometimes transfer fine, but I was chasing down what I thought was hanging DNS requests for way too long), but I did manage to put the WiFi through it's paces. The antennas aren't the strongest, but it was serviceable.
 * The 4TB SSD I had bought with the Maxio MAP1602 had worked fine in my old system when plugged into a PCIe riser card, but not in the NVMe slot. I decided that I should be able to figure out why, and I actually was able to get it working - it just required patching and compiling a custom kernel. Not sure if that was worth it, but I guess I learned something? (I used to compile custom kernels all the time, but had never done it through Arch's package building system before).
