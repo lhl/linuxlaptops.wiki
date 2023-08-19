@@ -3226,6 +3226,26 @@ paru -S ulauncher
 paru -S appimagelauncher
 ```
 
+## Browsers
+```
+paru -S firefox google-chrome google-chrome-beta chromium-wayland-vaapi brave-bin
+```
+
+## Video Acceleration
+```
+paru -S libva-mesa-driver libva-utils
+vainfo
+```
+* We don't need VDPAU for anything
+	* https://wiki.archlinux.org/title/Hardware_video_acceleration#Application_support
+	* https://bbs.archlinux.org/viewtopic.php?id=272144
+* https://wiki.archlinux.org/title/Chromium#Hardware_video_acceleration
+### Audio
+We will use [PipeWire](https://wiki.archlinux.org/title/PipeWire) for everything:
+```
+paru -S pipewire pipewire-audio pipewire-alsa pipewire-pulse pipewire-jack wireplumber
+```
+
 ### Fonts
 ```
 # Baseline
@@ -3250,6 +3270,7 @@ paru -S ttf-ibm-plex
 paru -S otf-ipafont otf-ipaexfont
 ```
 * https://www.codingfont.com/
+* https://www.programmingfonts.org/
 * https://www.s9w.io/font_compare/
 ## Chrome
 * For Wayland
@@ -3342,3 +3363,16 @@ zutty
 * https://www.lkhrs.com/blog/2022/07/terminal-latency/
 * https://news.ycombinator.com/item?id=35807660
 * https://tomscii.sig7.se/2020/12/A-totally-biased-comparison-of-Zutty
+
+BIOS
+https://wiki.archlinux.org/title/Flashing_BIOS_from_Linux
+https://linuxhint.com/updating-the-bios-on-uefi-systems/
+
+gnome
+better bar, tray
+moom equivalen
+
+Frame
+multi-monitor
+reorder accounts
+global shortcut in wayland
