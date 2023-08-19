@@ -75,7 +75,7 @@ As of this writing, in the US, you can get the barebone kit for $519 ($270 less 
 # Windows Benchmarks
 I'd never actually touched Windows 11 before, so I had a quick poke around, mostly with the intention of running a couple benchmarks. One thing worth noting, in turns out Win11 now [requires some acrobatics](https://www.tomshardware.com/how-to/install-windows-11-without-microsoft-account) to create an offline account. The meme is that Windows 11 is now basically spyware OOTB, which may or may not be fair, but for those who are actually using Windows, I'd recommend running something like [O&O ShutUp](https://www.oo-software.com/en/shutup10) that can give you some control over your telemetry options.
 ## Geekbench
-Surprisingly, there's basically no performance difference between performance for these drivers despite the 3 month difference.
+Surprisingly, there's basically no performance difference between the OEM and AMD's latest drivers despite the 3 month gap.
 ### 22.40.03.38
 OEM preinstalled drivers (2023-04-28)
 
@@ -3004,7 +3004,7 @@ Number of SDRAM DIMMs detected and decoded: 8
 | CPU Mark  | 32,530   | 46,951   | 19,813 |
 | Memory Mark | 3,559   | 2,995    | 3,505 |
 * For memory, the UM790 is 2 x DDR5-5600 JEDEC, my 5950X workstation is running 4 x DDR4-3800 XMP, and the Framework is 2 x DDR4-3200 JEDEC - all are dual channel
-* The 1260P has much worse bandwidth but better latency
+* The 1260P has much worse bandwidth but better latency, which may be why it scores so mysteriously high
 ## llama.cpp
 So here's an interesting real-world test. We are using the latest [llama.cpp](https://github.com/ggerganov/llama.cpp) HEAD ([097e121](https://github.com/ggerganov/llama.cpp/commit/097e121e2f17ed3541cf02c55ff7e9febc091b19)) testing with a [llama-2-7b.ggmlv3.q4_0](https://huggingface.co/TheBloke/Llama-2-7B-GGML/tree/main) model using the same settings (CPU rendering):
 ```
@@ -3180,6 +3180,42 @@ paru -S ulauncher
 # Add `ulauncher-toggle` to Settings -> Keyboard -> Keyboard Shortcuts for global shortcuts
 ```
 
+```
+paru -S appimagelauncher
+```
+
+### Fonts
+```
+# Baseline
+paru -S noto-fonts noto-fonts-cjk noto-fonts-emoji noto-fonts-extra
+paru -S ttf-croscore
+paru -S ttf-dejavu
+
+# Bitmap
+paru -S otb-unifont
+
+# Glyphs
+paru -S ttf-font-awesome
+paru -S powerline-fonts
+paru -S ttf-nerd-fonts-symbols ## ttf-nerd-fonts-symbols-mono ttf-nerd-fonts-symbols-common
+
+# More fonts
+paru -S ttf-sourcecodepro-nerd
+paru -S ttf-ibm-plex
+
+
+# Japanese: https://moji.or.jp/ipafont/
+paru -S otf-ipafont otf-ipaexfont
+```
+* https://www.codingfont.com/
+* https://www.s9w.io/font_compare/
+## Chrome
+* For Wayland
+	* Go to chrome://flags/
+	* Search for "Preferred Ozone platform"
+	* Select Wayland
+
+
 ### Media
 ```
 paru -S mpv vlc
@@ -3247,3 +3283,20 @@ https://unix.stackexchange.com/questions/409895/pacman-get-list-of-packages-inst
 https://unix.stackexchange.com/questions/685149/pacman-print-number-or-list-of-upgradable-packages
 https://ostechnix.com/list-installed-packages-sorted-installation-date-linux/
 https://www.reddit.com/r/archlinux/comments/65ocd3/pacman_q_installed_list_sort_by_date_arch/
+
+
+termite
+* scrollbar
+* config
+
+alacritty
+* scrollbar?
+	* https://jwilm.io/blog/alacritty-lands-scrollback/
+	* https://github.com/aarowill/base16-alacritty/blob/master/colors/base16-ocean.yml
+
+zutty
+* https://news.ycombinator.com/item?id=23370671
+* https://tomscii.sig7.se/2021/01/Typing-latency-of-Zutty
+* https://www.lkhrs.com/blog/2022/07/terminal-latency/
+* https://news.ycombinator.com/item?id=35807660
+* https://tomscii.sig7.se/2020/12/A-totally-biased-comparison-of-Zutty
