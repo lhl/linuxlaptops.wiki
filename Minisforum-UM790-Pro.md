@@ -1,6 +1,7 @@
 I had a Batch 1 [Framework AMD Ryzen 7 7840U Mainboard Kit](https://frame.work/products/mainboard-kit-amd-ryzen-7040-series) order but cancelled when it was clear there wouldn't be ECC support (despite the chip's [ECC capability](https://www.amd.com/en/product/13186)). I picked up a MBA earlier in the year because [my 12th Gen Framework](https://github.com/lhl/linuxlaptops/wiki/2022-Framework-Laptop-DIY-Edition-12th-Gen-Intel-Batch-1) wasn't cutting it on battery life for all-day travel and while my original thought was that it would be fun to upgrade and see if I could give it another go w/ the improvements that a Ryzen upgrade could bring, being able to move it for use as a home server later was a big part of the draw.
+* Framework's [inability to ship any BIOS updates](https://community.frame.work/t/12th-gen-intel-core-bios-3-06-beta/25726) is also a bit sad panda.
 
-However, as it turns out, soon after cancelling, I ended up relocating my Ryzen 5950X workstation and repurposing it as a full-time multi-GPU AI dev box and needed a home workstation. I tried using the Framework as my main workstation for bit. That was honestly fine, but I had [seen some good benchmark scores](https://fediverse.randomfoo.net/notice/AWZhiXBD0blmoGXtnE) for the Ryzen 7000s and eventually I decided that I wanted to test it out for myself, so here we are.
+However, as it turns out, soon after cancelling, I ended up relocating my Ryzen 5950X workstation and repurposing it as a full-time multi-GPU AI dev box and needed a home workstation. I tried using the Framework laptop as my main workstation for bit. That was honestly fine, but I had [seen some good benchmark scores](https://fediverse.randomfoo.net/notice/AWZhiXBD0blmoGXtnE) for the Ryzen 7000s and I decided that I wanted to test it out for myself, so here we are.
 # Reviews
 My plan isn't to write an in-depth review, more taking notes on the hardware and software setup (Arch Linux). If you search for "UM790" on YouTube you'll find lots of review videos, and here are a couple in-depth written ones:
 * [ServeTheHome: Minisforum UM790 Pro Review Big Upgrade to a Small AMD System](https://www.servethehome.com/minisforum-um790-pro-review-big-upgrade-to-a-small-amd-system/)
@@ -55,7 +56,7 @@ analyzing CPU 5:
     Supported: yes
     Active: no
 ```
-* There's a second option for Linux 6.3+ users, and that's passing `amd_pstate` ([kernel docs](https://docs.kernel.org/admin-guide/pm/amd-pstate.html)) as a kernel option. I'm using `amd_pstate=active`. I've seen reports w/ `guided` and `passive` working as well. Here's what this looks like:
+* There's a second option for Linux 6.3+ users, and that's passing `amd_pstate` ([kernel docs](https://docs.kernel.org/admin-guide/pm/amd-pstate.html)) as a kernel option. I've seen reports w/ `guided` and `passive` working as well. Here's what this looks like:
 ```
 analyzing CPU 10:
   driver: amd-pstate-epp
@@ -74,7 +75,10 @@ analyzing CPU 10:
     Active: no
 ```
 
-After a day on each, I didn't see any crashes or unexpected behavior, but I amd using `amd_pstate=active` as that seems to work, and parks unused cores at 400 MHz on idle, and even [seems to be ever so slightly faster](https://browser.geekbench.com/v6/cpu/compare/2319389?baseline=2292021) than schedutil even.
+* After a day w/ PSS off I didn't see crashes or unexpected behavior.
+* No problems overnight with `amd_pstate=active` but eventually got a black screen lockup the day after under normal usage
+* `amd_pstate=passive` crashed almost immediately while under usage
+* `amd_pstate=guided`
 
 TODO:
 * Move this into a separate section?
@@ -92,17 +96,17 @@ TODO:
 * Measure wall output power
 
 # Mini PC Choices
-There are actually quite a few of these Ryzen 7000 mini PCs floating around. The highest end alternative to the UM790 Pro is the [Beelink GTR7 Pro](https://www.servethehome.com/beelink-gtr7-pro-review-a-faster-amd-ryzen-9-mini-pc/), and it looks like a good choice as well, but I went for the Minisforum for a couple reasons:
-* The Beelink had inadequate bottom-plate cooling for the RAM and SSDs. DDR5 and PCIe 4.0 SSDs both are quite hot now and the UM790 Pro had better temps in the technical reviews I could find (Chinese-only - western reviewers need to step up their temp measuring game). This bit Minisforum hard with their UM690 and was something they specifically worked on/improved greatly for the UM790. It looks like Beelink is learning their lesson now and is actually going to be shipping new bottom plates with better ventilation to existing/new owners.
+There are actually quite a few of these Ryzen 7000 mini PCs floating around. The highest end alternative to the UM790 Pro is the [Beelink GTR7 Pro](https://www.servethehome.com/beelink-gtr7-pro-review-a-faster-amd-ryzen-9-mini-pc/), and it looks like a decent choice as well, but I went for the Minisforum for a couple reasons:
+* The Beelink has inadequate bottom-plate cooling for the RAM and SSDs. DDR5 and PCIe 4.0 SSDs both are quite hot now and the UM790 Pro had better temps in the technical reviews I could find (Chinese-only - western reviewers need to step up their temp measuring game). This bit Minisforum hard with their UM690 and was something they specifically worked on/improved greatly for the UM790. It looks like Beelink is learning their lesson now and is actually going to be shipping new bottom plates with better ventilation to existing/new owners.
 * Beelink was not selling a barebones or a 64GB version, so it would have been more expensive to get to 64GB.
 * Minisforum had an active Discord, while Beelink seems to have just their [forums](https://forum.bee-link.com/forum.php?mod=forumdisplay&fid=243) (or I suppose [r/MiniPCs](https://www.reddit.com/r/MiniPCs/)).
 * The GTR7 has a (pointless?) proprietary power supply plug that's not a deal-killer, but the future PITA potential is very high...
 * A minor factor, but while I like the colorways, the amount of "GTR" logos plastered everywhere seems a bit excessive. The chassis is a little larger than the Minisforum, but that's neglible. Both are too tall to fit in a 1U.
 * Also minor, it comes with an AX200 WiFi 6 vs an AX210 WiFi 6E card.
 
-The GTR7/GTR7 Pros have some pros though. I prefer 1 x DP 1.4 + 1 x HDMI 2.1 vs 2 x HDMI 2.1 of the UM790. Having 2 x 2.5GbE NICs is nice. Both of these units have 2 full 40Gbps USB 4.0 ports (some might prefer the GTR7's front/back placement, I don't much care either way) and support for 2 x PCIe 4.0 M.2 slots. There are more of these mini PCs than you can shake a stick at though, and if you're looking for a big list of specs, [this Mini PC Guide spreadsheet](https://docs.google.com/spreadsheets/d/1IjCpi4_z_WfO0G53E_mWNv0qV3mLOh0ZgUNdmHmmgc8/edit#gid=1054800310) maintained by [u/SerMumble](https://www.reddit.com/user/SerMumble/) is really something.
+The GTR7/GTR7 Pros have some pros though. I prefer its 1 x DP 1.4 + 1 x HDMI 2.1 vs 2 x HDMI 2.1 of the UM790. Having 2 x 2.5GbE NICs is nice. Both of these units have 2 full 40Gbps USB 4.0 ports (some might prefer the GTR7's front/back placement, I don't much care either way) and support for 2 x PCIe 4.0 M.2 slots. There are more of these mini PCs than you can shake a stick at though, and if you're looking for a big list of specs, [this Mini PC Guide spreadsheet](https://docs.google.com/spreadsheets/d/1IjCpi4_z_WfO0G53E_mWNv0qV3mLOh0ZgUNdmHmmgc8/edit#gid=1054800310) maintained by [u/SerMumble](https://www.reddit.com/user/SerMumble/) is worth checking out.
 # Unit Details
-My unit arrived around 2023-07-31 (the first batch of non-barebones kits). I ordered the 64GB DDR5-5600 / 1TB SSD version and it came with:
+My unit arrived while I was out of town around 2023-07-31 (the first batch of non-barebones kits). I ordered the 64GB DDR5-5600 / 1TB SSD version and it came with:
 * AMI BIOS 1.04, EC 2.06
 * 2 x Kingston [CBD56S46BD8HA-32](https://www.memorybenchmark.net/ram.php?ram=Kingston+CBD56S46BD8HA-32+32GB) 32GB DDR5-5600
 * 1TB Kingston [KINGSTON OM8PGP41024Q-A0](https://www.mouser.com/ProductDetail/Kingston/OM8SEP41024Q-A0?qs=vvQtp7zwQdOzG%2FNwjPXOWQ%3D%3D) NVMe PCIe 4.0 x4
@@ -110,9 +114,9 @@ My unit arrived around 2023-07-31 (the first batch of non-barebones kits). I ord
 
 As of this writing, in the US, you can get the barebone kit for $519 ($270 less than the 64GB/1TB kit) and you can get 2x32GB DDR5-5600 SODIMMs for as low as $170 although certain kits are not JEDEC or have low throttling temps and might not work well. Crucial and Kingston Impact Fury 5600's have been confirmed to work, but it's probably worth checking [their forums](https://bbs.minisforum.com/forums/ryzen%E2%84%A2-9-7940hs.190/) or [Discord](https://discord.gg/AHxfwFFRCu) to double check.
 # Windows Benchmarks
-I'd never actually touched Windows 11 before, so I had a quick poke around, mostly with the intention of running a couple benchmarks. One thing worth noting, in turns out Win11 now [requires some acrobatics](https://www.tomshardware.com/how-to/install-windows-11-without-microsoft-account) to create an offline account. The meme is that Windows 11 is now basically spyware OOTB, which may or may not be fair, but for those who are actually using Windows, I'd recommend running something like [O&O ShutUp](https://www.oo-software.com/en/shutup10) that can give you some control over your telemetry options.
+I'd never actually touched Windows 11 before, so I had a quick poke around, mostly with the intention of running a couple benchmarks. One thing worth noting, in turns out Windows 11 [requires some acrobatics](https://www.tomshardware.com/how-to/install-windows-11-without-microsoft-account) to create an offline account. The meme is that Windows 11 is now basically spyware OOTB, which may or may not be fair, but for those who are actually using Windows, I'd recommend running something like [O&O ShutUp](https://www.oo-software.com/en/shutup10) that can give you some control over your telemetry options.
 ## Geekbench 6
-Surprisingly, there's basically no performance difference between the OEM and AMD's latest drivers despite the 3 month gap.
+Surprisingly, there's seemingly no performance difference between the OEM and AMD's latest drivers despite the 3 month gap.
 ### 22.40.03.38
 OEM preinstalled drivers (2023-04-28)
 
@@ -278,11 +282,12 @@ Windows Edition - Windows 11 Professional (64 bit)
 Windows Version - 22H2
 ```
 # Hardware in Linux
-While there's a lot of reports of people having issues with sleep/suspend, crashing, etc, the OOTB hardware experience for me has been fine.
-## BIOS
-My machine came with BIOS 1.04 (2023-07-07) OOTB. There was an "[under-verified](https://beta.reddit.com/r/MiniPCs/comments/15lkk9x/psa_bios_update_on_minisforum_um790_pro/)" 1.05 version that came out and was removed from [the UM790 Pro downloads page](https://www.minisforum.com/new/support#/support/page/download/79), and some users in Discord had 1.01 and 1.03. The BIOS has very few options (it does have SVM and a performance mode, which I've enabled, but I haven't poked much beyond that)
 
-I haven't run into any problems so far with my BIOS yet (knock on wood), although I would like to figure out if it's possible to increase the UMA frame buffer (defaults 2GB, 6GB is the max BIOS option). I have it set to the max (6144MB) of dedicated graphics memory currently. While the [GTT](https://en.wikipedia.org/wiki/Graphics_address_remapping_table) is much larger (~28GiB for a total of 35146MB addressable GPU memory), by default Vulkan and other compute apps may not be able to take advantage of it unless they are memory aware (naive PyTorch will fail, but more on that later).
+## BIOS
+My machine came with BIOS 1.04 (2023-07-07) OOTB. There was an "[under-verified](https://beta.reddit.com/r/MiniPCs/comments/15lkk9x/psa_bios_update_on_minisforum_um790_pro/)" 1.05 version that came out and was removed from [the UM790 Pro downloads page](https://www.minisforum.com/new/support#/support/page/download/79), and some users in Discord have 1.01 and 1.03 installed. The BIOS has very few options (it does have SVM and a performance mode, which I've enabled). I've also increased the UMA frame buffer (defaults to 2GB, 6GB is the max BIOS option). I have it set to the max (6144MB) of dedicated graphics memory currently. While the [GTT](https://en.wikipedia.org/wiki/Graphics_address_remapping_table) is much larger (~28GiB for a total of 35146MB addressable GPU memory), by default Vulkan and other compute apps may not be able to take advantage of it unless they are memory aware (naive PyTorch will fail, but more on that later).
+
+For those wanting to look at the 1.04 ACPI/DSDT, I have exported there here:
+* https://github.com/lhl/linuxlaptops/tree/main/minisforum-um790/acpi
 ## hw-probe
 If you're just interested in an overview of all the hardware, you can take a look at my hw-probe submission here:  https://linux-hardware.org/?probe=94b9b057b4
 ```
@@ -3122,7 +3127,8 @@ Profile: Default
      OS: arch unknown [linux 6.4.11-arch1-1-custom]
 ```
 
-# Power Managemnt
+# Power Management
+We'll be moving some of the discoveries from the top here...
 
 # Arch Linux Config
 I originally started just by moving my workstation's boot drive over and it worked, however it has been getting crufty over the years and I decided to start fresh. This was complicated by two things:
