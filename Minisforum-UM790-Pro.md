@@ -3066,6 +3066,8 @@ For fun, we'll also add an RTX 4090 and the M2 MBA Metal version for comparison:
 | Inference (t/s) | 12.73 | 13.05 | 146.46 | 7.75 | 14.07 | 20.45 |
 
 * The 7940HS performs worse when using CLBlast (both `-ngl 0` and `-ngl 99`) so this is CPU-only results.
+* In another curiousity, since I saw clocks hopping around, my expectation was that running with `numactl --physcpubind=0,2,4,6,8,10,12,14` to bind to each physical core would be better for performance, but that wasn't the case. Just in case cache locality would help, I tried `numactl --physcpubind=0,1,2,3,4,5,6,7` but performance was about the same. In the end, just letting the system hop around willy-nilly seems to perform slightly better.
+* Doing some searching around, it looks like you might be able to get improvements binding just to P cores for Intel chips... https://github.com/ggerganov/llama.cpp/discussions/572
 
 ## ExLlama
 Currently, rocBLAS does not have a gfx1103 kernel, but it does have server gfx11xx ones and gfx1100 works.
@@ -3110,8 +3112,10 @@ Successfully preprocessed all matching files.
 ```
 ## MLC LLM
 It dies during my benchmarking atm...
-* https://github.com/mlc-ai/mlc-llm/issues/783
-
+* Vulkan
+	* https://github.com/mlc-ai/mlc-llm/issues/783
+* ROCm
+	* https://github.com/mlc-ai/mlc-llm/issues/787
 ## KDiskMark
 The drives I'm using are not what comes with the pre-built kit.
 ### [Monster Storage MS950 G70 PCIe4 4TB](https://taurus-digital.co.jp/products/ms950g75pcie4hs/) (MS950G70PCIe4)
