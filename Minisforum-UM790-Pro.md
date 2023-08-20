@@ -3210,15 +3210,21 @@ paru -S passmark-performancetest-bin
 ### Vulkan
 ```
 # Vulkan
-paru -S vulkan-radeon vulkan-icd-loader vulkan-headers vulkan-validation-layers vulkan-tools
+paru -S vulkan-radeon vulkan-icd-loader vulcan-devel
 ```
-* `amdvlk` basically doesn't work atm
+* `amdvlk` basically doesn't work so we skip it
 
+### ROCm
+```
+paru -S rocm-hip-sdk
+```
+* This should install everything needed https://wiki.archlinux.org/title/GPGPU#ROCm
 ### OpenCL
 ```
 paru -S opencl-headers opencl-clhpp
-paru -S opencl-amd opencl-amd-dev
+paru -S rocm-opencl-sdk
 ```
+* `opencl-amd` and `opencl-amd-dev` work, but conflicts w/ ROCm and there's not much point in the legacy/proprietary drivers?
 * `opencl-clover-mesa` supports AMD APUs but not gfx1103/gfx1103_r1
 * `opencl-rusticl-mesa` is the maintained/future open source package but doesn't seem to support the APU either
 
