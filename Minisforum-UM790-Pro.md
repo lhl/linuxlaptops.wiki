@@ -111,7 +111,7 @@ My unit arrived around 2023-07-31 (the first batch of non-barebones kits). I ord
 As of this writing, in the US, you can get the barebone kit for $519 ($270 less than the 64GB/1TB kit) and you can get 2x32GB DDR5-5600 SODIMMs for as low as $170 although certain kits are not JEDEC or have low throttling temps and might not work well. Crucial and Kingston Impact Fury 5600's have been confirmed to work, but it's probably worth checking [their forums](https://bbs.minisforum.com/forums/ryzen%E2%84%A2-9-7940hs.190/) or [Discord](https://discord.gg/AHxfwFFRCu) to double check.
 # Windows Benchmarks
 I'd never actually touched Windows 11 before, so I had a quick poke around, mostly with the intention of running a couple benchmarks. One thing worth noting, in turns out Win11 now [requires some acrobatics](https://www.tomshardware.com/how-to/install-windows-11-without-microsoft-account) to create an offline account. The meme is that Windows 11 is now basically spyware OOTB, which may or may not be fair, but for those who are actually using Windows, I'd recommend running something like [O&O ShutUp](https://www.oo-software.com/en/shutup10) that can give you some control over your telemetry options.
-## Geekbench
+## Geekbench 6
 Surprisingly, there's basically no performance difference between the OEM and AMD's latest drivers despite the 3 month gap.
 ### 22.40.03.38
 OEM preinstalled drivers (2023-04-28)
@@ -3021,18 +3021,20 @@ Part Number                                      Undefined
 Number of SDRAM DIMMs detected and decoded: 8
 ```
 # Linux Benchmarks
-## Geekbench
+## Geekbench 6
 
 | Type                                                        | Score |
 |-------------------------------------------------------------|-------|
-| [Single-Core](https://browser.geekbench.com/v6/cpu/2292021)        | 2764  |
-| [Multi-Core](https://browser.geekbench.com/v6/cpu/2292021)         | 13939 |
+| [Single-Core](https://browser.geekbench.com/v6/cpu/2319389)        | 2816  |
+| [Multi-Core](https://browser.geekbench.com/v6/cpu/2319389)         | 14274 |
 | [OpenCL](https://browser.geekbench.com/v6/compute/813547)          | 33704 |
 | [Vulkan](https://browser.geekbench.com/v6/compute/813550)          | 39349 |
-* "Performance" mode in the BIOS
+* "Performance" mode in the BIOS (seems to mostly adjust fan curves? [perf is exactly the same](https://browser.geekbench.com/v6/cpu/compare/2319389?baseline=2324056))
 * 6.4.11-arch1 kernel
 * [opencl-amd 5.6.0-2](https://aur.archlinux.org/packages/opencl-amd)
 * [vulkan-radeon 23.1.5-1](https://archlinux.org/packages/extra/x86_64/vulkan-radeon/)
+* Using [amd-pstate-epp edges out schedutil](https://browser.geekbench.com/v6/cpu/compare/2319389?baseline=2292021) (and improves system stability)
+* [Linux is 9% faster on single-core and 5% faster on multi-core](https://browser.geekbench.com/v6/cpu/compare/2319389?baseline=2286936) than Windows 11
 ## PassMark PerformanceTest Linux
 `passmark-performancetest-bin` results:
 
@@ -3042,8 +3044,9 @@ Number of SDRAM DIMMs detected and decoded: 8
 | Memory Mark | 3,559   | 2,995    | 3,505 |
 * For memory, the UM790 is 2 x DDR5-5600 JEDEC, my 5950X workstation is running 4 x DDR4-3800 XMP, and the Framework is 2 x DDR4-3200 JEDEC - all are dual channel
 * The 1260P has much worse bandwidth but better latency, which may be why it scores so mysteriously high
+* Running in balanced mode [makes no difference](https://browser.geekbench.com/v6/cpu/compare/2319389?baseline=2324056)
 ## llama.cpp
-So here's an interesting real-world test. We are using the latest [llama.cpp](https://github.com/ggerganov/llama.cpp) HEAD ([097e121](https://github.com/ggerganov/llama.cpp/commit/097e121e2f17ed3541cf02c55ff7e9febc091b19)) testing with a [llama-2-7b.ggmlv3.q4_0](https://huggingface.co/TheBloke/Llama-2-7B-GGML/tree/main) model using the same settings (CPU rendering):
+So here's an interesting real-world test. We are using the latest [llama.cpp](https://github.com/ggerganov/llama.cpp) HEAD ([097e121](https://github.com/ggerganov/llama.cpp/commit/097e121e2f17ed3541cf02c55ff7e9febc091b19)) testing with a [llama-2-7b.ggmlv3.q4_0](https://huggingface.co/TheBloke/Llama-2-7B-GGML/tree/main) model using the same settings (CPU inference):
 ```
 time ./main -m llama-2-7b.ggmlv3.q4_0.bin -c 128 -n 1920 --ignore-eos
 ```
@@ -3053,9 +3056,12 @@ For fun, we'll also add an RTX 4090 and the M2 MBA Metal version for comparison:
 |           | UM790 7940HS | Custom 5950X | RTX 4090 | Framework 1260P | M2 MBA | M2 Metal |
 |-----------|----------|----------|------------|---------|---|---|
 | Compile (s) | 14.48 | 16.07 | | 16.75 | 9.18 | |
-| Bench (s) | 217.66 | 185.35 | 17.38 | 438.55 | 239.54 | 114.94 |
-| Prompt (t/s)  | 32.83   |  48.31 | 764.27 | 9.78 | 19.48 | 101.11 |
-| Inference (t/s) | 11.90 | 13.05 | 146.46 | 7.75 | 14.07 | 20.45 |
+| Bench (s) | 205.02 | 185.35 | 17.38 | 438.55 | 239.54 | 114.94 |
+| Prompt (t/s)  | 34.21   |  48.31 | 764.27 | 9.78 | 19.48 | 101.11 |
+| Inference (t/s) | 12.73 | 13.05 | 146.46 | 7.75 | 14.07 | 20.45 |
+
+* The 7940HS performs worse when using CLBlast (both `-ngl 0` and `-ngl 99`) so this is CPU-only results.
+
 ## KDiskMark
 The drives I'm using are not what comes with the pre-built kit.
 ### [Monster Storage MS950 G70 PCIe4 4TB](https://taurus-digital.co.jp/products/ms950g75pcie4hs/) (MS950G70PCIe4)
