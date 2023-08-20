@@ -3067,6 +3067,51 @@ For fun, we'll also add an RTX 4090 and the M2 MBA Metal version for comparison:
 
 * The 7940HS performs worse when using CLBlast (both `-ngl 0` and `-ngl 99`) so this is CPU-only results.
 
+## ExLlama
+Currently, rocBLAS does not have a gfx1103 kernel, but it does have server gfx11xx ones and gfx1100 works.
+```
+$ set -xg HSA_OVERRIDE_GFX_VERSION 11.0.0
+# in bash, export HSA_OVERRIDE_GFX_VERSION=11.0.0
+
+$ python test_benchmark_inference.py -d /data/ai/models/llm/TheBloke_Llama-2-7B-GPTQ -p
+Successfully preprocessed all matching files.
+ -- Tokenizer: /data/ai/models/llm/TheBloke_Llama-2-7B-GPTQ/tokenizer.model
+ -- Model config: /data/ai/models/llm/TheBloke_Llama-2-7B-GPTQ/config.json
+ -- Model: /data/ai/models/llm/TheBloke_Llama-2-7B-GPTQ/gptq_model-4bit-128g.safetensors
+ -- Sequence length: 2048
+ -- Tuning:
+ -- --sdp_thd: 8
+ -- --matmul_recons_thd: 8
+ -- --fused_mlp_thd: 2
+ -- --rmsnorm_no_half2
+ -- --rope_no_half2
+ -- --matmul_no_half2
+ -- --silu_no_half2
+ -- Options: ['perf']
+ ** Time, Load model: 1.95 seconds
+ ** Time, Load tokenizer: 0.00 seconds
+ -- Groupsize (inferred): 128
+ -- Act-order (inferred): yes
+ ** VRAM, Model: [cuda:0] 3,638.47 MB
+ ** VRAM, Cache: [cuda:0] 1,024.00 MB
+ -- Warmup pass 1...
+ ** Time, Warmup: 0.28 seconds
+ -- Warmup pass 2...
+ ** Time, Warmup: 7.61 seconds
+ -- Inference, first pass.
+ ** Time, Inference: 7.70 seconds
+ ** Speed: 249.46 tokens/second
+ -- Generating 128 tokens, 1920 token prompt...
+ ** Speed: 6.70 tokens/second
+ -- Generating 128 tokens, 4 token prompt...
+ ** Speed: 13.89 tokens/second
+ ** VRAM, Inference: [cuda:0] 530.20 MB
+ ** VRAM, Total: [cuda:0] 5,192.67 MB
+```
+## MLC LLM
+It dies during my benchmarking atm...
+* https://github.com/mlc-ai/mlc-llm/issues/783
+
 ## KDiskMark
 The drives I'm using are not what comes with the pre-built kit.
 ### [Monster Storage MS950 G70 PCIe4 4TB](https://taurus-digital.co.jp/products/ms950g75pcie4hs/) (MS950G70PCIe4)
