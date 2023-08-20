@@ -8,15 +8,15 @@ My plan isn't to write an in-depth review, more taking notes on the hardware and
 
 Still, maybe this will be useful for some, as it will be... detailed.
 ## 2023-08-19 IMPORTANT NOTE
-I'll update this as the situation changes, but apparently none of the reviews have mentioned it, but a lot of users have been having major (idle?) instability issues leading to frequent crashing/reboots. From the forums:
+I'll update this as the situation changes, but apparently none of the reviews have mentioned it, and while it doesn't seem to affect everyone,  a lot of users have been having major (idle?) instability issues leading to frequent crashing/reboots. From the forums:
 * [Random crashes/reboots UM 790pro](https://bbs.minisforum.com/threads/random-crashes-reboots-um-790pro.2767/) - says 1.06 and 1.07 BIOS versions in validation will have a fix?
 * [Crashing randomly](https://bbs.minisforum.com/threads/crashing-randomly.2742/)
 
-From the second thread, this appears to be affecting the Beelink Ryzen 7000 mini PCs as well, and might be an AMD BIOS or AGESA issue. In the Discord, a user suggested going in the BIOS and disabling PSS (Power Support States). I ran into a black screen hang (no reboot, just a full lockup, nothing in `journalctl` after rebooting) and I did this and haven't seen it crashing again yet (knock on wood). (this is happening to Windows and Linux users)
+From the second thread, this appears to be affecting the Beelink Ryzen 7000 mini PCs as well, and might be an AMD BIOS or AGESA issue. While this didn't happen to me in my initial testing, I ran into a black screen hang (no reboot, just a full lockup, nothing in `journalctl` after rebooting) after leaving it for a while idle. There are two potential solutions (before a new BIOS with an updated AGESA is released) that seem to work.
 
-When you disable PSS, this appears to disable core parking, although I need to do a bit more research into what [amd-pstate](https://docs.kernel.org/admin-guide/pm/amd-pstate.html) looks like...
+* You can disable PSS (Power Support States) in Advanced > CPU Configuration. This basically disables power-saving on the CPU. If you're on Windows and having issues, this might be your only option:
 ```
-cpupower frequency-info
+$ cpupower frequency-info
 analyzing CPU 3:
   no or unknown cpufreq driver is active on this CPU
   CPUs which run at the same hardware frequency: Not Available
@@ -35,10 +35,8 @@ Not Available
     Pstate-P0:  4000MHz
     Pstate-P1:  2200MHz
     Pstate-P2:  1600MHz
-
 ```
-
-vs w/ PSS
+Just for reference, here's how it looks by default:
 ```
 analyzing CPU 5:
   driver: acpi-cpufreq
@@ -57,8 +55,7 @@ analyzing CPU 5:
     Supported: yes
     Active: no
 ```
-
-and if I use `amd_pstate=active` on the kernel options...
+* There's a second option for Linux 6.3+ users, and that's passing `amd_pstate` ([kernel docs](https://docs.kernel.org/admin-guide/pm/amd-pstate.html)) as a kernel option. I'm using `amd_pstate=active`. I've seen reports w/ `guided` and `passive` working as well. Here's what this looks like:
 ```
 analyzing CPU 10:
   driver: amd-pstate-epp
@@ -77,12 +74,12 @@ analyzing CPU 10:
     Active: no
 ```
 
+After a day on each, I didn't see any crashes or unexpected behavior, but I amd using `amd_pstate=active` as that seems to work, and parks unused cores at 400 MHz on idle, and even [seems to be ever so slightly faster](https://browser.geekbench.com/v6/cpu/compare/2319389?baseline=2292021) than schedutil even.
+
 TODO:
-* https://wiki.archlinux.org/title/CPU_frequency_scaling
 * Move this into a separate section?
-* Show `cpupower` results with PSS on and off
-* Does balanced vs performance BIOS option matter?
-* compare `amd_pstate` in `active`, `passive`, `guided`, `disable` mode
+* https://wiki.archlinux.org/title/CPU_frequency_scaling
+* Does balanced vs performance BIOS option matter? Seems to just adjust fan speeds
 * See
 	* https://www.reddit.com/r/thinkpad/comments/13ckyhh/linux_t14s_g3_new_amd_pstate_epp_driver_seems_to/
 	* https://old.reddit.com/r/archlinux/comments/1381g2g/amd_pstate_epp_scaling_driver_available_with/
