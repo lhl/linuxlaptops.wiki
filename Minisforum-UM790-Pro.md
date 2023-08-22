@@ -3188,12 +3188,15 @@ We'll be moving some of the discoveries from the top here...
 I was curious to see the difference Balance vs Performance mode made from the BIOS options. I adapted some of my old [amd-laptop-testing code](https://github.com/lhl/amd-laptop-testing) to generate some plots:
 
 Balanced:
+
 [[amd-pstate-balanced.png]]
 
 Performance:
+
 [[amd-pstate-performance.png]]
 
 Bonus, here's what it looks like in Performance w/ PSS turned off:
+
 [[no-pss-performance.png]]
 
 # Arch Linux Config
