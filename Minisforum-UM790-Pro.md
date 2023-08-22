@@ -56,7 +56,7 @@ analyzing CPU 5:
     Supported: yes
     Active: no
 ```
-* There's a second option for Linux 6.3+ users, and that's passing `amd_pstate` ([kernel docs](https://docs.kernel.org/admin-guide/pm/amd-pstate.html)) as a kernel option. I've seen reports w/ `guided` and `passive` working as well. Here's what this looks like:
+* There's a potential second option for Linux 6.3+ users, and that's passing `amd_pstate` ([kernel docs](https://docs.kernel.org/admin-guide/pm/amd-pstate.html)) as a kernel option. I've seen reports w/ `guided` and `passive` working as well. Here's what this looks like:
 ```
 analyzing CPU 10:
   driver: amd-pstate-epp
@@ -78,7 +78,8 @@ analyzing CPU 10:
 * After a day w/ PSS off I didn't see crashes or unexpected behavior.
 * No problems overnight with `amd_pstate=active` but eventually got a black screen lockup the day after under normal usage
 * `amd_pstate=passive` crashed almost immediately while under usage
-* `amd_pstate=guided`
+* `amd_pstate=guided` crashed after 2 days while under usage
+* I've switched back to PSS off in the BIOS and am on day 2 of no crashes, will update this section as I go...
 
 TODO:
 * Move this into a separate section?
@@ -105,6 +106,10 @@ There are actually quite a few of these Ryzen 7000 mini PCs floating around. The
 * Also minor, it comes with an AX200 WiFi 6 vs an AX210 WiFi 6E card.
 
 The GTR7/GTR7 Pros have some pros though. I prefer its 1 x DP 1.4 + 1 x HDMI 2.1 vs 2 x HDMI 2.1 of the UM790. Having 2 x 2.5GbE NICs is nice. Both of these units have 2 full 40Gbps USB 4.0 ports (some might prefer the GTR7's front/back placement, I don't much care either way) and support for 2 x PCIe 4.0 M.2 slots. There are more of these mini PCs than you can shake a stick at though, and if you're looking for a big list of specs, [this Mini PC Guide spreadsheet](https://docs.google.com/spreadsheets/d/1IjCpi4_z_WfO0G53E_mWNv0qV3mLOh0ZgUNdmHmmgc8/edit#gid=1054800310) maintained by [u/SerMumble](https://www.reddit.com/user/SerMumble/) is worth checking out.
+
+2023-08-23: Minisforum has announced a couple new interesting products. A higher spec UM790 XTX, and an MS-01 workstation form-factor:
+* https://videocardz.com/newz/minisforum-um790-xtx-mini-pc-features-70w-amd-ryzen-7040-apu-and-oculink-connector
+* https://post.smzdm.com/p/a30v0n9n/
 # Unit Details
 My unit arrived while I was out of town around 2023-07-31 (the first batch of non-barebones kits). I ordered the 64GB DDR5-5600 / 1TB SSD version and it came with:
 * AMI BIOS 1.04, EC 2.06
@@ -3179,6 +3184,11 @@ Profile: Default
 # Power Management
 We'll be moving some of the discoveries from the top here...
 
+## Performance Mode
+I was curious to see the difference Balance vs Performance mode made from the BIOS options. I adapted some of my old [amd-laptop-testing code](https://github.com/lhl/amd-laptop-testing) to generate some plots:
+
+
+
 # Arch Linux Config
 I originally started just by moving my workstation's boot drive over and it worked, however it has been getting crufty over the years and I decided to start fresh. This was complicated by two things:
 * My networking was super flaky - this turned out to be either a cable or a 2.5GbE port issue (when plugged into a 2.5GbE switch it negotiates to 1GbE, when plugged directly into my router's 2.5GbE i225-V Rev 3, it was not happy). This took way too long to figure out (it would sometimes transfer fine, but I was chasing down what I thought was hanging DNS requests for way too long), but I did manage to put the WiFi through it's paces. The antennas aren't the strongest, but it was serviceable.
@@ -3223,6 +3233,7 @@ paru -S vulkan-radeon vulkan-icd-loader vulcan-devel
 paru -S rocm-hip-sdk
 ```
 * This should install everything needed https://wiki.archlinux.org/title/GPGPU#ROCm
+* Radeon 780M is `gfx1103` (`gfx1103_r1`) - for ROCm the closest working kernels are `gfx1100` and you can try setting the env variable `HSA_OVERRIDE_GFX_VERSION=11.0.0` which usually doesn't segfault... 
 ### OpenCL
 ```
 paru -S opencl-headers opencl-clhpp
