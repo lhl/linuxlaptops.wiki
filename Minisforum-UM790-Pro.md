@@ -3189,15 +3189,15 @@ I was curious to see the difference Balance vs Performance mode made from the BI
 
 Balanced:
 
-[[amd-pstate-balanced.png]]
+[[um790/amd-pstate-balanced.png]]
 
 Performance:
 
-[[amd-pstate-performance.png]]
+[[um790/amd-pstate-performance.png]]
 
 Bonus, here's what it looks like in Performance w/ PSS turned off:
 
-[[no-pss-performance.png]]
+[[um790/no-pss-performance.png]]
 
 # Arch Linux Config
 I originally started just by moving my workstation's boot drive over and it worked, however it has been getting crufty over the years and I decided to start fresh. This was complicated by two things:
