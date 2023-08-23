@@ -15,6 +15,18 @@ I'll update this as the situation changes, but apparently none of the reviews ha
 
 From the second thread, this appears to be affecting the Beelink Ryzen 7000 mini PCs as well, and might be an AMD BIOS or AGESA issue. While this didn't happen to me in my initial testing, I ran into a black screen hang (no reboot, just a full lockup, nothing in `journalctl` after rebooting) after leaving it for a while idle. There are two potential solutions (before a new BIOS with an updated AGESA is released) that seem to work.
 
+Some people have bad memory and other other system stability issues. To eliminate that it's best to use a testing app. You can use a free version of the commercial [MemTest86](https://www.memtest86.com/download.htm) or the open source [MemTest86+](https://www.memtest.org/dev) ([Linux instructions](https://github.com/kyberdrb/memtest86plus_bootable_usb_creator)) - note the Arch Linux Boot USB also comes with a MemTest86+ boot option pre-installed, which is what I used (full PASS).
+
+[y-cruncher](http://www.numberworld.org/y-cruncher/) is also a good burn-in test and is considered to be more demanding than [Prime95](https://www.mersenne.org/download/) as a burn-in test.
+```
+paru -S y-cruncher
+y-cruncher stress
+...
+Iteration: 35  Total Elapsed Time: 31485.324 seconds  ( 8.746 hours )
+```
+
+If you've eliminated bad hardware as the cause of your instability, the next step is:
+
 * You can disable PSS (Power Support States) in Advanced > CPU Configuration. This basically disables power-saving on the CPU. If you're on Windows and having issues, this might be your only option:
 ```
 $ cpupower frequency-info
@@ -3185,7 +3197,7 @@ Profile: Default
 We'll be moving some of the discoveries from the top here...
 
 ## Performance Mode
-I was curious to see the difference Balance vs Performance mode made from the BIOS options. I adapted some of my old [amd-laptop-testing code](https://github.com/lhl/amd-laptop-testing) to generate some plots:
+I was curious to see the difference Balance vs Performance mode made from the BIOS options. I adapted some of my old [amd-laptop-testing code](https://github.com/lhl/amd-laptop-testing) to generate some plots. While it doesn't show up in benchmark results, it looks like Performance mode is able to hold clocks better and keep temperatures just a bit lower.
 
 Balanced:
 
@@ -3195,7 +3207,7 @@ Performance:
 
 [[um790/amd-pstate-performance.png]]
 
-Bonus, here's what it looks like in Performance w/ PSS turned off:
+Bonus, here's what it looks like in Performance w/ PSS turned off (which I have set while the crashing issue persists). It basically holds the same clocks, although it loses a tiny bit of performance:
 
 [[um790/no-pss-performance.png]]
 
