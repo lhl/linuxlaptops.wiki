@@ -3264,7 +3264,52 @@ PM Table Version: 4c0006
 | CCLK BUSY VALUE     |       nan | max-performance    |
 ```
 
+### [rapl-read-ryzen](https://github.com/djselbeck/rapl-read-ryzen)
+This tool hasn't been updated for quite a while, but with `iomem=relaxed`, seems to work great. Here's what it looks like on idle:
 
+```
+❯ ./ryzen
+	0 (0), 1 (0), 2 (0), 3 (0), 4 (0), 5 (0), 6 (0), 7 (0)
+	8 (0), 9 (0), 10 (0), 11 (0), 12 (0), 13 (0), 14 (0), 15 (0)
+	
+	Detected 16 cores in 1 packages
+
+Core energy units: a1003
+Time_unit:10, Energy_unit: 16, Power_unit: 3
+Time_unit:0.000976562, Energy_unit: 1.52588e-05, Power_unit: 0.125
+Core 0, energy used: 0.793304W, Package: 8.82217W
+Core 1, energy used: 0.161896W, Package: 8.82217W
+Core 2, energy used: 0.145416W, Package: 8.82217W
+Core 3, energy used: 0.207825W, Package: 8.82217W
+Core 4, energy used: 0.137177W, Package: 8.82217W
+Core 5, energy used: 0.127106W, Package: 8.67828W
+Core 6, energy used: 0.119019W, Package: 8.67828W
+Core 7, energy used: 0.205994W, Package: 8.67828W
+Core sum: 1.89774W
+```
+
+And with `stress -c 16` on performance mode:
+
+```
+❯ ./ryzen
+	0 (0), 1 (0), 2 (0), 3 (0), 4 (0), 5 (0), 6 (0), 7 (0)
+	8 (0), 9 (0), 10 (0), 11 (0), 12 (0), 13 (0), 14 (0), 15 (0)
+	
+	Detected 16 cores in 1 packages
+
+Core energy units: a1003
+Time_unit:10, Energy_unit: 16, Power_unit: 3
+Time_unit:0.000976562, Energy_unit: 1.52588e-05, Power_unit: 0.125
+Core 0, energy used: 6.74271W, Package: 65.7848W
+Core 1, energy used: 5.85831W, Package: 65.7848W
+Core 2, energy used: 5.95276W, Package: 65.7848W
+Core 3, energy used: 5.92804W, Package: 65.7848W
+Core 4, energy used: 5.87967W, Package: 65.7848W
+Core 5, energy used: 5.92819W, Package: 65.7848W
+Core 6, energy used: 5.76614W, Package: 65.7848W
+Core 7, energy used: 5.78934W, Package: 65.7848W
+Core sum: 47.8452W
+```
 # Arch Linux Config
 I originally started just by moving my workstation's boot drive over and it worked, however it has been getting crufty over the years and I decided to start fresh. This was complicated by two things:
 * My networking was super flaky - this turned out to be either a cable or a 2.5GbE port issue (when plugged into a 2.5GbE switch it negotiates to 1GbE, when plugged directly into my router's 2.5GbE i225-V Rev 3, it was not happy). This took way too long to figure out (it would sometimes transfer fine, but I was chasing down what I thought was hanging DNS requests for way too long), but I did manage to put the WiFi through it's paces. The antennas aren't the strongest, but it was serviceable.
