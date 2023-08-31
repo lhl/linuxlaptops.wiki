@@ -3211,6 +3211,51 @@ Bonus, here's what it looks like in Performance w/ PSS turned off (which I have 
 
 [[um790/no-pss-performance.png]]
 
+## Tools
+* [amd-disable-c6](https://github.com/joakimkistowski/amd-disable-c6) - should work and prevent crashes?
+* [ryzen_smu](https://gitlab.com/leogx9r/ryzen_smu) - doesn't work, no Phoenix support yet
+* [pmtable.py](https://gist.github.com/patrickschur/4645f81601fe6f8ff16c7a90e848d7cb) - works w/ `iomem=relaxed`
+
+### [ryzenadj](https://github.com/FlyGoat/RyzenAdj)
+With `iomem=relaxed` it works:
+```
+❯ sudo ryzenadj -i
+
+CPU Family: Phoenix
+SMU BIOS Interface Version: 12
+Version: v0.13.0 
+PM Table Version: 4c0006
+|        Name         |   Value   |     Parameter      |
+|---------------------|-----------|--------------------|
+| STAPM LIMIT         |    65.800 | stapm-limit        |
+| STAPM VALUE         |    11.436 |                    |
+| PPT LIMIT FAST      |    65.800 | fast-limit         |
+| PPT VALUE FAST      |    20.551 |                    |
+| PPT LIMIT SLOW      |    65.800 | slow-limit         |
+| PPT VALUE SLOW      |     7.333 |                    |
+| StapmTimeConst      |       nan | stapm-time         |
+| SlowPPTTimeConst    |       nan | slow-time          |
+| PPT LIMIT APU       |    65.800 | apu-slow-limit     |
+| PPT VALUE APU       |     0.000 |                    |
+| TDC LIMIT VDD       |    70.000 | vrm-current        |
+| TDC VALUE VDD       |     3.378 |                    |
+| TDC LIMIT SOC       |    18.000 | vrmsoc-current     |
+| TDC VALUE SOC       |     2.432 |                    |
+| EDC LIMIT VDD       |       nan | vrmmax-current     |
+| EDC VALUE VDD       |       nan |                    |
+| EDC LIMIT SOC       |       nan | vrmsocmax-current  |
+| EDC VALUE SOC       |       nan |                    |
+| THM LIMIT CORE      |    92.001 | tctl-temp          |
+| THM VALUE CORE      |    48.829 |                    |
+| STT LIMIT APU       |     0.000 | apu-skin-temp      |
+| STT VALUE APU       |     0.000 |                    |
+| STT LIMIT dGPU      |     0.000 | dgpu-skin-temp     |
+| STT VALUE dGPU      |     0.000 |                    |
+| CCLK Boost SETPOINT |       nan | power-saving /     |
+| CCLK BUSY VALUE     |       nan | max-performance    |
+```
+
+
 # Arch Linux Config
 I originally started just by moving my workstation's boot drive over and it worked, however it has been getting crufty over the years and I decided to start fresh. This was complicated by two things:
 * My networking was super flaky - this turned out to be either a cable or a 2.5GbE port issue (when plugged into a 2.5GbE switch it negotiates to 1GbE, when plugged directly into my router's 2.5GbE i225-V Rev 3, it was not happy). This took way too long to figure out (it would sometimes transfer fine, but I was chasing down what I thought was hanging DNS requests for way too long), but I did manage to put the WiFi through it's paces. The antennas aren't the strongest, but it was serviceable.
