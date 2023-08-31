@@ -3196,8 +3196,10 @@ Profile: Default
 # Power Management
 We'll be moving some of the discoveries from the top here...
 
-## Performance Mode
+## Balanced vs Performance Mode
 I was curious to see the difference Balance vs Performance mode made from the BIOS options. I adapted some of my old [amd-laptop-testing code](https://github.com/lhl/amd-laptop-testing) to generate some plots. While it doesn't show up in benchmark results, it looks like Performance mode is able to hold clocks better and keep temperatures just a bit lower.
+
+The big difference (besides maybe the fan profile) is that the power limits are increased from 54W to 65W. For all the details, you can check with `ryzenadj`.
 
 Balanced:
 
@@ -3207,7 +3209,14 @@ Performance:
 
 [[um790/amd-pstate-performance.png]]
 
-Bonus, here's what it looks like in Performance w/ PSS turned off (which I have set while the crashing issue persists). It basically holds the same clocks, although it loses a tiny bit of performance:
+## PSS Off
+Since you might need to have PSS Off until the crashing/rebooting gets fixed, here's what balanced vs performance looks like w/ PSS turned off.
+
+Balanced:
+
+[[um790/no-pss-balanced.png]]
+
+Performance:
 
 [[um790/no-pss-performance.png]]
 
