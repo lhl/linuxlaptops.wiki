@@ -15,9 +15,9 @@ I'll update this as the situation changes, but apparently none of the reviews ha
 
 From the second thread, this appears to be affecting the Beelink Ryzen 7000 mini PCs as well, and might be an AMD BIOS or AGESA issue. While this didn't happen to me in my initial testing, I ran into a black screen hang (no reboot, just a full lockup, nothing in `journalctl` after rebooting) after leaving it for a while idle. There are two potential solutions (before a new BIOS with an updated AGESA is released) that seem to work.
 
-Some people have bad memory and other other system stability issues. To eliminate that possibility first, it's best to use a testing app. You can use a free version of the commercial [MemTest86](https://www.memtest86.com/download.htm) or the open source [MemTest86+](https://www.memtest.org/dev) ([Linux instructions](https://github.com/kyberdrb/memtest86plus_bootable_usb_creator)) - note the Arch Linux Boot USB also comes with a MemTest86+ boot option pre-installed, which is what I used (full PASS).
+Before that though, you should check to see if you have bad hardware (and get warranty support if it is). Some people have bad memory or other other bad hardware causing system stability issues. To eliminate that possibility first, it's best to use a testing app. You can use a free version of the commercial [MemTest86](https://www.memtest86.com/download.htm) or the open source [MemTest86+](https://www.memtest.org/dev) ([Linux instructions](https://github.com/kyberdrb/memtest86plus_bootable_usb_creator)) - note the Arch Linux Boot USB also comes with a MemTest86+ boot option pre-installed, which is what I used (full PASS).
 
-[y-cruncher](http://www.numberworld.org/y-cruncher/) is also a good burn-in test and is considered to be more demanding than [Prime95](https://www.mersenne.org/download/) as a burn-in test. How I ran it:
+I'd also recommend using [y-cruncher](http://www.numberworld.org/y-cruncher/) as a good burn-in test (considered to be more demanding than [Prime95](https://www.mersenne.org/download/)). How I ran it:
 ```
 paru -S y-cruncher
 y-cruncher stress
@@ -27,7 +27,7 @@ Iteration: 35  Total Elapsed Time: 31485.324 seconds  ( 8.746 hours )
 
 If you've eliminated bad hardware as the cause of your instability, the next step is:
 
-* You can disable PSS (Power Support States) in Advanced > CPU Configuration. This basically disables power-saving on the CPU. If you're on Windows and having issues, this might be your only option:
+* In the BIOS, you can disable `PSS (Power Support States)` in `Advanced > CPU Configuration`. This basically disables advanced power-saving on the CPU. If you're on Windows and having issues, this might be your only option:
 ```
 $ cpupower frequency-info
 analyzing CPU 3:
@@ -69,9 +69,9 @@ analyzing CPU 5:
     Active: no
 ```
 
-From my measurements (see: [Power Management](#power-management)), there was basically no performance or power difference despite a higher idle clock, so I think this is a good option for people.
+From my measurements (see: [Power Management](#power-management)), there was basically no performance or power difference despite a higher idle clock, so I think this is a good option for most people.
 
-For Linux 6.3+ users, there's a second option, and that's passing `amd_pstate` ([kernel docs](https://docs.kernel.org/admin-guide/pm/amd-pstate.html)) as a kernel option. There are reports of people having good luck with all options (`active`, `guided`, and `passive`) this looks like:
+For Linux 6.3+ users, there's an alternative option, and that's passing `amd_pstate` ([kernel docs](https://docs.kernel.org/admin-guide/pm/amd-pstate.html)) as a kernel option. (In this case, you leave PSS=on, otherwise power states are disabled and the `amd_pstate` driver won't do anything.) There are reports of people having good luck with all options (`active`, `guided`, and `passive`) this looks like:
 ```
 analyzing CPU 10:
   driver: amd-pstate-epp
@@ -90,8 +90,8 @@ analyzing CPU 10:
     Active: no
 ```
 
-* While it sometimes took days, for me, I eventually got black screen lockups from hours to days in all versions.
-* My solution with `amd_pstate` was to use it in combination with [amd-disable-c6](https://github.com/joakimkistowski/amd-disable-c6) (requires `msr` kernel module) to disable the C6 state. 
+* Although others have reported unequivocal success, while it sometimes took days, for me, I eventually actually got black screen lockups from hours to days in all versions
+* My solution with `amd_pstate` was to use it in combination with [amd-disable-c6](https://github.com/joakimkistowski/amd-disable-c6) (requires `msr` kernel module) to disable the C6 state.  And if you go down the `amd_pstate` route and still have problems, I'd recommend using a method to disable the C6 state ([ZenStates-Linux](https://github.com/r4m0n/ZenStates-Linux) or [disable-c6](https://github.com/jfredrickson/disable-c6) might be two other options).
 
 Wonky C6 has has been a long-running issue with AMD Zen chips...
 * https://forum.level1techs.com/t/ryzen-and-disabling-c6-c-state-the-curse-of-c6/153167
