@@ -9,15 +9,15 @@ My plan isn't to write an in-depth review, more taking notes on the hardware and
 
 Still, maybe this will be useful for some, as it will be... detailed.
 ## 2023-08-19 IMPORTANT NOTE
-I'll update this as the situation changes, but apparently none of the reviews have mentioned it, and while it doesn't seem to affect everyone,  a lot of users have been having major (idle?) instability issues leading to frequent crashing/reboots. From the forums:
+I'll update this as the situation changes, but apparently none of the reviews have mentioned it, and while it doesn't seem to affect everyone, a lot of users have been having major (idle?) instability issues leading to frequent crashing/reboots. From the forums:
 * [Random crashes/reboots UM 790pro](https://bbs.minisforum.com/threads/random-crashes-reboots-um-790pro.2767/) - says 1.06 and 1.07 BIOS versions in validation will have a fix?
 * [Crashing randomly](https://bbs.minisforum.com/threads/crashing-randomly.2742/)
 
 From the second thread, this appears to be affecting the Beelink Ryzen 7000 mini PCs as well, and might be an AMD BIOS or AGESA issue. While this didn't happen to me in my initial testing, I ran into a black screen hang (no reboot, just a full lockup, nothing in `journalctl` after rebooting) after leaving it for a while idle. There are two potential solutions (before a new BIOS with an updated AGESA is released) that seem to work.
 
-Some people have bad memory and other other system stability issues. To eliminate that it's best to use a testing app. You can use a free version of the commercial [MemTest86](https://www.memtest86.com/download.htm) or the open source [MemTest86+](https://www.memtest.org/dev) ([Linux instructions](https://github.com/kyberdrb/memtest86plus_bootable_usb_creator)) - note the Arch Linux Boot USB also comes with a MemTest86+ boot option pre-installed, which is what I used (full PASS).
+Some people have bad memory and other other system stability issues. To eliminate that possibility first, it's best to use a testing app. You can use a free version of the commercial [MemTest86](https://www.memtest86.com/download.htm) or the open source [MemTest86+](https://www.memtest.org/dev) ([Linux instructions](https://github.com/kyberdrb/memtest86plus_bootable_usb_creator)) - note the Arch Linux Boot USB also comes with a MemTest86+ boot option pre-installed, which is what I used (full PASS).
 
-[y-cruncher](http://www.numberworld.org/y-cruncher/) is also a good burn-in test and is considered to be more demanding than [Prime95](https://www.mersenne.org/download/) as a burn-in test.
+[y-cruncher](http://www.numberworld.org/y-cruncher/) is also a good burn-in test and is considered to be more demanding than [Prime95](https://www.mersenne.org/download/) as a burn-in test. How I ran it:
 ```
 paru -S y-cruncher
 y-cruncher stress
@@ -68,7 +68,10 @@ analyzing CPU 5:
     Supported: yes
     Active: no
 ```
-* There's a potential second option for Linux 6.3+ users, and that's passing `amd_pstate` ([kernel docs](https://docs.kernel.org/admin-guide/pm/amd-pstate.html)) as a kernel option. I've seen reports w/ `guided` and `passive` working as well. Here's what this looks like:
+
+From my measurements (see: [Power Management](#power-management)), there was basically no performance or power difference despite a higher idle clock, so I think this is a good option for people.
+
+For Linux 6.3+ users, there's a second option, and that's passing `amd_pstate` ([kernel docs](https://docs.kernel.org/admin-guide/pm/amd-pstate.html)) as a kernel option. There are reports of people having good luck with all options (`active`, `guided`, and `passive`) this looks like:
 ```
 analyzing CPU 10:
   driver: amd-pstate-epp
@@ -87,26 +90,18 @@ analyzing CPU 10:
     Active: no
 ```
 
-* After a day w/ PSS off I didn't see crashes or unexpected behavior.
-* No problems overnight with `amd_pstate=active` but eventually got a black screen lockup the day after under normal usage
-* `amd_pstate=passive` crashed almost immediately while under usage
-* `amd_pstate=guided` crashed after 2 days while under usage
-* I've switched back to PSS off in the BIOS and am on day 2 of no crashes, will update this section as I go...
+* While it sometimes took days, for me, I eventually got black screen lockups from hours to days in all versions.
+* My solution with `amd_pstate` was to use it in combination with [amd-disable-c6](https://github.com/joakimkistowski/amd-disable-c6) (requires `msr` kernel module) to disable the C6 state. 
 
-TODO:
-* Move this into a separate section?
-* https://wiki.archlinux.org/title/CPU_frequency_scaling
-* Does balanced vs performance BIOS option matter? Seems to just adjust fan speeds
-* See
-	* https://www.reddit.com/r/thinkpad/comments/13ckyhh/linux_t14s_g3_new_amd_pstate_epp_driver_seems_to/
-	* https://old.reddit.com/r/archlinux/comments/1381g2g/amd_pstate_epp_scaling_driver_available_with/
-	* https://archlinux.org/packages/extra/any/otf-ipafont/
-	* https://www.phoronix.com/review/amd-pstate-epp-ryzen-mobile
-	* https://gist.github.com/wmealing/2dd2b543c4d3cff6cab7
-* History of AMD AGESA/C-states...
-	* https://forum.level1techs.com/t/ryzen-and-disabling-c6-c-state-the-curse-of-c6/153167
-	* https://www.reddit.com/r/Amd/comments/13j086h/asus_x670e_users_experience_with_agesa_pi_1007a/
-* Measure wall output power
+Wonky C6 has has been a long-running issue with AMD Zen chips...
+* https://forum.level1techs.com/t/ryzen-and-disabling-c6-c-state-the-curse-of-c6/153167
+* https://www.reddit.com/r/Amd/comments/13j086h/asus_x670e_users_experience_with_agesa_pi_1007a/
+
+Some more color on EPP/CPU Power:
+* https://www.reddit.com/r/thinkpad/comments/13ckyhh/linux_t14s_g3_new_amd_pstate_epp_driver_seems_to/
+* https://old.reddit.com/r/archlinux/comments/1381g2g/amd_pstate_epp_scaling_driver_available_with/
+* https://www.phoronix.com/review/amd-pstate-epp-ryzen-mobile
+* https://gist.github.com/wmealing/2dd2b543c4d3cff6cab7
 
 # Mini PC Choices
 There are actually quite a few of these Ryzen 7000 mini PCs floating around. The highest end alternative to the UM790 Pro is the [Beelink GTR7 Pro](https://www.servethehome.com/beelink-gtr7-pro-review-a-faster-amd-ryzen-9-mini-pc/), and it looks like a decent choice as well, but I went for the Minisforum for a couple reasons:
@@ -131,7 +126,7 @@ My unit arrived while I was out of town around 2023-07-31 (the first batch of no
 
 As of this writing, in the US, you can get the barebone kit for $519 ($270 less than the 64GB/1TB kit) and you can get 2x32GB DDR5-5600 SODIMMs for as low as $170 although certain kits are not JEDEC or have low throttling temps and might not work well. Crucial and Kingston Impact Fury 5600's have been confirmed to work, but it's probably worth checking [their forums](https://bbs.minisforum.com/forums/ryzen%E2%84%A2-9-7940hs.190/) or [Discord](https://discord.gg/AHxfwFFRCu) to double check.
 # Windows Benchmarks
-I'd never actually touched Windows 11 before, so I had a quick poke around, mostly with the intention of running a couple benchmarks. One thing worth noting, in turns out Windows 11 [requires some acrobatics](https://www.tomshardware.com/how-to/install-windows-11-without-microsoft-account) to create an offline account. The meme is that Windows 11 is now basically spyware OOTB, which may or may not be fair, but for those who are actually using Windows, I'd recommend running something like [O&O ShutUp](https://www.oo-software.com/en/shutup10) that can give you some control over your telemetry options.
+I'd never actually touched Windows 11 before, so I had a quick poke around, mostly with the intention of running a couple benchmarks. One thing worth noting, in turns out Windows 11 [requires some acrobatics](https://www.tomshardware.com/how-to/install-windows-11-without-microsoft-account) now to create an offline account. The meme is that Windows 11 is now basically spyware OOTB, which may or may not be fair, but for those who are actually using Windows, I'd recommend running something like [O&O ShutUp](https://www.oo-software.com/en/shutup10) that can give you some control over your telemetry options.
 ## Geekbench 6
 Surprisingly, there's seemingly no performance difference between the OEM and AMD's latest drivers despite the 3 month gap.
 ### 22.40.03.38
