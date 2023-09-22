@@ -6,16 +6,48 @@ However, as it turns out, soon after cancelling, I ended up relocating my Ryzen 
 My plan isn't to write an in-depth review, more taking notes on the hardware and software setup (Arch Linux). If you search for "UM790" on YouTube you'll find lots of review videos, and here are a couple in-depth written ones:
 * [ServeTheHome: Minisforum UM790 Pro Review Big Upgrade to a Small AMD System](https://www.servethehome.com/minisforum-um790-pro-review-big-upgrade-to-a-small-amd-system/)
 * [NotebookCheck: Minisforum Venus Series UM790 Pro review: Better than its competitors thanks to an AMD Ryzen 9 7940HS and a Radeon 780M](https://www.notebookcheck.net/Minisforum-Venus-Series-UM790-Pro-review-Better-than-its-competitors-thanks-to-an-AMD-Ryzen-9-7940HS-and-a-Radeon-780M.735424.0.html)
+# Other Mini PC Options
+There are actually quite a few of these Ryzen 7000 mini PCs floating around. The highest end alternative to the UM790 Pro is the [Beelink GTR7 Pro](https://www.servethehome.com/beelink-gtr7-pro-review-a-faster-amd-ryzen-9-mini-pc/), and it looks like a decent choice as well, but I went for the Minisforum for a couple reasons:
+* The Beelink has inadequate bottom-plate cooling for the RAM and SSDs. DDR5 and PCIe 4.0 SSDs both are quite hot now and the UM790 Pro had better temps in the technical reviews I could find (Chinese-only - western reviewers need to step up their temp measuring game). This bit Minisforum hard with their UM690 and was something they specifically worked on/improved greatly for the UM790. It looks like Beelink is learning their lesson now and is actually going to be shipping new bottom plates with better ventilation to existing/new owners.
+* Beelink was not selling a barebones or a 64GB version, so it would have been more expensive to get to 64GB.
+* Minisforum had an active Discord, while Beelink seems to have just their [forums](https://forum.bee-link.com/forum.php?mod=forumdisplay&fid=243) (or I suppose [r/MiniPCs](https://www.reddit.com/r/MiniPCs/)).
+* The GTR7 has a (pointless?) proprietary power supply plug that's not a deal-killer, but the future PITA potential is very high...
+* A minor factor, but while I like the colorways, the amount of "GTR" logos plastered everywhere seems a bit excessive. The chassis is a little larger than the Minisforum, but that's neglible. Both are too tall to fit in a 1U.
+* Also minor, it comes with an AX200 WiFi 6 vs an AX210 WiFi 6E card.
 
-Still, maybe this will be useful for some, as it will be... detailed.
-## 2023-08-19 IMPORTANT NOTE
-I'll update this as the situation changes, but apparently none of the reviews have mentioned it, and while it doesn't seem to affect everyone, a lot of users have been having major (idle?) instability issues leading to frequent crashing/reboots. From the forums:
-* [Random crashes/reboots UM 790pro](https://bbs.minisforum.com/threads/random-crashes-reboots-um-790pro.2767/) - says 1.06 and 1.07 BIOS versions in validation will have a fix?
+The GTR7/GTR7 Pros have some pros though. I prefer its 1 x DP 1.4 + 1 x HDMI 2.1 vs 2 x HDMI 2.1 of the UM790. Having 2 x 2.5GbE NICs is nice. Both of these units have 2 full 40Gbps USB 4.0 ports (some might prefer the GTR7's front/back placement, I don't much care either way) and support for 2 x PCIe 4.0 M.2 slots. There are more of these mini PCs than you can shake a stick at though, and if you're looking for a big list of specs, [this Mini PC Guide spreadsheet](https://docs.google.com/spreadsheets/d/1IjCpi4_z_WfO0G53E_mWNv0qV3mLOh0ZgUNdmHmmgc8/edit#gid=1054800310) maintained by [u/SerMumble](https://www.reddit.com/user/SerMumble/) is worth checking out.
+
+2023-08-23: Minisforum has announced a couple new interesting products. A higher spec UM790 XTX, and an MS-01 workstation form-factor:
+* https://videocardz.com/newz/minisforum-um790-xtx-mini-pc-features-70w-amd-ryzen-7040-apu-and-oculink-connector
+* https://post.smzdm.com/p/a30v0n9n/
+# Unit Details
+My unit arrived while I was out of town around 2023-07-31 (the first batch of non-barebones kits). I ordered the 64GB DDR5-5600 / 1TB SSD version and it came with:
+* AMI BIOS 1.04, EC 2.06
+* 2 x Kingston [CBD56S46BD8HA-32](https://www.memorybenchmark.net/ram.php?ram=Kingston+CBD56S46BD8HA-32+32GB) 32GB DDR5-5600
+* 1TB Kingston [KINGSTON OM8PGP41024Q-A0](https://www.mouser.com/ProductDetail/Kingston/OM8SEP41024Q-A0?qs=vvQtp7zwQdOzG%2FNwjPXOWQ%3D%3D) NVMe PCIe 4.0 x4
+* A clean, non-setup Windows 11 w/ OEM AMD drivers 22.40.03.38 ([image](https://www.minisforum.com/new/support#/support/page/download/79))
+
+As of this writing, in the US, you can get the barebone kit for $519 ($270 less than the 64GB/1TB kit) and you can get 2x32GB DDR5-5600 SODIMMs for as low as $170 although certain kits are not JEDEC or have low throttling temps and might not work well. Crucial and Kingston Impact Fury 5600's have been confirmed to work, but it's probably worth checking [their forums](https://bbs.minisforum.com/forums/ryzen%E2%84%A2-9-7940hs.190/) or [Discord](https://discord.gg/AHxfwFFRCu) to double check.
+# Common Issues
+Currently many Ryzen 7000U/H (Phoenix) mini pcs have stability issues. While I'm trying to keep this section up to date, the best way to track problems is probably going to be the Minisforum Forums: https://bbs.minisforum.com/forums/ryzen%E2%84%A2-9-7940hs.190/
+* [Random crashes/reboots UM 790pro](https://bbs.minisforum.com/threads/random-crashes-reboots-um-790pro.2767/)
 * [Crashing randomly](https://bbs.minisforum.com/threads/crashing-randomly.2742/)
 
-From the second thread, this appears to be affecting the Beelink Ryzen 7000 mini PCs as well, and might be an AMD BIOS or AGESA issue. While this didn't happen to me in my initial testing, I ran into a black screen hang (no reboot, just a full lockup, nothing in `journalctl` after rebooting) after leaving it for a while idle. There are two potential solutions (before a new BIOS with an updated AGESA is released) that seem to work.
+Summary of issues/fixes:
+* Many users have spontaneous reboots, black screens and other lockups. This appears to be due to C6 low-power modes on the CPU - disabling PSS in the BIOS and/or disabling C6 seems to resolve this.
+* Some people have graphics corruption, which appears to be related to bad memory, memory training or memory controller. Lowering memory frequency in the BIOS seems to help.
+* Some people have issues with high-refresh/multiple HDMI outputs - some of this may be due to poor cables but there's likely AGESA/GOP issues as well? Lowering memory frequency may also help here.
+* There can be some USB4 issues, recommended to not suspend to minimize lockups on wake.
 
-Before that though, you should check to see if you have bad hardware (and get warranty support if it is). Some people have bad memory or other other bad hardware causing system stability issues. To eliminate that possibility first, it's best to use a testing app. You can use a free version of the commercial [MemTest86](https://www.memtest86.com/download.htm) or the open source [MemTest86+](https://www.memtest.org/dev) ([Linux instructions](https://github.com/kyberdrb/memtest86plus_bootable_usb_creator)) - note the Arch Linux Boot USB also comes with a MemTest86+ boot option pre-installed, which is what I used (full PASS).
+My system came w/ BIOS 1.04 which had intermittent black screen lockups (no reboot, nothing in `journalctl`) which I solved by either disabling PSS (no noticeable increased power usage) or using  [amd-disable-c6](https://aur.archlinux.org/pkgbase/amd-disable-c6).
+
+I updated to BIOS 1.07 to have increased VRAM/GART options (up to 8GB from 6GB), but it looks like updated AGESA/GOP did not help lockups w/o disabling C6 for me. It did seem to resolve a very rare issue I had previously where one of my displays sometimes went on the fritz after screen blanking. It also introduced a new issue where if going over the VRAM amount, it can lead to a hard crash (replicable for me when testing out LLMs w/ ROCm).
+
+I have a Thunderbolt 3 dock attached, and have an external ZikeDrive (ASM2464PD) USB4 enclosure that work fine, although I have experienced occasional plugin errors on boot.
+
+I am currently using this as my primary workstation, and with the C6 stability workaround, it has been relatively stable. The only instability I've noticed under normal usage is occasional video hitches for YouTube playback (playback freezes, then resumes).
+
+Anyone with problems should first check if they have bad hardware (and get warranty support if that's the case). Some people have bad memory or other other bad hardware causing system stability issues. To eliminate that possibility first, it's best to use a testing app. You can use a free version of the commercial [MemTest86](https://www.memtest86.com/download.htm) or the open source [MemTest86+](https://www.memtest.org/dev) ([Linux instructions](https://github.com/kyberdrb/memtest86plus_bootable_usb_creator)) - note the Arch Linux Boot USB also comes with a MemTest86+ boot option pre-installed, which is what I used (full PASS).
 
 I'd also recommend using [y-cruncher](http://www.numberworld.org/y-cruncher/) as a good burn-in test (considered to be more demanding than [Prime95](https://www.mersenne.org/download/)). How I ran it:
 ```
@@ -103,28 +135,16 @@ Some more color on EPP/CPU Power:
 * https://www.phoronix.com/review/amd-pstate-epp-ryzen-mobile
 * https://gist.github.com/wmealing/2dd2b543c4d3cff6cab7
 
-# Mini PC Choices
-There are actually quite a few of these Ryzen 7000 mini PCs floating around. The highest end alternative to the UM790 Pro is the [Beelink GTR7 Pro](https://www.servethehome.com/beelink-gtr7-pro-review-a-faster-amd-ryzen-9-mini-pc/), and it looks like a decent choice as well, but I went for the Minisforum for a couple reasons:
-* The Beelink has inadequate bottom-plate cooling for the RAM and SSDs. DDR5 and PCIe 4.0 SSDs both are quite hot now and the UM790 Pro had better temps in the technical reviews I could find (Chinese-only - western reviewers need to step up their temp measuring game). This bit Minisforum hard with their UM690 and was something they specifically worked on/improved greatly for the UM790. It looks like Beelink is learning their lesson now and is actually going to be shipping new bottom plates with better ventilation to existing/new owners.
-* Beelink was not selling a barebones or a 64GB version, so it would have been more expensive to get to 64GB.
-* Minisforum had an active Discord, while Beelink seems to have just their [forums](https://forum.bee-link.com/forum.php?mod=forumdisplay&fid=243) (or I suppose [r/MiniPCs](https://www.reddit.com/r/MiniPCs/)).
-* The GTR7 has a (pointless?) proprietary power supply plug that's not a deal-killer, but the future PITA potential is very high...
-* A minor factor, but while I like the colorways, the amount of "GTR" logos plastered everywhere seems a bit excessive. The chassis is a little larger than the Minisforum, but that's neglible. Both are too tall to fit in a 1U.
-* Also minor, it comes with an AX200 WiFi 6 vs an AX210 WiFi 6E card.
+On Windows now, there may be a way to disable C6:
+* https://forum.bee-link.com/forum.php?mod=viewthread&tid=87067&extra=page%3D1&page=8
+* Some reports from the Discord also suggest that core isolation needs to be disabled for this to work
 
-The GTR7/GTR7 Pros have some pros though. I prefer its 1 x DP 1.4 + 1 x HDMI 2.1 vs 2 x HDMI 2.1 of the UM790. Having 2 x 2.5GbE NICs is nice. Both of these units have 2 full 40Gbps USB 4.0 ports (some might prefer the GTR7's front/back placement, I don't much care either way) and support for 2 x PCIe 4.0 M.2 slots. There are more of these mini PCs than you can shake a stick at though, and if you're looking for a big list of specs, [this Mini PC Guide spreadsheet](https://docs.google.com/spreadsheets/d/1IjCpi4_z_WfO0G53E_mWNv0qV3mLOh0ZgUNdmHmmgc8/edit#gid=1054800310) maintained by [u/SerMumble](https://www.reddit.com/user/SerMumble/) is worth checking out.
+More:
+* BIOS 1.07 has been released w/ an updated AGESA and GOP but doesn't seem to fix stability and may introduce some new crashes - I installed 1.07 but still require the C6 disable to avoid crashes.
+* >4GB UMA_SPECIFIED VRAM in the BIOS may lead to some boundary issues
+* Some people have improved stability by lowered DDR5 memory speed to 4800 or 4000 speed.
+* Some people have reported issues with  
 
-2023-08-23: Minisforum has announced a couple new interesting products. A higher spec UM790 XTX, and an MS-01 workstation form-factor:
-* https://videocardz.com/newz/minisforum-um790-xtx-mini-pc-features-70w-amd-ryzen-7040-apu-and-oculink-connector
-* https://post.smzdm.com/p/a30v0n9n/
-# Unit Details
-My unit arrived while I was out of town around 2023-07-31 (the first batch of non-barebones kits). I ordered the 64GB DDR5-5600 / 1TB SSD version and it came with:
-* AMI BIOS 1.04, EC 2.06
-* 2 x Kingston [CBD56S46BD8HA-32](https://www.memorybenchmark.net/ram.php?ram=Kingston+CBD56S46BD8HA-32+32GB) 32GB DDR5-5600
-* 1TB Kingston [KINGSTON OM8PGP41024Q-A0](https://www.mouser.com/ProductDetail/Kingston/OM8SEP41024Q-A0?qs=vvQtp7zwQdOzG%2FNwjPXOWQ%3D%3D) NVMe PCIe 4.0 x4
-* A clean, non-setup Windows 11 w/ OEM AMD drivers 22.40.03.38 ([image](https://www.minisforum.com/new/support#/support/page/download/79))
-
-As of this writing, in the US, you can get the barebone kit for $519 ($270 less than the 64GB/1TB kit) and you can get 2x32GB DDR5-5600 SODIMMs for as low as $170 although certain kits are not JEDEC or have low throttling temps and might not work well. Crucial and Kingston Impact Fury 5600's have been confirmed to work, but it's probably worth checking [their forums](https://bbs.minisforum.com/forums/ryzen%E2%84%A2-9-7940hs.190/) or [Discord](https://discord.gg/AHxfwFFRCu) to double check.
 # Windows Benchmarks
 I'd never actually touched Windows 11 before, so I had a quick poke around, mostly with the intention of running a couple benchmarks. One thing worth noting, in turns out Windows 11 [requires some acrobatics](https://www.tomshardware.com/how-to/install-windows-11-without-microsoft-account) now to create an offline account. The meme is that Windows 11 is now basically spyware OOTB, which may or may not be fair, but for those who are actually using Windows, I'd recommend running something like [O&O ShutUp](https://www.oo-software.com/en/shutup10) that can give you some control over your telemetry options.
 ## Geekbench 6
