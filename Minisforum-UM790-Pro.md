@@ -28,6 +28,10 @@ My unit arrived while I was out of town around 2023-07-31 (the first batch of no
 * A clean, non-setup Windows 11 w/ OEM AMD drivers 22.40.03.38 ([image](https://www.minisforum.com/new/support#/support/page/download/79))
 
 As of this writing, in the US, you can get the barebone kit for $519 ($270 less than the 64GB/1TB kit) and you can get 2x32GB DDR5-5600 SODIMMs for as low as $170 although certain kits are not JEDEC or have low throttling temps and might not work well. Crucial and Kingston Impact Fury 5600's have been confirmed to work, but it's probably worth checking [their forums](https://bbs.minisforum.com/forums/ryzen%E2%84%A2-9-7940hs.190/) or [Discord](https://discord.gg/AHxfwFFRCu) to double check.
+
+This device is connected via HDMI 2.1 8K cables to:
+* LG 32GQ950-B @ 3840x2160 @ 120Hz
+* ASUS VG27AQ @ 2560x1440 @ 120Hz
 # Common Issues
 Currently many Ryzen 7000U/H (Phoenix) mini pcs have stability issues. While I'm trying to keep this section up to date, the best way to track problems is probably going to be the Minisforum Forums: https://bbs.minisforum.com/forums/ryzen%E2%84%A2-9-7940hs.190/
 * [Random crashes/reboots UM 790pro](https://bbs.minisforum.com/threads/random-crashes-reboots-um-790pro.2767/)
@@ -57,7 +61,7 @@ y-cruncher stress
 Iteration: 35  Total Elapsed Time: 31485.324 seconds  ( 8.746 hours )
 ```
 
-If you've eliminated bad hardware as the cause of your instability, the next step is:
+If you've eliminated bad memory/CPU as the cause of your instability, the next step is:
 
 * In the BIOS, you can disable `PSS (Power Support States)` in `Advanced > CPU Configuration`. This basically disables advanced power-saving on the CPU. If you're on Windows and having issues, this might be your only option:
 ```
@@ -143,7 +147,7 @@ More:
 * BIOS 1.07 has been released w/ an updated AGESA and GOP but doesn't seem to fix stability and may introduce some new crashes - I installed 1.07 but still require the C6 disable to avoid crashes.
 * >4GB UMA_SPECIFIED VRAM in the BIOS may lead to some boundary issues
 * Some people have improved stability by lowered DDR5 memory speed to 4800 or 4000 speed.
-* Some people have reported issues with  
+* Some people have reported issues with high-refresh/multiple displays (I've had no problems so far with BIOS 1.07 - with 1.04 I had an intermittent display output issue on the secondary output when waking up a blanked display)
 
 # Windows Benchmarks
 I'd never actually touched Windows 11 before, so I had a quick poke around, mostly with the intention of running a couple benchmarks. One thing worth noting, in turns out Windows 11 [requires some acrobatics](https://www.tomshardware.com/how-to/install-windows-11-without-microsoft-account) now to create an offline account. The meme is that Windows 11 is now basically spyware OOTB, which may or may not be fair, but for those who are actually using Windows, I'd recommend running something like [O&O ShutUp](https://www.oo-software.com/en/shutup10) that can give you some control over your telemetry options.
