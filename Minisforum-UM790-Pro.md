@@ -149,6 +149,24 @@ More:
 * Some people have improved stability by lowered DDR5 memory speed to 4800 or 4000 speed.
 * Some people have reported issues with high-refresh/multiple displays (I've had no problems so far with BIOS 1.07 - with 1.04 I had an intermittent display output issue on the secondary output when waking up a blanked display)
 
+## Wifi Reception
+Some people have reported very weak wifi reception. The internal antennas are attached to the bottom of the case.
+
+When sitting on my table (Ikea 1" MDF) my reception, while not ideal, is adequate (Enterprise WiFi 6 AP in next room, about 5m away):
+```
+❯ iwconfig wlp3s0
+wlp3s0    IEEE 802.11
+          Mode:Managed  Frequency:5.24 GHz
+          Bit Rate=245 Mb/s   Tx-Power=22 dBm
+          Retry short limit:7   RTS thr:off   Fragment thr:off
+          Power Management:on
+          Link Quality=54/70  Signal level=-56 dBm
+          Rx invalid nwid:0  Rx invalid crypt:0  Rx invalid frag:0
+          Tx excessive retries:0  Invalid misc:25   Missed beacon:0
+```
+As a point of comparison, my Framework 12th gen (with a similar AX210 wifi controller) gets about -53 dBm (57/70 link quality) but connects at a 1.0806 Gb/s link rate.
+
+Note: I am primarily using a hard link however, despite switching to a 15m 600MHz Cat7 cable (which is validated for 10GBASE), I am only able to get about 1.2 Gbps throughput connecting either to a 2.5Gbps switch or directly to a 2.5Gbps I225-V rev3 port on an OPNsense router (playing around w/ `iperf3` window settings, MTU to optimize a bit, but that's probably a future project).
 # Windows Benchmarks
 I'd never actually touched Windows 11 before, so I had a quick poke around, mostly with the intention of running a couple benchmarks. One thing worth noting, in turns out Windows 11 [requires some acrobatics](https://www.tomshardware.com/how-to/install-windows-11-without-microsoft-account) now to create an offline account. The meme is that Windows 11 is now basically spyware OOTB, which may or may not be fair, but for those who are actually using Windows, I'd recommend running something like [O&O ShutUp](https://www.oo-software.com/en/shutup10) that can give you some control over your telemetry options.
 ## Geekbench 6
