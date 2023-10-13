@@ -921,3 +921,7 @@ The long and short of it is that you probably want to stick with `linux` for the
 To check for discussion on common problems, one can look at the top threads [from the current quarter](https://community.frame.work/top?period=quarterly) or [all time](https://community.frame.work/top?period=all) from the official discussion forums.
 
 There is a [Known issues guide](https://community.frame.work/t/known-issues-guide/21089) thread in the forums as well that might have some useful links/discussion. 
+
+## BIOS Updates
+Framework has a bad track record with BIOS updates, apparently because historically, there hasn't been dedicated staffing put in place with their BIOS vendor. Here is an October 2023 update from nrp on the situation: 
+* [https://community.frame.work/t/12th-gen-intel-core-bios-3-06-beta/25726/370](https://community.frame.work/t/12th-gen-intel-core-bios-3-06-beta/25726/370)
