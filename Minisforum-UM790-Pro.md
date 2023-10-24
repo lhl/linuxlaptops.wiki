@@ -342,6 +342,21 @@ My machine came with BIOS 1.04 (2023-07-07) OOTB. There was an "[under-verified]
 
 For those wanting to look at the 1.04 ACPI/DSDT, I have exported there here:
 * https://github.com/lhl/linuxlaptops/tree/main/minisforum-um790/acpi
+
+### Updating your BIOS in Linux
+A bit of an aside, but since this comes up fairly often and I wrote a guide in a Discord, flashing the BIOS w/ Linux is actually pretty easy since the BIOS updates include the `.bin`, `.efi`, and a convenient `.nsh` script as well. Here's the step-by-step:
+
+* `7z x` the archive and move the extracted folder to `/boot` (probably will need sudo, you can also rename the folder to `bios` or something easy to type if you want while you're at it)
+* Reboot into the BIOS - you can probably run `systemctl reboot --firmware-setup` to save yourself some button mashing, and then select the "EFI shell" option (this may show up as an option in your boot manager as well)
+* Once in the EFI shell:
+```
+fs0:
+cd YOUR-BIOS-FOLDER
+EFiFlash.nsh
+```
+
+After it finishes (it will take a few minutes, just let it do it's thing), it might reboot another couple times (memory retraining maybe?).
+
 ## hw-probe
 If you're just interested in an overview of all the hardware, you can take a look at my hw-probe submission here:  https://linux-hardware.org/?probe=94b9b057b4
 ```
