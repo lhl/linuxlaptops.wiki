@@ -11,9 +11,8 @@ Other resources:
 * [User:Altercation/Bullet Proof Arch Install - ArchWiki](https://wiki.archlinux.org/title/User:Altercation/Bullet_Proof_Arch_Install)
 * [The Arch Linux Handbook – Learn Arch Linux for Beginners](https://www.freecodecamp.org/news/how-to-install-arch-linux/)
 * https://www.cdavis.us/wiki/index.php/Arch_Linux_Install_Guide - Last edited 2016 so likely out of date
-
 # USB Boot Stick Installer
-This is a manual proce
+If you need to create a the USB installer:
 
 - Download ISO  
   - From: https://www.archlinux.org/download/
@@ -41,24 +40,33 @@ This is a manual proce
   - `lsblk` to check unmounted
 
 ****
-
 # **Initial Boot and Getting into New System**
 
+## Network Connection
+When you boot, you should have a network already, but just in case, here are some things you can try:
 
-- Get a network connection
+Check your device:
+```
+ip link
+ip address
+```
+
+If you are on a hardline:
+```
+systemctl restart dhcpcd.service
+```
   
-  - `ip link` to get device
-  - `systemctl restart dhcpcd.service` for hardline
-  - WiFi (uses `iwctl`)
-    - `device list`
-    - `station [wlan0] scan`
-    - `station [wlan0] get-networks`
-    - `station [wlan0] connect [SSID]`
+  If you are on wifi, using `iwctl`:
+```
+# get your device, like wlan0
+device list
+station [wlan0] scan
+station [wlan0] get-networks
+stations [wlan0] connect [SSID]
+```
   - See: https://wiki.archlinux.org/title/installation_guide#Connect_to_the_internet
 
--
-- Figure out your storage devices
-  
+## Storage Devices  
   - Blah blah blah: https://wiki.archlinux.org/index.php/Beginners'_guide#Prepare_the_storage_devices
   - `lsblk -f` 
   - `fdisk -l` 
@@ -94,15 +102,17 @@ This is a manual proce
     - https://www.bassamsaeed.ca/posts/encrypted-btrfs-archlinux/
     - https://wiki.archlinux.org/title/Dm-crypt/Device_encryption
     - https://gist.github.com/gutoandreollo/e12455886149a6c85a70
-  
-  - Make sure your arch key ring is up to date
+## Update archlinux-keyring  
+Make sure your arch key ring is up to date
     
     - `pacman -Sy`
     - `pacman -S archlinux-keyring` 
 
-- Install the base system
-  
-  - `pacstrap -i /mnt base base-devel linux linux-firmware linux-headers amd-ucode Intel-ucode` 
+## Install base system
+```
+pacstrap -i /mnt base base-devel linux linux-firmware linux-headers amd-ucode intel-ucode 
+```
+* Note: it's mportant to install the `linux` packages as they don't get installed by default anymore and you can't boot without it. If you don't see `/boot/vmlinuz-linux` you probably forgot to do this.
 
 - Generate fstab (w/ UUID)
   
@@ -118,8 +128,13 @@ This is a manual proce
 # **In New System (chroot)**
 
 * paru
-* rate-mirrors-bin
-* rate-mirrors --save mirrorlist arch
+
+```
+
+paru -S rate-mirrors-bin
+rate-mirrors --save mirrorlist arch
+sudo mv mirrorlist /etc/pacman.d/
+```
 
 - Select a mirror
   
@@ -239,7 +254,7 @@ default arch
 
 NOTE: `makepkg` won’t run as root so you need to make a local user first
 
-These days I use [paru](https://github.com/Morganamilo/paru):
+These days I use [paru](https://github.com/Morganamilo/paru). The easy way:
 ```
 git clone https://aur.archlinux.org/paru-bin.git
 cd paru-bin
@@ -247,6 +262,18 @@ makepkg -si
 ```
 * [yay](https://github.com/Jguer/yay) is similar.
 * See also: https://wiki.archlinux.org/title/AUR_helpers#Pacman_wrappers
+
+You could also install from source:
+```
+pacman -S git
+pacman -S rustup
+rustup default stable
+git clone https://aur.archlinux.org/paru.git
+cd paru
+makpkg -si
+```
+* https://github.com/Morganamilo/paru#installation
+
 
 ## **NTFS Drive Mounting**
 
