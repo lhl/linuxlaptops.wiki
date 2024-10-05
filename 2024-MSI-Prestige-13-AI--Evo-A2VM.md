@@ -1,11 +1,12 @@
-Global Product Page: https://www.msi.com/Business-Productivity/Prestige-13-AI-plus-Evo-A2VMX
-Global Support Page: https://www.msi.com/Business-Productivity/Prestige-13-AI-plus-Evo-A2VMX/support
-US Support Page: https://us.msi.com/Business-Productivity/Prestige-13-AI-plus-Evo-A2VM/support?sku_id=95206#driver
+# 2024 MSI Prestige 13 AI+ Evo A2VM
+(NOTE: Github Wiki does not like the "+" symbol in the title)
+
+- Global Product Page: https://www.msi.com/Business-Productivity/Prestige-13-AI-plus-Evo-A2VMX
+- Global Support Page: https://www.msi.com/Business-Productivity/Prestige-13-AI-plus-Evo-A2VMX/support
+- US Support Page: https://us.msi.com/Business-Productivity/Prestige-13-AI-plus-Evo-A2VM/support?sku_id=95206#driver
 
 Ordered from: https://www.newegg.com/global/jp-en/p/N82E16834156671?Item=N82E16834156671
 (Ships to Japan w/ free shipping, charged standard 10% JCT)
-
-
 
 # Hardware
 For a full output of from `hw-probe` see: https://linux-hardware.org/?probe=9be89b2454
