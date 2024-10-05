@@ -1,32 +1,48 @@
 # About
 
-This is a personal install and setup guide that I've maintained/kept mostly up to date since 2015. This doc is migrated from [its original location on Dropbox Paper](https://paper.dropbox.com/doc/Arch-Linux-Install--BnWushdlRViNi5Puf13V2u65Ag-rJqQZXV8kp6qSX20nFEJ4) for stability and b/c Dropbox Paper seems to have dropped old revision history. 
+This is a personal install and setup guide that I've maintained/kept mostly up to date since 2015. This doc is migrated from [its original location on Dropbox Paper](https://paper.dropbox.com/doc/Arch-Linux-Install--BnWushdlRViNi5Puf13V2u65Ag-rJqQZXV8kp6qSX20nFEJ4) for stability and b/c Dropbox Paper seems to have dropped old revision history.
+
+This guide should also be applicable to [CachyOS](https://cachyos.org/) or other Arch derivatives, especially if you need to go into manual mode to install. 
 
 Other resources:
-* [Arch Linux Wiki: Installation guide](https://wiki.archlinux.org/title/Installation_guide) - This is the official guide and will be the most up-to-date, but it has the bad habit of eliding or linking out important details, hence prompting the original creation of this guide
-* [LunaSec: Arch Linux Installation Guide For Developers](https://www.lunasec.io/docs/blog/arch-linux-installation-guide/)
-* [GitHub - ejmg/an-idiots-guide-to-installing-arch-on-a-lenovo-carbon-x1-gen-6: so you wanted to install arch huh](https://github.com/ejmg/an-idiots-guide-to-installing-arch-on-a-lenovo-carbon-x1-gen-6#partitioning-and-configuring)
-* [Arch Linux - UEFI, systemd-boot, LUKS, and btrfs - Austin Morlan](https://austinmorlan.com/posts/arch_linux_install/)
-* [Arch Linux Full-Disk Encryption Installation Guide [Encrypted Boot, UEFI, NVMe, Evil Maid] · GitHub](https://gist.github.com/huntrar/e42aee630bee3295b2c671d098c81268)
-* [User:Altercation/Bullet Proof Arch Install - ArchWiki](https://wiki.archlinux.org/title/User:Altercation/Bullet_Proof_Arch_Install)
-* [The Arch Linux Handbook – Learn Arch Linux for Beginners](https://www.freecodecamp.org/news/how-to-install-arch-linux/)
-* https://www.cdavis.us/wiki/index.php/Arch_Linux_Install_Guide - Last edited 2016 so likely out of date
-# USB Boot Stick Installer
-If you need to create a the USB installer:
 
+* [Arch Linux Wiki: Installation guide](https://wiki.archlinux.org/title/Installation_guide) - This is the official guide and will be the most up-to-date, but it has the bad habit of eliding or linking out important details, hence prompting the original creation of this guide
+
+* [LunaSec: Arch Linux Installation Guide For Developers](https://www.lunasec.io/docs/blog/arch-linux-installation-guide/)
+
+* [GitHub - ejmg/an-idiots-guide-to-installing-arch-on-a-lenovo-carbon-x1-gen-6: so you wanted to install arch huh](https://github.com/ejmg/an-idiots-guide-to-installing-arch-on-a-lenovo-carbon-x1-gen-6#partitioning-and-configuring)
+
+* [Arch Linux - UEFI, systemd-boot, LUKS, and btrfs - Austin Morlan](https://austinmorlan.com/posts/arch_linux_install/)
+
+* [Arch Linux Full-Disk Encryption Installation Guide [Encrypted Boot, UEFI, NVMe, Evil Maid] · GitHub](https://gist.github.com/huntrar/e42aee630bee3295b2c671d098c81268)
+
+* [User:Altercation/Bullet Proof Arch Install - ArchWiki](https://wiki.archlinux.org/title/User:Altercation/Bullet_Proof_Arch_Install)
+
+* [The Arch Linux Handbook – Learn Arch Linux for Beginners](https://www.freecodecamp.org/news/how-to-install-arch-linux/)
+
+* https://www.cdavis.us/wiki/index.php/Arch_Linux_Install_Guide - Last edited 2016 so likely out of date
+  
+  # USB Boot Stick Installer
+  
+  If you need to create a the USB installer:
 - Download ISO  
+  
   - From: https://www.archlinux.org/download/
   - Directly:
-	  - https://geo.mirror.pkgbuild.com/iso/latest/
-	  - https://mirrors.kernel.org/archlinux/iso/latest/
+    - https://geo.mirror.pkgbuild.com/iso/latest/
+    - https://mirrors.kernel.org/archlinux/iso/latest/
+
 - Check Signature
+  
   ```
   gpg --keyserver-options auto-key-retrieve --verify archlinux-<version>.iso.sig archlinux-<version>.iso
   
   # If you're doing this from Arch Linux, you can use:
   pacman-key -v archlinux-<version>.iso.sig
-  ``` 
+  ```
+
 - Write to USB stick
+  
   ```
   # Old School
   lsblk -l
@@ -36,27 +52,33 @@ If you need to create a the USB installer:
   ls -l /dev/disk/by-id/usb-*
   sudo bash -c 'cat archlinux-<version>.iso > /dev/disk/by-id/usb-<usb-stick>'
   ```
+  
   - https://wiki.archlinux.org/title/USB_flash_installation_medium
   - `lsblk` to check unmounted
 
 ****
+
 # **Initial Boot and Getting into New System**
 
 ## Network Connection
+
 When you boot, you should have a network already, but just in case, here are some things you can try:
 
 Check your device:
+
 ```
 ip link
 ip address
 ```
 
 If you are on a hardline:
+
 ```
 systemctl restart dhcpcd.service
 ```
-  
+
   If you are on wifi, using `iwctl`:
+
 ```
 # get your device, like wlan0
 device list
@@ -64,56 +86,64 @@ station [wlan0] scan
 station [wlan0] get-networks
 stations [wlan0] connect [SSID]
 ```
-  - See: https://wiki.archlinux.org/title/installation_guide#Connect_to_the_internet
 
-## Storage Devices  
-  - Blah blah blah: https://wiki.archlinux.org/index.php/Beginners'_guide#Prepare_the_storage_devices
-  - `lsblk -f` 
-  - `fdisk -l` 
-  - `cfdisk` 
+- See: https://wiki.archlinux.org/title/installation_guide#Connect_to_the_internet
+
+## Storage Devices
+
+- Blah blah blah: https://wiki.archlinux.org/index.php/Beginners'_guide#Prepare_the_storage_devices
+- `lsblk -f` 
+- `fdisk -l` 
+- `cfdisk` 
 
 - Make File Systems and Mount
   
   - Traditional swap + ext4 + swap
-    
-    - `mkfs.ext4 /dev/sda2` 
-    - `mkswap /dev/sda3` 
-    - `swapon /dev/sda3` 
-    - `mount /dev/sda2 /mnt` 
-    - `mkdir -p /mnt/boot` 
-    - `mkfs.fat -F32 /dev/sda1`
-	    - NOTE: make sure partition type is set to EFI System in cfdisk
-    - `mount /dev/sda1 /mnt/boot` 
+
+```
+mkfs.ext4 /dev/nvme0n1p2 
+mkswap /dev/nvme0n1p3 
+swapon /dev/sda3
+mount /dev/sda2 /mnt 
+mkdir -p /mnt/boot
+mkfs.fat -F32 /dev/nvme0n1p1
+# NOTE: make sure partition type is set to EFI System in cfdisk
+mount /dev/sda1 /mnt/boot
+```
   
-  - Encrypted BTRFS + encrypted swap
-    
+  - If you're using encrypted BTRFS + encrypted swap
     - `cfdisk` to gpt and make volumes
     - `mkfs.vfat -F32 -n "EFI" /dev/nvme0n1p1`
     - `mkswap -L swap /dev/nvem0n1p2`
-    - `cryptsetup luksFormat /dev/nvme0n1p3`
-      cryptsetup open /dev/nme0n1p3 btrfs
-      mkfs.btrfs -L "arch" /dev/mapper/btrfs
-      mount /dev/mapper/btrfs /mnt
-      mount /dev/mapper/btrfs /mnt
-      cd /mnt
+
+```
+cryptsetup luksFormat /dev/nvme0n1p3
+cryptsetup open /dev/nme0n1p3 btrfs
+mkfs.btrfs -L "arch" /dev/mapper/btrfs
+mount /dev/mapper/btrfs /mnt
+mount /dev/mapper/btrfs /mnt
+cd /mnt
+```
   
   - See: 
-    
     - https://www.bassamsaeed.ca/posts/encrypted-btrfs-archlinux/
     - https://wiki.archlinux.org/title/Dm-crypt/Device_encryption
     - https://gist.github.com/gutoandreollo/e12455886149a6c85a70
-## Update archlinux-keyring  
+      
+## Update archlinux-keyring
 Make sure your arch key ring is up to date
     
-    - `pacman -Sy`
-    - `pacman -S archlinux-keyring` 
+```
+pacman -Sy
+pacman -S archlinux-keyring
+```
 
 ## Install base system
 ```
 pacstrap -i /mnt base base-devel linux linux-firmware linux-headers amd-ucode intel-ucode 
 ```
-* Note: it's mportant to install the `linux` packages as they don't get installed by default anymore and you can't boot without it. If you don't see `/boot/vmlinuz-linux` you probably forgot to do this.
 
+- Note: it's important to install the `linux` packages as they don't get installed by default anymore and you can't boot without it. If you don't see `/boot/vmlinuz-linux` you probably forgot to do this.
 - Generate fstab (w/ UUID)
   
   - `genfstab -U /mnt > /mnt/etc/fstab` 
@@ -127,22 +157,20 @@ pacstrap -i /mnt base base-devel linux linux-firmware linux-headers amd-ucode in
 
 # **In New System (chroot)**
 
-* paru
-
+## paru
 ```
-
 paru -S rate-mirrors-bin
 rate-mirrors --save mirrorlist arch
 sudo mv mirrorlist /etc/pacman.d/
 ```
 
-- Select a mirror
-  
-  - `pacman -S reflector rsync` 
-    - [https://wiki.archlinux.org/index.php/Reflector](https://wiki.archlinux.org/index.php/Reflector)
-    - `reflector --verbose --country 'United States' -l 200 -p http --sort rate --save /etc/pacman.d/mirrorlist` 
-
-- Update
+## Select a mirror
+```
+pacman -S reflector rsync 
+reflector --verbose --country 'United States' -l 200 -p http --sort rate --save /etc/pacman.d/mirrorlist
+```
+- [https://wiki.archlinux.org/index.php/Reflector](https://wiki.archlinux.org/index.php/Reflector)
+## Update
   
   - `pacman -Syu` 
   - `pacman -Sy fish vim neovim` 
@@ -156,7 +184,7 @@ sudo mv mirrorlist /etc/pacman.d/
 
 - Time
   
-  - `ln -sf /usr/share/zoneinfo/America/Los_Angeles /etc/localtime` 
+  - `ln -sf /usr/share/zoneinfo/Asia/Tokyo /etc/localtime` 
   - `hwclock --systohc --utc` 
 
 - Hostname
@@ -167,79 +195,60 @@ sudo mv mirrorlist /etc/pacman.d/
   
   - `passwd` 
 
-- Boot Loader
-  
-  - systemd-boot (gummiboot)
-    
-    - `bootctl —path=/boot install` 
-    
-    - `vi /boot/loader/entries/arch.conf` 
-  ```
-  title Arch Linux
-  linux /vmlinuz-linux
-  initrd /initramfs-linux.img
-  options root=/dev/sda2 rw  
-  ```
+## Boot Loader
+We just use `systemd-boot`
+```
+bootctl --path=/boot install
+```
 
+Let's get the `PARTUUID` for your root volume, eg:
+```
+blkid /dev/nvme0n1p2
+```
+
+Now we should edit the `/boot/loader/entries/arch.conf`
+```
+title Arch Linux
+linux /vmlinuz-linux
+initrd /initramfs-linux.img
+options root=PARTUUID=$PARTUUID rw  
+```
+- be sure to not have quotes in the `$PARTUUID`
+
+    
     - `vi /boot/loader/loader.conf` 
+      
+      ```
+      timeout 3
+      default arch
+      ```
+  
+### Notes
+- you need to boot from the boot stick as UEFI I order for UEFI to work
+- See also: https://wiki.archlinux.org/index.php/Archboot
+- You could use grub but it’s more of a PITA
+
+## Network Setup
+We use NetworkManager for everything:
 ```
-timeout 3
-default arch
+pacman -S networkmanager
+systemctl enable NetworkManager
+
+pacnam -S openssh
+systemctl enable sshd
+
+pacman -S avahi nss-mdns
+# append 'mdns' to the 'hosts:' line in /etc/nsswitch.conf
+systemctl enable avahi-daemon
 ```
+- Reference: https://wiki.archlinux.org/index.php/Avahi
 
-  - Notes
-    
-    - $esp = /boot if you’ve mounted things as I have (should be where the EFI folder is)
-    - you need to boot from the boot stick as UEFI I order for UEFI to work
-    - See also: https://wiki.archlinux.org/index.php/Archboot
-    - You could use grub but it’s more of a PITA
-      - GRUB UEFI - refuses to boot properly…
-        - `pacman -S dosfstools grub os-prober efibootmgr` 
-        - `grub-install —target=x86_64-efi —efi-directory=/boot —bootloader-id=grub —recheck` 
-        - `grub-mkconfig -o /boot/grub/grub.cfg` 
-        - `efibootmgr -v` 
-
-- Network Setup
-  
-  - Here’s a basic thing you *could* do:
-    - Wired on startup
-      - `systemctl enable dhcpcd` 
-    - Wireless
-      - `pacman -S dialog` 
-      - `wifi-menu` 
-  - To simply start up the network once
-    - `ip link`  to get your network devices
-    - `ip link set {$interface_name} up`  to bring it up
-    - `dhcpcd {$interface_name}`  to get a dhcp lease
-  - Lets save ourselves some trouble and set up NetworkManager now though (otherwise you will need to `systemctl --type=service` and `systemctl disable` other network services)
-  - `pacman -S networkmanager` 
-  - `sudo systemctl enable NetworkManager` 
-  - `sudo systemctl start NetworkManager` 
-
-- Network Accessibility
-  
-  - `pacman -S openssh`
-  - `systemctl enable sshd`
-  - `systemctl start sshd`
-  - `pacman -S avahi nss-mdns` 
-  - `vi /etc/nsswitch.conf` and append mdns to the `hosts:` line
-  - `sudo systemctl enable avahi-daemon.service` 
-  - `sudo systemctl start avahi-daemon.service` 
-  - Reference: https://wiki.archlinux.org/index.php/Avahi
-
-- Install optional Packages
-  
-  - Honestly, we can do most of the stuff we know we want or need now, or we can just reboot and do w/ it once we’re not in chroot (make a user of course)
-
-- Reboot
-  
-  - `exit` 
-  - `umount -R /mnt` 
-  - `reboot` 
-
-----------
-
-****
+## Reboot
+```
+exit
+umount -R /mnt
+reboot
+```  
 
 ## **Create a Local User**
 
@@ -255,15 +264,18 @@ default arch
 NOTE: `makepkg` won’t run as root so you need to make a local user first
 
 These days I use [paru](https://github.com/Morganamilo/paru). The easy way:
+
 ```
 git clone https://aur.archlinux.org/paru-bin.git
 cd paru-bin
 makepkg -si
 ```
+
 * [yay](https://github.com/Jguer/yay) is similar.
 * See also: https://wiki.archlinux.org/title/AUR_helpers#Pacman_wrappers
 
 You could also install from source:
+
 ```
 pacman -S git
 pacman -S rustup
@@ -272,8 +284,8 @@ git clone https://aur.archlinux.org/paru.git
 cd paru
 makpkg -si
 ```
-* https://github.com/Morganamilo/paru#installation
 
+* https://github.com/Morganamilo/paru#installation
 
 ## **NTFS Drive Mounting**
 
@@ -453,13 +465,16 @@ If you have weird hardware, this may be an issue…
   - https://wiki.archlinux.org/index.php/NVIDIA#Minimal_configuration
 
 ## Wayland
+
 Wayland window managers:
+
 ```
 paru -S labwc
 paru -S sway
 paru -S qtile python-pywlroots
 paru -S gnome gnome-extra
 ```
+
 * https://github.com/labwc/labwc - openbox inspired stacking window manager
 * https://wiki.archlinux.org/title/sway - i3 compatible tiling manager
 * https://wiki.archlinux.org/title/Qtile - Python based tiling manager
