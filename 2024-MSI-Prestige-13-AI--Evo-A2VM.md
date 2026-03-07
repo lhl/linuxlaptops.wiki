@@ -244,3 +244,33 @@ google-chrome
 # Chat
 discord vesktop slack-desktop-wayland
 ```
+
+# BIOS Update
+MSI BIOS updates can be downloaded from the [US Support Page](https://us.msi.com/Business-Productivity/Prestige-13-AI-plus-Evo-A2VM/support?sku_id=95206).
+
+## Via fwupd
+MSI doesn't typically publish to LVFS, but it's worth checking since it's the easiest method:
+```
+fwupdmgr get-devices
+fwupdmgr refresh
+fwupdmgr get-updates
+```
+If an update shows up, just run `fwupdmgr update` and follow the prompts.
+
+## Via M-FLASH (EFI Partition)
+If fwupd doesn't have the update (likely), you can use MSI's built-in M-FLASH utility. Rather than needing a USB drive, you can place the BIOS file directly on your EFI System Partition since it's already FAT32:
+
+1. Download the BIOS zip from MSI's support page and extract it
+2. Copy the BIOS file to your ESP:
+```
+sudo cp E13Q3IMS.112 /boot/efi/
+```
+(Adjust the ESP mount point if yours differs, e.g. `/efi` or `/boot`)
+3. Reboot and enter BIOS setup (press `Delete` at boot)
+4. Navigate to M-FLASH - it should see the ESP as a FAT32 volume and list the BIOS file
+5. Select the file and follow the prompts to flash
+
+Make sure the laptop is **plugged in** before flashing. After the update completes, clean up:
+```
+sudo rm /boot/efi/E13Q3IMS.112
+```
