@@ -78,6 +78,29 @@ You will also need `sof-firmware` to get the sound working.
 I'm using `linux-firmware-git` as well to troubleshoot.
 
 I'm also using CachyOS's `mesa-git`
+
+## Webcam
+The built-in webcam uses an OmniVision OV5675 sensor (ACPI HID `OVTI5675`) behind a TI TPS68470 PMIC, connected via the Intel IPU7. Getting it working on Linux required kernel patches for three things: IPU7 driver support, ipu-bridge sensor registration, and MSI-specific INT3472/TPS68470 board data (regulator mappings and GPIO configuration).
+
+**Current status: working** with `libcamera` + `pipewire-libcamera` on a patched kernel (tested on `7.0.0-rc2-1-mainline-dirty`). The camera shows up as "Built-in Front Camera" in Chrome and Firefox with no manual setup beyond enabling PipeWire camera support in each browser.
+
+Full bring-up notes, ACPI reverse-engineering, patches, and usage guide: https://github.com/lhl/msi-prestige13-a2vm-webcam/
+
+### Upstream Status
+
+**IPU7 core driver**: Merged in **Linux 6.17** (staging, `CONFIG_VIDEO_INTEL_IPU7`). Provides base hardware support for Lunar Lake/Panther Lake IPU.
+
+**ipu-bridge OV5675 sensor config** (Leif Skunberg): **Merged into mainline** (commit [`d6576b85d3fe`](https://github.com/torvalds/linux/commit/d6576b85d3fe75238e67d3e311222e7f69730b09)), backported to stable 6.12+ via AUTOSEL. Adds `OVTI5675` to `ipu_supported_sensors[]`. Originally submitted for the Lenovo ThinkPad X1 Fold 16 Gen 1.
+
+**MSI Prestige board data** (Antti Laakso, Intel): A [5-patch series](https://lore.kernel.org/linux-media/20260311131910.835513-1-antti.laakso@linux.intel.com/T/) (v2, March 11 2026) adds the TPS68470 regulator/GPIO board data and I2C daisy-chain support for the Prestige 14 AI+ Evo. A [follow-up patch](https://www.spinics.net/lists/platform-driver-x86/msg59853.html) (March 19 2026) extends the same board data to the **Prestige 13 AI+ Evo A2VMG (MS-13Q3)** and the Prestige 16 AI+ Evo B2VMG. The series received detailed review from Hans de Goede, Dan Scally, Bartosz Golaszewski, Sakari Ailus, and Ilpo Järvinen. As of May 2026, the board-data patches appear to still be under review — an [issue report](https://github.com/intel/ipu6-drivers/issues/414) from a Prestige 14 user on kernel 6.18.4 (Fedora 43) still hit the missing board-data error. These patches will likely land in the 7.1 or later merge window.
+
+**What this means practically**: On a stock kernel ≤7.0, the webcam won't work out of the box because the MSI-specific TPS68470 board data is missing. You'll need either Antti's patches or the local bring-up patches from the [webcam repo](https://github.com/lhl/msi-prestige13-a2vm-webcam/) until the board data is upstreamed.
+
+### Related
+- Upstream issue tracking IPU7 webcam support: https://github.com/intel/ipu7-drivers/issues/17
+- Intel out-of-tree IPU7 drivers: https://github.com/intel/ipu7-drivers
+- MSI Prestige 14 board-data missing report: https://github.com/intel/ipu6-drivers/issues/414
+
 ## brltty
 CachyOS uses loads `br1tty` that causes shutdown to hang. Here's how to fix that:
 ```
