@@ -33,8 +33,8 @@ But, some abbreviated info on the `A2VMG-014US` SKU:
 - Intel® Killer™ BE Wi-Fi 7 + Bluetooth 5.4
 - 2x 2W Speaker
 ## Lunar Lake
-This laptop uses Intel latest and greatest SoC with a drastically different chip architecture built to fend off Qualcomm and AMD by providing drastically improved power efficiency and performance/watt for thin and lights (with high performance applications being pushed to a forthcoming Arrow Lake H processor). Here are the highlights:
-- 
+This laptop uses Intel's latest and greatest SoC with a drastically different chip architecture built to fend off Qualcomm and AMD by providing drastically improved power efficiency and performance/watt for thin and lights (with high performance applications being pushed to a forthcoming Arrow Lake H processor). Here are the highlights:
+
 - [Intel Arc Graphics 140V (Xe2) iGPU](https://www.notebookcheck.net/Intel-Arc-Graphics-140V-Benchmarks-and-Specs.854991.0.html) - this is in the [same class of performance](https://www.notebookcheck.net/GeForce-GTX-1650-Max-Q-vs-Radeon-890M-vs-Arc-140V_9834_12524_12693.247598.0.html) as the AMD Radeon 890M on AMD's latest Strix Point (Ryzen AI 9) processors, and an Nvidia GTX 1650 Max-Q processor. Hard to find accurate details, but one source says it has an [estimated 8 FP16 TFLOPS](https://gamingtechware.com/intel-arc-140v-specs-and-benchmark/) (vs [890M's 11.8](https://gamingtechware.com/amd-radeon-890m-specs-and-performance/)).
 - [Intel NPU 4](https://www.anandtech.com/show/21425/intel-lunar-lake-architecture-deep-dive-lion-cove-xe2-and-npu4/4) - this claims to have up to "48 peak TOPS" (INT8, supports half-speed FP16). There is a [linux-npu-driver](https://github.com/intel/linux-npu-driver) ([AUR package](https://aur.archlinux.org/packages/intel-npu-driver-bin))
 
